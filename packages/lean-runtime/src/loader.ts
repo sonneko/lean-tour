@@ -40,7 +40,11 @@ export interface LoadCallbacks {
 
 export async function loadManifest(manifestUrl: string): Promise<{ manifest: Manifest; baseUrl: string }> {
   const manifest = await fetchManifest(manifestUrl);
-  return { manifest, baseUrl: new URL(".", manifestUrl).href };
+  // `manifestUrl` is usually path-relative ("/lean/manifest.json"); resolve it against the
+  // worker's own URL before deriving the directory the package files live in.
+  const pageUrl = (globalThis as { location?: { href: string } }).location?.href ?? "http://localhost/";
+  const absolute = new URL(manifestUrl, pageUrl);
+  return { manifest, baseUrl: new URL(".", absolute).href };
 }
 
 export async function downloadAndStart(

@@ -62,8 +62,13 @@ Native judging needs the pinned toolchain (`lean-toolchain`, Lean v4.36.0), e.g.
 npm run test:solutions     # every bundled solution must be accepted; negatives must not pass
 ```
 
-The browser package (`apps/web/public/lean/`, ~90 MiB transfer at the time of writing)
-is built by `lean/wasm/build.py`. It needs Linux with a 32-bit-capable clang and i386
+The browser package (`apps/web/public/lean/`) is built by `lean/wasm/build.py`.
+Measured for the current build: 31,373,185 bytes total transfer (29.9 MiB) — the judge module
+in three parts of at most ~2 MiB and the `Init` library in four packs of at most ~7 MiB,
+every file under Netlify's comfortable size range. Pack files are gzip data under opaque
+names (`.pack` / `.wasmpart`), never `*.gz`: some static servers answer `*.gz` requests with
+`Content-Encoding: gzip`, and browsers then transparently decompress, which would break the
+manifest hash check. It needs Linux with a 32-bit-capable clang and i386
 libuv/OpenSSL plus Emscripten 4.0.21 (`EMSCRIPTEN` or `emcc` on `PATH`):
 
 ```sh
@@ -102,4 +107,9 @@ itself revalidates) plus basic security headers.
 - The judge proves the *formal* statement; it cannot tell whether the formalisation matches
   the intended informal claim. Chapter 9 is devoted to exactly that gap.
 - Download size and startup time are published per build in `/lean/manifest.json`;
-  first-transfer size is an effort goal (≤100 MiB), not a guarantee.
+  first-transfer size is an effort goal (≤100 MiB), not a guarantee. For the current build
+  the transfer is ~30 MiB. In local automation (the module in Node, and the full app in
+  headless Chromium over localhost) the judge booted in under a second after unpacking and
+  the 159 native test cases judged identically in Wasm; your device and connection will differ.
+- `native_decide` cannot work in the browser build (there is no native-code compiler); in
+  Wasm it is rejected, never accepted. Chapter 10 must not rely on it.

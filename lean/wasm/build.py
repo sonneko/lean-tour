@@ -366,11 +366,14 @@ class Build:
         work = self.objects / "module"
         loader = publish("judge.mjs", (work / "judge.mjs").read_bytes(), role="loader")
         # The module too is cut into packs: Netlify's CDN does not take well to files over 10 MB.
+        # Pack files are gzip data under opaque names, never `*.gz`: some static servers
+        # (e.g. sirv/Vite) answer `*.gz` requests with `Content-Encoding: gzip`, and browsers
+        # then transparently decompress and the bytes no longer match the manifest.
         wasm = (work / "judge.wasm").read_bytes()
         parts = []
         for index, start in enumerate(range(0, len(wasm), PACK_BYTES)):
             chunk = wasm[start:start + PACK_BYTES]
-            parts.append(publish(f"judge-part{index}.wasm.gz", gzip.compress(chunk, 9, mtime=0),
+            parts.append(publish(f"judge-part{index}.wasmpart", gzip.compress(chunk, 9, mtime=0),
                                  role="module-part", part=index, unpacked=len(chunk)))
 
         # `Init` as an importing `module` sees it: the public part and the interpreter's code
@@ -384,14 +387,15 @@ class Build:
             nonlocal pack, index, count
             header = json.dumps(index, separators=(",", ":")).encode()
             data = len(header).to_bytes(4, "little") + header + pack
-            publish(f"init-{count}.pack.gz", gzip.compress(data, 9, mtime=0), role="library",
+            publish(f"init-{count}.pack", gzip.compress(data, 9, mtime=0), role="library",
                     unpacked=len(data))
             pack, index, count = b"", [], count + 1
 
         for member in members:
             data = (self.olean / member).read_bytes()
-            # library files compress to about a fifth or better
-            if pack and len(pack) + len(data) > 4 * PACK_BYTES:
+            # Library files compress to roughly 40% here (oleans and IR alike), so flush
+            # well before the compressed pack could reach PACK_BYTES.
+            if pack and len(pack) + len(data) > 2 * PACK_BYTES:
                 flush()
             index.append([member, len(data)])
             pack += data
@@ -415,7 +419,7 @@ class Build:
         }
         (self.out / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
         print(json.dumps(manifest, indent=1), flush=True)
-        over = [f["path"] for f in files if f["bytes"] > PACK_BYTES * 1.1]
+        over = [f["path"] for f in files if f["bytes"] > PACK_BYTES]
         if over:
             sys.exit(f"too large for the CDN: {over}")
 

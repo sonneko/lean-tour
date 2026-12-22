@@ -1,0 +1,72 @@
+name: Lean Wasm
+
+# Builds the browser Lean package (judge + Init library, content-hashed files and
+# manifest.json) and keeps it as a workflow artifact. Production deploys reuse the
+# same build through the shared .lean-wasm cache (see deploy.yml).
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "lean/**"
+      - "lean-toolchain"
+      - ".github/workflows/lean-wasm.yml"
+
+permissions:
+  contents: read
+
+env:
+  # Keep in step with the Emscripten the patches were made against; the exact
+  # version is recorded in the package manifest at build time.
+  EMSCRIPTEN_VERSION: "4.0.21"
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install the 32-bit toolchain stage0 needs
+        run: |
+          sudo dpkg --add-architecture i386
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            clang gcc-multilib g++-multilib \
+            libuv1-dev:i386 libssl-dev:i386 pkgconf:i386 \
+            cmake make python3 git
+
+      - uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/emsdk
+          key: emsdk-${{ env.EMSCRIPTEN_VERSION }}-${{ runner.os }}
+
+      - name: Install Emscripten
+        run: |
+          if [ ! -x "$RUNNER_TEMP/emsdk/emsdk" ]; then
+            git clone --depth 1 https://github.com/emscripten-core/emsdk "$RUNNER_TEMP/emsdk"
+          fi
+          cd "$RUNNER_TEMP/emsdk"
+          ./emsdk install "$EMSCRIPTEN_VERSION"
+          ./emsdk activate "$EMSCRIPTEN_VERSION"
+
+      - uses: actions/cache@v4
+        with:
+          path: .lean-wasm
+          key: lean-wasm-${{ hashFiles('lean/**', 'lean-toolchain') }}
+          restore-keys: |
+            lean-wasm-
+
+      - name: Build the Lean package
+        env:
+          LEAN_32_LIBDIR: /usr/lib/i386-linux-gnu
+        run: |
+          source "$RUNNER_TEMP/emsdk/emsdk_env.sh"
+          python3 lean/wasm/build.py --out dist/lean-package
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lean-package
+          path: dist/lean-package
+          if-no-files-found: error
+          retention-days: 14

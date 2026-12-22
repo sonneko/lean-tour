@@ -1,0 +1,21 @@
+schemaVersion: 1
+id: "and-triple"
+contentVersion: 1
+chapter: 3
+prerequisites: ["and-reuse"]
+leanEnvironment: core-init-v1
+title:
+  ja: "3つのペアを作る"
+  en: "A triple conjunction"
+trustedDeclaration: "theorem goal_and3 (P Q R : Prop) (hp : P) (hq : Q) (hr : R) : P ∧ Q ∧ R"
+starter: "?_"
+policy:
+  phase: terms
+  forbiddenSyntax: []
+  forbiddenConstants: []
+  permittedAxioms: []
+  allowTactics: false
+  maxHeartbeats: 200000
+solutions:
+  - "And.intro hp (And.intro hq hr)"
+  - "⟨hp, hq, hr⟩"

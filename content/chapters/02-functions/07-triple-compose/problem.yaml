@@ -1,0 +1,21 @@
+schemaVersion: 1
+id: "triple-compose"
+contentVersion: 1
+chapter: 2
+prerequisites: ["apply-two"]
+leanEnvironment: core-init-v1
+title:
+  ja: "3つの関数の合成"
+  en: "Composing three functions"
+trustedDeclaration: "theorem goal_triple (P Q R S : Prop) (h3 : R → S) (h2 : Q → R) (h1 : P → Q) : P → S"
+starter: "fun hp => ?_"
+policy:
+  phase: terms
+  forbiddenSyntax: []
+  forbiddenConstants: []
+  permittedAxioms: []
+  allowTactics: false
+  maxHeartbeats: 200000
+solutions:
+  - "fun hp => h3 (h2 (h1 hp))"
+  - "h3 ∘ h2 ∘ h1"

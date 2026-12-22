@@ -1,0 +1,20 @@
+schemaVersion: 1
+id: "apply-two"
+contentVersion: 1
+chapter: 2
+prerequisites: ["curry-swap"]
+leanEnvironment: core-init-v1
+title:
+  ja: "2段階の適用"
+  en: "Two steps of applying"
+trustedDeclaration: "theorem goal_apply2 (P Q R : Prop) (g : Q → R) (f : P → Q) (h : P) : R"
+starter: "?_"
+policy:
+  phase: terms
+  forbiddenSyntax: []
+  forbiddenConstants: []
+  permittedAxioms: []
+  allowTactics: false
+  maxHeartbeats: 200000
+solutions:
+  - "g (f h)"

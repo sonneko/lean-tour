@@ -1,0 +1,21 @@
+schemaVersion: 1
+id: "const-fn"
+contentVersion: 1
+chapter: 1
+prerequisites: ["identity-prop"]
+leanEnvironment: core-init-v1
+title:
+  ja: "何もしない第2引数"
+  en: "Ignoring the second argument"
+trustedDeclaration: "theorem goal_const (P Q : Prop) : P → Q → P"
+starter: "fun hp => ?_"
+policy:
+  phase: terms
+  forbiddenSyntax: []
+  forbiddenConstants: []
+  permittedAxioms: []
+  allowTactics: false
+  maxHeartbeats: 200000
+solutions:
+  - "fun hp _ => hp"
+  - "fun hp _hq => hp"

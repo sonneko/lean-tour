@@ -1,0 +1,24 @@
+schemaVersion: 1
+id: "nested-impl"
+contentVersion: 1
+chapter: 1
+prerequisites: ["eq-refl-prop"]
+leanEnvironment: core-init-v1
+title:
+  ja: "含意の連鎖"
+  en: "Chaining implications"
+trustedDeclaration: "theorem goal_chain (P Q R : Prop) (hpq : P → Q) (hqr : Q → R) : P → R"
+starter: "fun hp => ?_"
+policy:
+  phase: terms
+  forbiddenSyntax: []
+  forbiddenConstants: []
+  permittedAxioms: []
+  allowTactics: false
+  maxHeartbeats: 200000
+solutions:
+  - "fun hp => hqr (hpq hp)"
+  - "hqr ∘ hpq"
+negatives:
+  - answer: "fun hp => hpq hp"
+    expect: "rejected"

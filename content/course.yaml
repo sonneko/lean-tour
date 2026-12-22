@@ -1,0 +1,92 @@
+schema: 1
+chapters:
+  - number: 1
+    id: "values"
+    title:
+      ja: "値・型・命題・証明"
+      en: "Values, types, propositions and proofs"
+    summary:
+      ja: "値には型があり、命題は真か偽かが決まる主張です。この章では、証明を「値」として書く感覚をつかみます。"
+      en: "Every value has a type, and a proposition is a claim that is true or false. This chapter builds the sense that a proof is a value."
+    prerequisites: []
+  - number: 2
+    id: "functions"
+    title:
+      ja: "関数と含意"
+      en: "Functions and implication"
+    summary:
+      ja: "命題 `P → Q` の証明は、P の証明を受け取って Q の証明を返す関数です。関数の合成に慣れましょう。"
+      en: "A proof of `P → Q` is a function taking a proof of P and returning a proof of Q. We practise composing such functions."
+    prerequisites: [1]
+  - number: 3
+    id: "conjunction"
+    title:
+      ja: "連言"
+      en: "Conjunction"
+    summary:
+      ja: "`P ∧ Q` は「P かつ Q」です。作り方はペア、取り出し方は射影です。"
+      en: "`P ∧ Q` means both P and Q. Build it with a pair; take it apart with projections."
+    prerequisites: [2]
+  - number: 4
+    id: "disjunction"
+    title:
+      ja: "論理和・否定・偽"
+      en: "Disjunction, negation and False"
+    summary:
+      ja: "`P ∨ Q`、「P でない」こと、そして偽の命題 `False` の扱いを学びます。"
+      en: "Still to come."
+    prerequisites: [3]
+  - number: 5
+    id: "quantifiers"
+    title:
+      ja: "全称と存在"
+      en: "Forall and exists"
+    summary:
+      ja: "近日公開。"
+      en: "Still to come."
+    prerequisites: [4]
+  - number: 6
+    id: "equality"
+    title:
+      ja: "等式と計算"
+      en: "Equality and computation"
+    summary:
+      ja: "近日公開。"
+      en: "Still to come."
+    prerequisites: [5]
+  - number: 7
+    id: "nat"
+    title:
+      ja: "自然数と帰納法"
+      en: "Nat and induction"
+    summary:
+      ja: "近日公開。"
+      en: "Still to come."
+    prerequisites: [6]
+  - number: 8
+    id: "combined"
+    title:
+      ja: "総合演習"
+      en: "Combined exercises"
+    summary:
+      ja: "近日公開。"
+      en: "Still to come."
+    prerequisites: [7]
+  - number: 9
+    id: "classical"
+    title:
+      ja: "古典論理と信頼"
+      en: "Classical logic and trust"
+    summary:
+      ja: "近日公開。"
+      en: "Still to come."
+    prerequisites: [8]
+  - number: 10
+    id: "tactics"
+    title:
+      ja: "タクティクスによる証明"
+      en: "Proving with tactics"
+    summary:
+      ja: "近日公開。"
+      en: "Still to come."
+    prerequisites: [9]

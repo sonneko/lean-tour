@@ -1,0 +1,1234 @@
+{
+  "schema": 1,
+  "chapters": [
+    {
+      "number": 1,
+      "id": "values",
+      "title": {
+        "ja": "値・型・命題・証明",
+        "en": "Values, types, propositions and proofs"
+      },
+      "summary": {
+        "ja": "値には型があり、命題は真か偽かが決まる主張です。この章では、証明を「値」として書く感覚をつかみます。",
+        "en": "Every value has a type, and a proposition is a claim that is true or false. This chapter builds the sense that a proof is a value."
+      },
+      "prerequisites": []
+    },
+    {
+      "number": 2,
+      "id": "functions",
+      "title": {
+        "ja": "関数と含意",
+        "en": "Functions and implication"
+      },
+      "summary": {
+        "ja": "命題 `P → Q` の証明は、P の証明を受け取って Q の証明を返す関数です。関数の合成に慣れましょう。",
+        "en": "A proof of `P → Q` is a function taking a proof of P and returning a proof of Q. We practise composing such functions."
+      },
+      "prerequisites": [
+        1
+      ]
+    },
+    {
+      "number": 3,
+      "id": "conjunction",
+      "title": {
+        "ja": "連言",
+        "en": "Conjunction"
+      },
+      "summary": {
+        "ja": "`P ∧ Q` は「P かつ Q」です。作り方はペア、取り出し方は射影です。",
+        "en": "`P ∧ Q` means both P and Q. Build it with a pair; take it apart with projections."
+      },
+      "prerequisites": [
+        2
+      ]
+    },
+    {
+      "number": 4,
+      "id": "disjunction",
+      "title": {
+        "ja": "論理和・否定・偽",
+        "en": "Disjunction, negation and False"
+      },
+      "summary": {
+        "ja": "`P ∨ Q`、「P でない」こと、そして偽の命題 `False` の扱いを学びます。",
+        "en": "Still to come."
+      },
+      "prerequisites": [
+        3
+      ]
+    },
+    {
+      "number": 5,
+      "id": "quantifiers",
+      "title": {
+        "ja": "全称と存在",
+        "en": "Forall and exists"
+      },
+      "summary": {
+        "ja": "近日公開。",
+        "en": "Still to come."
+      },
+      "prerequisites": [
+        4
+      ]
+    },
+    {
+      "number": 6,
+      "id": "equality",
+      "title": {
+        "ja": "等式と計算",
+        "en": "Equality and computation"
+      },
+      "summary": {
+        "ja": "近日公開。",
+        "en": "Still to come."
+      },
+      "prerequisites": [
+        5
+      ]
+    },
+    {
+      "number": 7,
+      "id": "nat",
+      "title": {
+        "ja": "自然数と帰納法",
+        "en": "Nat and induction"
+      },
+      "summary": {
+        "ja": "近日公開。",
+        "en": "Still to come."
+      },
+      "prerequisites": [
+        6
+      ]
+    },
+    {
+      "number": 8,
+      "id": "combined",
+      "title": {
+        "ja": "総合演習",
+        "en": "Combined exercises"
+      },
+      "summary": {
+        "ja": "近日公開。",
+        "en": "Still to come."
+      },
+      "prerequisites": [
+        7
+      ]
+    },
+    {
+      "number": 9,
+      "id": "classical",
+      "title": {
+        "ja": "古典論理と信頼",
+        "en": "Classical logic and trust"
+      },
+      "summary": {
+        "ja": "近日公開。",
+        "en": "Still to come."
+      },
+      "prerequisites": [
+        8
+      ]
+    },
+    {
+      "number": 10,
+      "id": "tactics",
+      "title": {
+        "ja": "タクティクスによる証明",
+        "en": "Proving with tactics"
+      },
+      "summary": {
+        "ja": "近日公開。",
+        "en": "Still to come."
+      },
+      "prerequisites": [
+        9
+      ]
+    }
+  ],
+  "problems": [
+    {
+      "schemaVersion": 1,
+      "id": "true-intro",
+      "contentVersion": 1,
+      "chapter": 1,
+      "prerequisites": [],
+      "leanEnvironment": "core-init-v1",
+      "title": {
+        "ja": "真実の証明",
+        "en": "Proving True"
+      },
+      "trustedDeclaration": "theorem goal_true : True",
+      "starter": "?_",
+      "policy": {
+        "phase": "terms",
+        "forbiddenSyntax": [],
+        "forbiddenConstants": [],
+        "permittedAxioms": [],
+        "allowTactics": false,
+        "maxHeartbeats": 200000
+      },
+      "solutions": [
+        "True.intro"
+      ],
+      "folder": "chapters/01-values/01-true-intro",
+      "statement": {
+        "ja": "命題 `True` は常に成り立ちます。証明は「`True` という型の値」です。\n\n`True` の値をひとつ作るコンストラクタが `True.intro` です。下の穴 `?_` を埋めて、`True` の証明を書きましょう。",
+        "en": "The proposition `True` always holds. A proof is a value of type `True`.\n\n`True.intro` is the constructor that makes such a value. Fill the hole `?_` below."
+      },
+      "hints": {
+        "ja": [
+          "証明として何を置くかを考えます。型は `True` です。",
+          "`True` のコンストラクタは `True.intro` という名前でした。",
+          "`True.intro` と書いて穴を置き換えます。"
+        ],
+        "en": [
+          "Think about what belongs there. The type is `True`.",
+          "The constructor of `True` is named `True.intro`.",
+          "Replace the hole with `True.intro`."
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "identity-prop",
+      "contentVersion": 1,
+      "chapter": 1,
+      "prerequisites": [
+        "true-intro"
+      ],
+      "leanEnvironment": "core-init-v1",
+      "title": {
+        "ja": "自分自身への関数",
+        "en": "The identity function"
+      },
+      "trustedDeclaration": "theorem goal_id (P : Prop) : P → P",
+      "starter": "fun h => ?_",
+      "policy": {
+        "phase": "terms",
+        "forbiddenSyntax": [],
+        "forbiddenConstants": [],
+        "permittedAxioms": [],
+        "allowTactics": false,
+        "maxHeartbeats": 200000
+      },
+      "solutions": [
+        "fun h => h"
+      ],
+      "folder": "chapters/01-values/02-identity-prop",
+      "statement": {
+        "ja": "`P → P` は「P の証明を受け取って P の証明を返す関数」です。入力をそのまま返せば十分です。\n\n`fun h => ...` は関数を作る記法です。`h` は P の証明として使えます。",
+        "en": "`P → P` is \"a function taking a proof of P and returning a proof of P\". Returning the input unchanged is enough.\n\n`fun h => ...` builds a function, and `h` is a proof of P."
+      },
+      "hints": {
+        "ja": [
+          "`...` の部分には P の証明が必要です。手元にあるのは何でしょう?",
+          "引数 `h` の型は P です。求める型も P です。",
+          "`h` をそのまま返します。"
+        ],
+        "en": [
+          "The body needs a proof of P. What do you have at hand?",
+          "The argument `h` has type P. The goal is also P.",
+          "Return `h` itself."
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "const-fn",
+      "contentVersion": 1,
+      "chapter": 1,
+      "prerequisites": [
+        "identity-prop"
+      ],
+      "leanEnvironment": "core-init-v1",
+      "title": {
+        "ja": "何もしない第2引数",
+        "en": "Ignoring the second argument"
+      },
+      "trustedDeclaration": "theorem goal_const (P Q : Prop) : P → Q → P",
+      "starter": "fun hp => ?_",
+      "policy": {
+        "phase": "terms",
+        "forbiddenSyntax": [],
+        "forbiddenConstants": [],
+        "permittedAxioms": [],
+        "allowTactics": false,
+        "maxHeartbeats": 200000
+      },
+      "solutions": [
+        "fun hp _ => hp",
+        "fun hp _hq => hp"
+      ],
+      "folder": "chapters/01-values/03-const-fn",
+      "statement": {
+        "ja": "この関数は P の証明と Q の証明を受け取り、P の証明を返します。Q の引数に名前を付ける必要はありません。\n\n使わない引数は `_` と書けます。",
+        "en": "This function receives a proof of P and a proof of Q, and returns the proof of P. The Q argument needs no name.\n\nAn unused argument can be written `_`."
+      },
+      "hints": {
+        "ja": [
+          "返すのは最初の引数です。2番目の引数は使わなくて良いはずです。",
+          "使わない引数を `_` と書けます。",
+          "`fun hp _ => hp` とします。"
+        ],
+        "en": [
+          "Return the first argument. The second one need not be used.",
+          "An unused argument can be written `_`.",
+          "Write `fun hp _ => hp`."
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "not-false",
+      "contentVersion": 1,
+      "chapter": 1,
+      "prerequisites": [
+        "const-fn"
+      ],
+      "leanEnvironment": "core-init-v1",
+      "title": {
+        "ja": "否定は関数です",
+        "en": "Negation is a function"
+      },
+      "trustedDeclaration": "theorem goal_not_false : ¬False",
+      "starter": "fun h => ?_",
+      "policy": {
+        "phase": "terms",
+        "forbiddenSyntax": [],
+        "forbiddenConstants": [],
+        "permittedAxioms": [],
+        "allowTactics": false,
+        "maxHeartbeats": 200000
+      },
+      "solutions": [
+        "fun h => h"
+      ],
+      "folder": "chapters/01-values/04-not-false",
+      "statement": {
+        "ja": "`¬False` は「False から矛盾への関数」という意味です。`¬P` は実は `P → False` の略記です。\n\n`False → False` の証明は、入力をそのまま返す関数で作れます。",
+        "en": "`¬False` means a function from False to contradiction. `¬P` is notation for `P → False`.\n\nA proof of `False → False` is the function returning its input."
+      },
+      "hints": {
+        "ja": [
+          "`¬False` を `False → False` と読み直します。",
+          "求める型は入力と同じです。",
+          "`fun h => h` です。"
+        ],
+        "en": [
+          "Read `¬False` as `False → False`.",
+          "The goal type equals the input type.",
+          "`fun h => h`."
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "true-to-true",
+      "contentVersion": 1,
+      "chapter": 1,
+      "prerequisites": [
+        "not-false"
+      ],
+      "leanEnvironment": "core-init-v1",
+      "title": {
+        "ja": "真から真へ",
+        "en": "True to True"
+      },
+      "trustedDeclaration": "theorem goal_tt : True → True",
+      "starter": "fun h => ?_",
+      "policy": {
+        "phase": "terms",
+        "forbiddenSyntax": [],
+        "forbiddenConstants": [],
+        "permittedAxioms": [],
+        "allowTactics": false,
+        "maxHeartbeats": 200000
+      },
+      "solutions": [
+        "fun h => h"
+      ],
+      "folder": "chapters/01-values/05-true-to-true",
+      "statement": {
+        "ja": "`True → True` の証明も、入力を返す関数です。仮定をひとつ受けて、それを返します。",
+        "en": "A proof of `True → True` is also the function returning its input. Take the hypothesis and give it back."
+      },
+      "hints": {
+        "ja": [
+          "関数を作り、受け取った引数を返します。",
+          "引数の型は `True`、返す型も `True` です。",
+          "`fun h => h` です。"
+        ],
+        "en": [
+          "Build a function and return its argument.",
+          "The argument has type `True`; so does the result.",
+          "`fun h => h`."
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "eq-refl-nat",
+      "contentVersion": 1,
+      "chapter": 1,
+      "prerequisites": [
+        "true-to-true"
+      ],
+      "leanEnvironment": "core-init-v1",
+      "title": {
+        "ja": "等式の証明",
+        "en": "Proving an equality"
+      },
+      "trustedDeclaration": "theorem goal_three : 3 = 3",
+      "starter": "?_",
+      "policy": {
+        "phase": "terms",
+        "forbiddenSyntax": [],
+        "forbiddenConstants": [
+          "rfl"
+        ],
+        "permittedAxioms": [],
+        "allowTactics": false,
+        "maxHeartbeats": 200000
+      },
+      "solutions": [
+        "Eq.refl 3"
+      ],
+      "folder": "chapters/01-values/06-eq-refl-nat",
+      "statement": {
+        "ja": "`3 = 3` の証明は「両辺が同じ値である」ことを示すことです。`Eq.refl 3` がその証明です。\n\nこの章では略記の `rfl` ではなく、`Eq.refl` と明示的に書きます。",
+        "en": "A proof of `3 = 3` says the two sides are the same value. `Eq.refl 3` is such a proof.\n\nIn this chapter write `Eq.refl` explicitly rather than the abbreviation `rfl`."
+      },
+      "hints": {
+        "ja": [
+          "左辺と右辺はどちらも 3 です。",
+          "`Eq.refl` は「自分自身と等しい」という証明です。引数は値です。",
+          "`Eq.refl 3` と書きます。"
+        ],
+        "en": [
+          "Both sides are 3.",
+          "`Eq.refl` proves a value equal to itself; its argument is the value.",
+          "Write `Eq.refl 3`."
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "eq-refl-prop",
+      "contentVersion": 1,
+      "chapter": 1,
+      "prerequisites": [
+        "eq-refl-nat"
+      ],
+      "leanEnvironment": "core-init-v1",
+      "title": {
+        "ja": "命題の等しさ",
+        "en": "A proposition equals itself"
+      },
+      "trustedDeclaration": "theorem goal_pp (P : Prop) : P = P",
+      "starter": "?_",
+      "policy": {
+        "phase": "terms",
+        "forbiddenSyntax": [],
+        "forbiddenConstants": [
+          "rfl"
+        ],
+        "permittedAxioms": [],
+        "allowTactics": false,
+        "maxHeartbeats": 200000
+      },
+      "solutions": [
+        "Eq.refl P",
+        "Eq.refl _"
+      ],
+      "folder": "chapters/01-values/07-eq-refl-prop",
+      "statement": {
+        "ja": "どんな命題 P も `P = P` と等しくなります。証明は `Eq.refl` です。\n\n`Eq.refl _` と引数を穴にしても、型から推測できるときは受理されます。",
+        "en": "Every proposition P satisfies `P = P`, proved by `Eq.refl`.\n\nWriting `Eq.refl _` also works when the type determines the hole."
+      },
+      "hints": {
+        "ja": [
+          "示すのは `P = P` です。",
+          "`Eq.refl` を使います。引数は P です。",
+          "`Eq.refl P` です。"
+        ],
+        "en": [
+          "Prove `P = P`.",
+          "Use `Eq.refl` with argument P.",
+          "`Eq.refl P`."
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "nested-impl",
+      "contentVersion": 1,
+      "chapter": 1,
+      "prerequisites": [
+        "eq-refl-prop"
+      ],
+      "leanEnvironment": "core-init-v1",
+      "title": {
+        "ja": "含意の連鎖",
+        "en": "Chaining implications"
+      },
+      "trustedDeclaration": "theorem goal_chain (P Q R : Prop) (hpq : P → Q) (hqr : Q → R) : P → R",
+      "starter": "fun hp => ?_",
+      "policy": {
+        "phase": "terms",
+        "forbiddenSyntax": [],
+        "forbiddenConstants": [],
+        "permittedAxioms": [],
+        "allowTactics": false,
+        "maxHeartbeats": 200000
+      },
+      "solutions": [
+        "fun hp => hqr (hpq hp)",
+        "hqr ∘ hpq"
+      ],
+      "negatives": [
+        {
+          "answer": "fun hp => hpq hp",
+          "expect": "rejected"
+        }
+      ],
+      "folder": "chapters/01-values/08-nested-impl",
+      "statement": {
+        "ja": "P から Q へ、Q から R への関数があれば、P から R への関数が作れます。これは関数の合成です。\n\nまず P の証明を使って Q の証明を作り、次にそれを R の証明に変えます。",
+        "en": "Given functions P → Q and Q → R, build P → R by composing them.\n\nFirst turn the proof of P into a proof of Q, then into a proof of R."
+      },
+      "hints": {
+        "ja": [
+          "答えは関数です。`fun hp => ...` で始めます。",
+          "`hpq hp` は Q の証明です。それを `hqr` に渡します。",
+          "`fun hp => hqr (hpq hp)` です。"
+        ],
+        "en": [
+          "The answer is a function: start with `fun hp => ...`.",
+          "`hpq hp` is a proof of Q; feed it to `hqr`.",
+          "`fun hp => hqr (hpq hp)`."
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "apply-hyp",
+      "contentVersion": 1,
+      "chapter": 2,
+      "prerequisites": [
+        "nested-impl"
+      ],
+      "leanEnvironment": "core-init-v1",
+      "title": {
+        "ja": "仮定を適用する",
+        "en": "Applying a hypothesis"
+      },
+      "trustedDeclaration": "theorem goal_apply (P Q : Prop) (f : P → Q) (h : P) : Q",
+      "starter": "?_",
+      "policy": {
+        "phase": "terms",
+        "forbiddenSyntax": [],
+        "forbiddenConstants": [],
+        "permittedAxioms": [],
+        "allowTactics": false,
+        "maxHeartbeats": 200000
+      },
+      "solutions": [
+        "f h"
+      ],
+      "folder": "chapters/02-functions/01-apply-hyp",
+      "statement": {
+        "ja": "関数 `f` と、その引数 `h` が手元にあります。答えはただの適用 `f h` です。\n\n関数を作る必要はありません。必要なのは Q の証明そのものです。",
+        "en": "You have a function `f` and its argument `h`. The answer is plain application `f h`.\n\nNo new function is needed; the goal is a proof of Q itself."
+      },
+      "hints": {
+        "ja": [
+          "関数を作るのではなく、すでにある関数を使います。",
+          "`f` に `h` を渡します。",
+          "`f h` です。"
+        ],
+        "en": [
+          "Use the given function rather than building one.",
+          "Apply `f` to `h`.",
+          "`f h`."
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "compose",
+      "contentVersion": 1,
+      "chapter": 2,
+      "prerequisites": [
+        "apply-hyp"
+      ],
+      "leanEnvironment": "core-init-v1",
+      "title": {
+        "ja": "関数の合成",
+        "en": "Function composition"
+      },
+      "trustedDeclaration": "theorem goal_compose (P Q R : Prop) (hpq : P → Q) (hqr : Q → R) : P → R",
+      "starter": "fun hp =>\n  ?_",
+      "policy": {
+        "phase": "terms",
+        "forbiddenSyntax": [],
+        "forbiddenConstants": [],
+        "permittedAxioms": [],
+        "allowTactics": false,
+        "maxHeartbeats": 200000
+      },
+      "solutions": [
+        "fun hp => hqr (hpq hp)",
+        "hqr ∘ hpq"
+      ],
+      "negatives": [
+        {
+          "answer": "fun hp => hpq hp",
+          "expect": "rejected"
+        }
+      ],
+      "folder": "chapters/02-functions/02-compose",
+      "statement": {
+        "ja": "合成の型を読みましょう。P の証明から始めて、Q の証明を経て、R の証明にたどり着きます。\n\n答えは `fun hp => ...` の形の関数です。",
+        "en": "Read the type: start from a proof of P, pass through Q, arrive at R.\n\nThe answer is a function, of the shape `fun hp => ...`."
+      },
+      "hints": {
+        "ja": [
+          "`hp` が与えられたとき、返さなければならないのは R の証明です。",
+          "`hpq hp` の型は Q です。次にそれをどの仮定に渡せば R が得られますか?",
+          "`fun hp => hqr (hpq hp)` です。合成記号 `∘` でも書けます。"
+        ],
+        "en": [
+          "Given `hp`, what must you return? A proof of R.",
+          "`hpq hp` has type Q. Which hypothesis turns that into R?",
+          "`fun hp => hqr (hpq hp)`, or the composition `hqr ∘ hpq`."
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "twice",
+      "contentVersion": 1,
+      "chapter": 2,
+      "prerequisites": [
+        "compose"
+      ],
+      "leanEnvironment": "core-init-v1",
+      "title": {
+        "ja": "2回適用する",
+        "en": "Applying twice"
+      },
+      "trustedDeclaration": "theorem goal_twice (P : Prop) (f : P → P) (h : P) : P",
+      "starter": "?_",
+      "policy": {
+        "phase": "terms",
+        "forbiddenSyntax": [],
+        "forbiddenConstants": [],
+        "permittedAxioms": [],
+        "allowTactics": false,
+        "maxHeartbeats": 200000
+      },
+      "solutions": [
+        "f (f h)"
+      ],
+      "folder": "chapters/02-functions/03-twice",
+      "statement": {
+        "ja": "関数は P の証明を受け取って P の証明を返します。これを2回使います。\n\nまず `f h` で P の証明が得られ、それをもう一度 `f` に渡せます。",
+        "en": "The function turns a proof of P into a proof of P. Use it twice.\n\n`f h` gives a proof of P, which can go into `f` again."
+      },
+      "hints": {
+        "ja": [
+          "1回適用した結果も P の証明です。",
+          "それを再度 `f` に渡すと目的の型になります。",
+          "`f (f h)` です。"
+        ],
+        "en": [
+          "One application still yields a proof of P.",
+          "Feed that into `f` once more.",
+          "`f (f h)`."
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "swap-args",
+      "contentVersion": 1,
+      "chapter": 2,
+      "prerequisites": [
+        "twice"
+      ],
+      "leanEnvironment": "core-init-v1",
+      "title": {
+        "ja": "引数の順序を入れ替える",
+        "en": "Swapping arguments"
+      },
+      "trustedDeclaration": "theorem goal_swap (P Q R : Prop) (f : P → Q → R) : Q → P → R",
+      "starter": "fun hq hp => ?_",
+      "policy": {
+        "phase": "terms",
+        "forbiddenSyntax": [],
+        "forbiddenConstants": [],
+        "permittedAxioms": [],
+        "allowTactics": false,
+        "maxHeartbeats": 200000
+      },
+      "solutions": [
+        "fun hq hp => f hp hq"
+      ],
+      "folder": "chapters/02-functions/04-swap-args",
+      "statement": {
+        "ja": "`f` は P の証明と Q の証明の順で受け取りますが、求める関数は逆順です。\n\n新しい関数の引数を、逆の順序で `f` に渡し直します。",
+        "en": "`f` takes P then Q, but the goal takes them in the other order.\n\nReorder: pass the new arguments to `f` in reverse."
+      },
+      "hints": {
+        "ja": [
+          "求める答えは関数です。2つの引数を逆順に受け取ります。",
+          "`fun hq hp => f hp hq` の形になります。",
+          "内側は `f hp hq` です。"
+        ],
+        "en": [
+          "The answer is a function of two arguments, taken in reverse.",
+          "It has the shape `fun hq hp => f hp hq`.",
+          "The body is `f hp hq`."
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "curry-swap",
+      "contentVersion": 1,
+      "chapter": 2,
+      "prerequisites": [
+        "swap-args"
+      ],
+      "leanEnvironment": "core-init-v1",
+      "title": {
+        "ja": "カリー化と交換",
+        "en": "Currying and swapping"
+      },
+      "trustedDeclaration": "theorem goal_curry (P Q R : Prop) : (P → Q → R) → Q → P → R",
+      "starter": "fun f hq hp => ?_",
+      "policy": {
+        "phase": "terms",
+        "forbiddenSyntax": [],
+        "forbiddenConstants": [],
+        "permittedAxioms": [],
+        "allowTactics": false,
+        "maxHeartbeats": 200000
+      },
+      "solutions": [
+        "fun f hq hp => f hp hq"
+      ],
+      "folder": "chapters/02-functions/05-curry-swap",
+      "statement": {
+        "ja": "`P → Q → R` は「P を受け取って、Q を受け取って R を返す関数」と読めます。入れ子になった関数の外し方が鍵です。\n\n外側の関数 `f` を受け取り、次に Q、最後に P を受け取る関数を作ります。",
+        "en": "Read `P → Q → R` as \"takes P, then Q, returns R\". Unwrapping the nested function is the key.\n\nTake `f`, then Q, then P."
+      },
+      "hints": {
+        "ja": [
+          "3つの引数をこの順で受け取る関数です。",
+          "最後に `f` を使います。`f` が必要とする順序を思い出します。",
+          "`fun f hq hp => f hp hq` です。"
+        ],
+        "en": [
+          "A function of three arguments, in this order.",
+          "Use `f` last, in the order `f` expects.",
+          "`fun f hq hp => f hp hq`."
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "apply-two",
+      "contentVersion": 1,
+      "chapter": 2,
+      "prerequisites": [
+        "curry-swap"
+      ],
+      "leanEnvironment": "core-init-v1",
+      "title": {
+        "ja": "2段階の適用",
+        "en": "Two steps of applying"
+      },
+      "trustedDeclaration": "theorem goal_apply2 (P Q R : Prop) (g : Q → R) (f : P → Q) (h : P) : R",
+      "starter": "?_",
+      "policy": {
+        "phase": "terms",
+        "forbiddenSyntax": [],
+        "forbiddenConstants": [],
+        "permittedAxioms": [],
+        "allowTactics": false,
+        "maxHeartbeats": 200000
+      },
+      "solutions": [
+        "g (f h)"
+      ],
+      "folder": "chapters/02-functions/06-apply-two",
+      "statement": {
+        "ja": "P の証明 `h` から R の証明を作ります。途中で Q を経由します。\n\n`f` が P を Q に変え、`g` が Q を R に変えます。",
+        "en": "From a proof `h` of P, build a proof of R, passing through Q.\n\n`f` turns P into Q; `g` turns Q into R."
+      },
+      "hints": {
+        "ja": [
+          "`f h` は Q の証明です。",
+          "それを `g` に渡します。",
+          "`g (f h)` です。"
+        ],
+        "en": [
+          "`f h` is a proof of Q.",
+          "Pass it to `g`.",
+          "`g (f h)`."
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "triple-compose",
+      "contentVersion": 1,
+      "chapter": 2,
+      "prerequisites": [
+        "apply-two"
+      ],
+      "leanEnvironment": "core-init-v1",
+      "title": {
+        "ja": "3つの関数の合成",
+        "en": "Composing three functions"
+      },
+      "trustedDeclaration": "theorem goal_triple (P Q R S : Prop) (h3 : R → S) (h2 : Q → R) (h1 : P → Q) : P → S",
+      "starter": "fun hp => ?_",
+      "policy": {
+        "phase": "terms",
+        "forbiddenSyntax": [],
+        "forbiddenConstants": [],
+        "permittedAxioms": [],
+        "allowTactics": false,
+        "maxHeartbeats": 200000
+      },
+      "solutions": [
+        "fun hp => h3 (h2 (h1 hp))",
+        "h3 ∘ h2 ∘ h1"
+      ],
+      "folder": "chapters/02-functions/07-triple-compose",
+      "statement": {
+        "ja": "P から Q、Q から R、R から S への関数があります。P から S への関数に合成します。\n\n内側から順に適用していきます。",
+        "en": "Functions P → Q, Q → R and R → S. Compose them into P → S.\n\nApply them from the inside out."
+      },
+      "hints": {
+        "ja": [
+          "まず `h1 hp` で Q の証明が得られます。",
+          "次に `h2`、最後に `h3` です。",
+          "`fun hp => h3 (h2 (h1 hp))` です。"
+        ],
+        "en": [
+          "Start with `h1 hp` for a proof of Q.",
+          "Then `h2`, finally `h3`.",
+          "`fun hp => h3 (h2 (h1 hp))`."
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "const-order",
+      "contentVersion": 1,
+      "chapter": 2,
+      "prerequisites": [
+        "triple-compose"
+      ],
+      "leanEnvironment": "core-init-v1",
+      "title": {
+        "ja": "定数関数の順序",
+        "en": "Constant function order"
+      },
+      "trustedDeclaration": "theorem goal_const2 (P Q : Prop) : Q → P → Q",
+      "starter": "fun hq => ?_",
+      "policy": {
+        "phase": "terms",
+        "forbiddenSyntax": [],
+        "forbiddenConstants": [],
+        "permittedAxioms": [],
+        "allowTactics": false,
+        "maxHeartbeats": 200000
+      },
+      "solutions": [
+        "fun hq _ => hq",
+        "fun hq _hp => hq"
+      ],
+      "folder": "chapters/02-functions/08-const-order",
+      "statement": {
+        "ja": "Q の証明を受け取ってから P の証明を受け取り、Q の証明を返す関数です。最初の引数を覚えておいて返します。",
+        "en": "Take a proof of Q, then a proof of P, and return the proof of Q. Remember the first argument."
+      },
+      "hints": {
+        "ja": [
+          "返すのは最初の引数です。",
+          "2番目の引数は使いません。",
+          "`fun hq _ => hq` です。"
+        ],
+        "en": [
+          "Return the first argument.",
+          "The second is unused.",
+          "`fun hq _ => hq`."
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "and-intro",
+      "contentVersion": 1,
+      "chapter": 3,
+      "prerequisites": [
+        "const-order"
+      ],
+      "leanEnvironment": "core-init-v1",
+      "title": {
+        "ja": "連言を作る",
+        "en": "Building a conjunction"
+      },
+      "trustedDeclaration": "theorem goal_and_intro (P Q : Prop) (hp : P) (hq : Q) : P ∧ Q",
+      "starter": "?_",
+      "policy": {
+        "phase": "terms",
+        "forbiddenSyntax": [],
+        "forbiddenConstants": [],
+        "permittedAxioms": [],
+        "allowTactics": false,
+        "maxHeartbeats": 200000
+      },
+      "solutions": [
+        "And.intro hp hq",
+        "⟨hp, hq⟩"
+      ],
+      "folder": "chapters/03-conjunction/01-and-intro",
+      "statement": {
+        "ja": "`P ∧ Q` の証明は、P の証明と Q の証明のペアです。作るコンストラクタは `And.intro` です。\n\n2つの証明がすでにあります。それらをペアにします。",
+        "en": "A proof of `P ∧ Q` is a pair: a proof of P and a proof of Q. The constructor is `And.intro`.\n\nBoth proofs are already here; pair them."
+      },
+      "hints": {
+        "ja": [
+          "答えはペアです。",
+          "`And.intro` は2つの証明を受け取ります。",
+          "`And.intro hp hq` です。"
+        ],
+        "en": [
+          "The answer is a pair.",
+          "`And.intro` takes two proofs.",
+          "`And.intro hp hq`."
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "and-comm",
+      "contentVersion": 1,
+      "chapter": 3,
+      "prerequisites": [
+        "and-intro"
+      ],
+      "leanEnvironment": "core-init-v1",
+      "title": {
+        "ja": "連言の交換律",
+        "en": "Commuting a conjunction"
+      },
+      "trustedDeclaration": "theorem goal_and_comm (P Q : Prop) : P ∧ Q → Q ∧ P",
+      "starter": "fun h => ?_",
+      "policy": {
+        "phase": "terms",
+        "forbiddenSyntax": [],
+        "forbiddenConstants": [],
+        "permittedAxioms": [],
+        "allowTactics": false,
+        "maxHeartbeats": 200000
+      },
+      "solutions": [
+        "fun h => And.intro h.2 h.1",
+        "fun h => ⟨h.2, h.1⟩"
+      ],
+      "folder": "chapters/03-conjunction/02-and-comm",
+      "statement": {
+        "ja": "`P ∧ Q` から `Q ∧ P` を作ります。ペアの中身を取り出して、順序を入れ替えてペアを作り直します。\n\n`h.1` は1つ目、`h.2` は2つ目の成分です。",
+        "en": "From `P ∧ Q` build `Q ∧ P`: take the pair apart, swap, and pair again.\n\n`h.1` is the first component, `h.2` the second."
+      },
+      "hints": {
+        "ja": [
+          "答えは関数です。`h` を受け取ります。",
+          "欲しい順序は `Q` が先、`P` が後です。",
+          "`fun h => And.intro h.2 h.1` です。"
+        ],
+        "en": [
+          "The answer is a function of `h`.",
+          "You need Q first, then P.",
+          "`fun h => And.intro h.2 h.1`."
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "and-assoc",
+      "contentVersion": 1,
+      "chapter": 3,
+      "prerequisites": [
+        "and-comm"
+      ],
+      "leanEnvironment": "core-init-v1",
+      "title": {
+        "ja": "連言の結合律",
+        "en": "Associativity of conjunction"
+      },
+      "trustedDeclaration": "theorem goal_and_assoc (P Q R : Prop) : P ∧ (Q ∧ R) → (P ∧ Q) ∧ R",
+      "starter": "fun h => ?_",
+      "policy": {
+        "phase": "terms",
+        "forbiddenSyntax": [],
+        "forbiddenConstants": [],
+        "permittedAxioms": [],
+        "allowTactics": false,
+        "maxHeartbeats": 200000
+      },
+      "solutions": [
+        "fun h => And.intro (And.intro h.1 h.2.1) h.2.2"
+      ],
+      "folder": "chapters/03-conjunction/03-and-assoc",
+      "statement": {
+        "ja": "`P ∧ (Q ∧ R)` と `(P ∧ Q) ∧ R` は入れ子構造が違います。成分を1つずつ取り出して組み直します。\n\n`h.2.1` は「2つ目の成分の1つ目」、つまり Q の証明です。",
+        "en": "`P ∧ (Q ∧ R)` and `(P ∧ Q) ∧ R` nest differently. Take the components out and regroup them.\n\n`h.2.1` is \"the first component of the second component\": a proof of Q."
+      },
+      "hints": {
+        "ja": [
+          "3つの証明を取り出します: P、Q、R。",
+          "新しい入れ子は外側に (P ∧ Q)、内側に R です。",
+          "`fun h => And.intro (And.intro h.1 h.2.1) h.2.2` です。"
+        ],
+        "en": [
+          "Extract three proofs: P, Q and R.",
+          "The new nesting is (P ∧ Q) outside, R inside.",
+          "`fun h => And.intro (And.intro h.1 h.2.1) h.2.2`."
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "and-idem",
+      "contentVersion": 1,
+      "chapter": 3,
+      "prerequisites": [
+        "and-assoc"
+      ],
+      "leanEnvironment": "core-init-v1",
+      "title": {
+        "ja": "同じ証明を2つ使う",
+        "en": "Using one proof twice"
+      },
+      "trustedDeclaration": "theorem goal_and_idem (P : Prop) : P → P ∧ P",
+      "starter": "fun h => ?_",
+      "policy": {
+        "phase": "terms",
+        "forbiddenSyntax": [],
+        "forbiddenConstants": [],
+        "permittedAxioms": [],
+        "allowTactics": false,
+        "maxHeartbeats": 200000
+      },
+      "solutions": [
+        "fun h => And.intro h h"
+      ],
+      "folder": "chapters/03-conjunction/04-and-idem",
+      "statement": {
+        "ja": "P の証明ひとつから `P ∧ P` の証明を作ります。同じ証明を両方の成分に使えます。",
+        "en": "From one proof of P, build a proof of `P ∧ P`. The same proof serves both components."
+      },
+      "hints": {
+        "ja": [
+          "ペアの両方の成分に `h` を使います。",
+          "コンストラクタは `And.intro` です。",
+          "`fun h => And.intro h h` です。"
+        ],
+        "en": [
+          "Use `h` for both components.",
+          "The constructor is `And.intro`.",
+          "`fun h => And.intro h h`."
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "and-elim-right",
+      "contentVersion": 1,
+      "chapter": 3,
+      "prerequisites": [
+        "and-idem"
+      ],
+      "leanEnvironment": "core-init-v1",
+      "title": {
+        "ja": "右の成分を取り出す",
+        "en": "Taking the right component"
+      },
+      "trustedDeclaration": "theorem goal_elim_r (P : Prop) : True ∧ P → P",
+      "starter": "fun h => ?_",
+      "policy": {
+        "phase": "terms",
+        "forbiddenSyntax": [],
+        "forbiddenConstants": [],
+        "permittedAxioms": [],
+        "allowTactics": false,
+        "maxHeartbeats": 200000
+      },
+      "solutions": [
+        "fun h => h.2"
+      ],
+      "folder": "chapters/03-conjunction/05-and-elim-right",
+      "statement": {
+        "ja": "`True ∧ P` の右側から P の証明を取り出します。射影 `.2` を使います。",
+        "en": "Take the proof of P from the right side of `True ∧ P`, with the projection `.2`."
+      },
+      "hints": {
+        "ja": [
+          "答えは関数です。",
+          "`h.2` の型は P です。",
+          "`fun h => h.2` です。"
+        ],
+        "en": [
+          "The answer is a function.",
+          "`h.2` has type P.",
+          "`fun h => h.2`."
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "and-reuse",
+      "contentVersion": 1,
+      "chapter": 3,
+      "prerequisites": [
+        "and-elim-right"
+      ],
+      "leanEnvironment": "core-init-v1",
+      "title": {
+        "ja": "仮定の再利用",
+        "en": "Reusing a hypothesis"
+      },
+      "trustedDeclaration": "theorem goal_reuse (P Q : Prop) (h : P ∧ Q) : Q",
+      "starter": "?_",
+      "policy": {
+        "phase": "terms",
+        "forbiddenSyntax": [],
+        "forbiddenConstants": [],
+        "permittedAxioms": [],
+        "allowTactics": false,
+        "maxHeartbeats": 200000
+      },
+      "solutions": [
+        "h.2"
+      ],
+      "folder": "chapters/03-conjunction/06-and-reuse",
+      "statement": {
+        "ja": "連言の仮定 `h` は、左の成分も右の成分も取り出せます。今回は右側の Q が必要です。",
+        "en": "From the hypothesis `h : P ∧ Q` both components can be taken; this time Q is needed."
+      },
+      "hints": {
+        "ja": [
+          "必要なのは右の成分です。",
+          "射影 `.2` を使います。",
+          "`h.2` です。"
+        ],
+        "en": [
+          "You need the right component.",
+          "Use the projection `.2`.",
+          "`h.2`."
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "and-triple",
+      "contentVersion": 1,
+      "chapter": 3,
+      "prerequisites": [
+        "and-reuse"
+      ],
+      "leanEnvironment": "core-init-v1",
+      "title": {
+        "ja": "3つのペアを作る",
+        "en": "A triple conjunction"
+      },
+      "trustedDeclaration": "theorem goal_and3 (P Q R : Prop) (hp : P) (hq : Q) (hr : R) : P ∧ Q ∧ R",
+      "starter": "?_",
+      "policy": {
+        "phase": "terms",
+        "forbiddenSyntax": [],
+        "forbiddenConstants": [],
+        "permittedAxioms": [],
+        "allowTactics": false,
+        "maxHeartbeats": 200000
+      },
+      "solutions": [
+        "And.intro hp (And.intro hq hr)",
+        "⟨hp, hq, hr⟩"
+      ],
+      "folder": "chapters/03-conjunction/07-and-triple",
+      "statement": {
+        "ja": "`P ∧ Q ∧ R` は `P ∧ (Q ∧ R)` と右結合で読めます。2つの `And.intro` を入れ子にします。",
+        "en": "`P ∧ Q ∧ R` reads right-associatively as `P ∧ (Q ∧ R)`. Nest two `And.intro`s."
+      },
+      "hints": {
+        "ja": [
+          "外側のペアは `hp` と (Q ∧ R の証明) です。",
+          "内側のペアは `hq` と `hr` です。",
+          "`And.intro hp (And.intro hq hr)` です。"
+        ],
+        "en": [
+          "The outer pair is `hp` and a proof of Q ∧ R.",
+          "The inner pair is `hq` and `hr`.",
+          "`And.intro hp (And.intro hq hr)`."
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "and-swap-middle",
+      "contentVersion": 1,
+      "chapter": 3,
+      "prerequisites": [
+        "and-triple"
+      ],
+      "leanEnvironment": "core-init-v1",
+      "title": {
+        "ja": "真ん中の入れ替え",
+        "en": "Swapping the middle"
+      },
+      "trustedDeclaration": "theorem goal_swap_mid (P Q R : Prop) : P ∧ (Q ∧ R) → P ∧ (R ∧ Q)",
+      "starter": "fun h => ?_",
+      "policy": {
+        "phase": "terms",
+        "forbiddenSyntax": [],
+        "forbiddenConstants": [],
+        "permittedAxioms": [],
+        "allowTactics": false,
+        "maxHeartbeats": 200000
+      },
+      "solutions": [
+        "fun h => And.intro h.1 (And.intro h.2.2 h.2.1)"
+      ],
+      "folder": "chapters/03-conjunction/08-and-swap-middle",
+      "statement": {
+        "ja": "`P ∧ (Q ∧ R)` から `P ∧ (R ∧ Q)` を作ります。外側の左はそのまま、内側だけ順序を入れ替えます。",
+        "en": "From `P ∧ (Q ∧ R)` build `P ∧ (R ∧ Q)`: keep the outer left, swap only inside."
+      },
+      "hints": {
+        "ja": [
+          "外側のペアの1つ目は `h.1` です。",
+          "2つ目は、内側を入替えた `And.intro h.2.2 h.2.1` です。",
+          "`fun h => And.intro h.1 (And.intro h.2.2 h.2.1)` です。"
+        ],
+        "en": [
+          "The outer first component is `h.1`.",
+          "The second is the swapped inner pair.",
+          "`fun h => And.intro h.1 (And.intro h.2.2 h.2.1)`."
+        ]
+      }
+    }
+  ]
+}

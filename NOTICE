@@ -1,0 +1,21 @@
+Proof from Terms (lean-tour)
+
+Own code, content and translations are MIT (see LICENSE). Third-party parts keep
+their own licences, reproduced in `licenses/`:
+
+- Lean 4 (the judge's Lean core, compiled to WebAssembly for the browser):
+  Apache-2.0 — licenses/Lean-Apache-2.0.txt
+- QED (stubbi/qed, PR 389 "Lean in the browser"): the WebAssembly patches in
+  `lean/wasm/patches/0001`–`0003` are copies of QED's, adapted for this project.
+  QED is Apache-2.0; its NOTICE is reproduced in licenses/QED-NOTICE.txt and
+  its licence in licenses/QED-Apache-2.0.txt.
+- libuv (inside the Lean runtime): MIT — licenses/libuv-MIT.txt
+- Emscripten (the toolchain that produced the WebAssembly): MIT —
+  licenses/Emscripten-MIT.txt
+- CodeMirror 6, fflate, React: MIT — licenses/CodeMirror-MIT.txt,
+  licenses/fflate-MIT.txt, licenses/React-MIT.txt
+- @exercism/codemirror-lang-lean: MIT (its Lean grammar data is generated from
+  Lean's own sources; see that package's LICENSE and NOTICE files).
+
+No GPL code is copied or linked. The Natural Number Game derivative and other
+reference projects were read for their findings only.

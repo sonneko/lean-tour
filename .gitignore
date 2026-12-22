@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.lean-wasm/
+apps/web/public/lean/*
+!apps/web/public/lean/.gitkeep
+*.log
+.DS_Store

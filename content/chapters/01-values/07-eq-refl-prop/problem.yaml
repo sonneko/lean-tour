@@ -1,0 +1,21 @@
+schemaVersion: 1
+id: "eq-refl-prop"
+contentVersion: 1
+chapter: 1
+prerequisites: ["eq-refl-nat"]
+leanEnvironment: core-init-v1
+title:
+  ja: "命題の等しさ"
+  en: "A proposition equals itself"
+trustedDeclaration: "theorem goal_pp (P : Prop) : P = P"
+starter: "?_"
+policy:
+  phase: terms
+  forbiddenSyntax: []
+  forbiddenConstants: ["rfl"]
+  permittedAxioms: []
+  allowTactics: false
+  maxHeartbeats: 200000
+solutions:
+  - "Eq.refl P"
+  - "Eq.refl _"

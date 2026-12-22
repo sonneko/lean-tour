@@ -1,0 +1,21 @@
+schemaVersion: 1
+id: "pred-succ"
+contentVersion: 1
+chapter: 7
+prerequisites: ["add-zero"]
+leanEnvironment: "core-init-v1"
+title:
+  ja: "前者と後者"
+  en: "Predecessor of a successor"
+trustedDeclaration: "theorem goal_pred_succ (n : Nat) : Nat.pred (Nat.succ n) = n"
+starter: "by\n  ?_"
+policy:
+  phase: tactics
+  forbiddenSyntax: []
+  forbiddenConstants: []
+  permittedAxioms: []
+  allowTactics: true
+  maxHeartbeats: 200000
+solutions:
+  - "by rfl"
+  - "rfl"

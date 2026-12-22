@@ -1,0 +1,21 @@
+schemaVersion: 1
+id: "or-elim-both-term"
+contentVersion: 1
+chapter: 8
+prerequisites: ["exists-elim-by"]
+leanEnvironment: "core-init-v1"
+title:
+  ja: "論理和の両側から（項）"
+  en: "Both sides of a disjunction (term)"
+trustedDeclaration: "theorem goal_or_elim_both (P Q R : Prop) (h : P ∨ Q) (f : P → R) (g : Q → R) : R"
+starter: "?_"
+policy:
+  phase: terms
+  forbiddenSyntax: []
+  forbiddenConstants: []
+  permittedAxioms: []
+  allowTactics: false
+  maxHeartbeats: 200000
+solutions:
+  - "Or.elim h f g"
+  - "match h with | .inl hp => f hp | .inr hq => g hq"

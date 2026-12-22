@@ -23,7 +23,10 @@ export interface Chapter {
 }
 
 export interface ProblemPolicy {
-  /** `terms` for the proof-term chapters, `tactics` for the last chapter. */
+  /**
+   * `terms` for problems solved with a proof term; `tactics` for problems in chapters 7–8,
+   * which may use a `by` block (a plain term is still accepted there).
+   */
   phase: "terms" | "tactics";
   /** Syntax that must not appear, e.g. `sorry`. Enforced by the judge, reported per problem. */
   forbiddenSyntax: string[];
@@ -31,7 +34,7 @@ export interface ProblemPolicy {
   forbiddenConstants: string[];
   /** Transitive axioms an answer may depend on. Empty for constructive chapters. */
   permittedAxioms: string[];
-  /** Whether tactic proofs (`by ...`) are the exercise's subject. */
+  /** Whether tactic proofs (`by ...`) are permitted. True only in chapters 7 and 8. */
   allowTactics: boolean;
   /** Lean's `maxHeartbeats`, in thousands as the option counts them. */
   maxHeartbeats: number;

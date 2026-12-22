@@ -1,0 +1,20 @@
+schemaVersion: 1
+id: "subst-forward-term"
+contentVersion: 1
+chapter: 8
+prerequisites: ["or-elim-both-by"]
+leanEnvironment: "core-init-v1"
+title:
+  ja: "等号で証明を運ぶ（項）"
+  en: "Transporting a proof (term)"
+trustedDeclaration: "theorem goal_subst_forward (P : Nat → Prop) (n m : Nat) (h : n = m) (hn : P n) : P m"
+starter: "?_"
+policy:
+  phase: terms
+  forbiddenSyntax: []
+  forbiddenConstants: []
+  permittedAxioms: []
+  allowTactics: false
+  maxHeartbeats: 200000
+solutions:
+  - "h ▸ hn"

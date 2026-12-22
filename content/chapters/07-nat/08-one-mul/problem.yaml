@@ -1,0 +1,21 @@
+schemaVersion: 1
+id: "one-mul"
+contentVersion: 1
+chapter: 7
+prerequisites: ["zero-mul"]
+leanEnvironment: "core-init-v1"
+title:
+  ja: "1 を左に掛ける（タクティクス）"
+  en: "Multiplying by one on the left (tactics)"
+trustedDeclaration: "theorem goal_one_mul (n : Nat) : 1 * n = n"
+starter: "by\n  induction n with\n  | zero => ?_\n  | succ k ih => ?_"
+policy:
+  phase: tactics
+  forbiddenSyntax: []
+  forbiddenConstants: []
+  permittedAxioms: []
+  allowTactics: true
+  maxHeartbeats: 200000
+solutions:
+  - "by induction n with\n  | zero => rfl\n  | succ k ih => exact congrArg (· + 1) ih"
+  - "Nat.rec (motive := fun n => 1 * n = n) rfl (fun k ih => congrArg (· + 1) ih) n"

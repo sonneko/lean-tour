@@ -1,3 +1,0 @@
-Prove `Nat.succ (Nat.succ n) = n + 2`. The right side computes to the left.
-
-The proof is `rfl`.

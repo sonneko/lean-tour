@@ -2,7 +2,7 @@
 /**
  * Structural checks on the course content, beyond what native Lean can see: ids and folders,
  * translations that are complete in both languages, prerequisites without cycles, and policy
- * that cannot silently become laxer (no tactics before the tactic chapter, no `sorryAx`).
+ * that cannot silently become laxer (tactics only in chapters 7–8, no `sorryAx`).
  * Solutions and negatives are judged by `scripts/test-solutions.mjs`.
  */
 import { loadCourse } from "./build-content.mjs";
@@ -74,18 +74,20 @@ for (const problem of course.problems) {
     fail(where, "solutions is empty");
   }
   const policy = problem.policy ?? {};
-  if (problem.chapter <= 9 && policy.allowTactics) {
-    fail(where, "tactics are not allowed before chapter 10");
+  // Tactics live in chapters 7 (Nat/induction) and 8 (the same theorems as terms and tactics).
+  // Everywhere else the exercise is solved with proof terms, so `phase` and `allowTactics` must agree.
+  if (policy.allowTactics && problem.chapter !== 7 && problem.chapter !== 8) {
+    fail(where, "tactics are only allowed in chapters 7 and 8");
   }
-  if (problem.chapter === 10 && policy.phase !== "tactics") {
-    fail(where, "chapter 10 problems must have phase: tactics");
+  if (policy.allowTactics && policy.phase !== "tactics") {
+    fail(where, "allowTactics requires phase: tactics");
+  }
+  if (!policy.allowTactics && policy.phase === "tactics") {
+    fail(where, "phase: tactics requires allowTactics");
   }
   for (const axiom of policy.permittedAxioms ?? []) {
     if (axiom === "sorryAx") fail(where, "sorryAx can never be permitted");
     if (!ALLOWED_AXIOMS.has(axiom)) fail(where, `unknown permitted axiom ${axiom}`);
-  }
-  if ((policy.forbiddenSyntax ?? []).includes("sorry") === false && problem.chapter <= 9) {
-    // Informational only: sorry is always rejected by the judge, listed for the exercise text.
   }
   for (const negative of problem.negatives ?? []) {
     if (typeof negative.answer !== "string" || typeof negative.expect !== "string") {

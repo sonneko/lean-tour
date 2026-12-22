@@ -1,0 +1,21 @@
+schemaVersion: 1
+id: "and-comm-term"
+contentVersion: 1
+chapter: 8
+prerequisites: ["add-assoc"]
+leanEnvironment: "core-init-v1"
+title:
+  ja: "連言の交換律（項）"
+  en: "Commutativity of conjunction (term)"
+trustedDeclaration: "theorem goal_and_comm (P Q : Prop) : P ∧ Q → Q ∧ P"
+starter: "fun h => ?_"
+policy:
+  phase: terms
+  forbiddenSyntax: []
+  forbiddenConstants: []
+  permittedAxioms: []
+  allowTactics: false
+  maxHeartbeats: 200000
+solutions:
+  - "fun h => And.intro h.2 h.1"
+  - "fun h => ⟨h.2, h.1⟩"

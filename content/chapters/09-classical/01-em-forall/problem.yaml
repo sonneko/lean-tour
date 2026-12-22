@@ -2,7 +2,7 @@ schemaVersion: 1
 id: "em-forall"
 contentVersion: 1
 chapter: 9
-prerequisites: ["contrapositive-chain"]
+prerequisites: ["subst-forward-by"]
 leanEnvironment: core-init-v1
 title:
   ja: "排中律"

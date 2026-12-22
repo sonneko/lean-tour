@@ -60,17 +60,17 @@ chapters:
       ja: "自然数と帰納法"
       en: "Nat and induction"
     summary:
-      ja: "自然数は 0 と後者から作られます。Nat.rec は「すべての自然数について」を証明する仕組みです。"
-      en: "Nat is built from 0 and successors. `Nat.rec` is how to prove something for every natural number."
+      ja: "自然数は 0 と後者から作られます。帰納法は `induction` タクティクスで書き、計算と線形算術には `simp` と `omega` も使います。最初の1問だけ、対応する `Nat.rec` の項も示します。"
+      en: "Nat is built from 0 and successors. Induction is written with the `induction` tactic, with `simp` and `omega` for computation and linear arithmetic. Only the first problem also shows the matching `Nat.rec` term."
     prerequisites: [6]
   - number: 8
-    id: "combined"
+    id: "terms-and-tactics"
     title:
-      ja: "総合演習"
-      en: "Combined exercises"
+      ja: "Term とタクティクス"
+      en: "Terms and tactics"
     summary:
-      ja: "これまでの道具を組み合わせます。入れ子の量化子、補題の利用、構成的な論理の範囲でできる証明です。"
-      en: "Combining the tools so far: nested quantifiers, using lemmas, and what constructive logic can and cannot prove."
+      ja: "同じ定理を項とタクティクスで書きます。`intro`/`cases`/`exact`/`rw` がラムダ・match・コンストラクタ・置換にどう対応するかを見ます。"
+      en: "The same theorem written as a term and with tactics. See how `intro`, `cases`, `exact` and `rw` correspond to lambdas, `match`, constructors and substitution."
     prerequisites: [7]
   - number: 9
     id: "classical"
@@ -82,11 +82,11 @@ chapters:
       en: "Classical logic rests on axioms; which axioms a proof used decides how much to trust it. We also separate formal statements from intentions."
     prerequisites: [8]
   - number: 10
-    id: "tactics"
+    id: "combined-terms"
     title:
-      ja: "タクティクスによる証明"
-      en: "Proving with tactics"
+      ja: "総合演習（項）"
+      en: "Combined exercises (terms)"
     summary:
-      ja: "第9章までの証明は項でした。タクティクスはゴールに対して段階的に証明を組み立てる記法で、最後は同じ項になります。"
-      en: "Until now proofs were terms. Tactics build a proof step by step against the goal, and elaborate to the same kind of term."
+      ja: "第7・8章のタクティクスを離れて、証明項だけで組み立てます。古典論理の章で見た公理への依存も意識しながら進みます。"
+      en: "Leave the tactics of chapters 7–8 behind and assemble everything from proof terms, mindful of axiom dependence as in the classical-logic chapter."
     prerequisites: [9]

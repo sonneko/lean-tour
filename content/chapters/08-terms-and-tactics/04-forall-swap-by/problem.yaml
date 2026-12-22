@@ -1,0 +1,21 @@
+schemaVersion: 1
+id: "forall-swap-by"
+contentVersion: 1
+chapter: 8
+prerequisites: ["forall-swap-term"]
+leanEnvironment: "core-init-v1"
+title:
+  ja: "順序の入替（タクティクス）"
+  en: "Swapping order (tactics)"
+trustedDeclaration: "theorem goal_forall_swap_by (α : Type) (R : α → α → Prop) : (∀ x y, R x y) → ∀ y x, R x y"
+starter: "by\n  ?_"
+policy:
+  phase: tactics
+  forbiddenSyntax: []
+  forbiddenConstants: []
+  permittedAxioms: []
+  allowTactics: true
+  maxHeartbeats: 200000
+solutions:
+  - "by intro h y x; exact h x y"
+  - "fun h y x => h x y"

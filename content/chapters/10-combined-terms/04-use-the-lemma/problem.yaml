@@ -1,0 +1,21 @@
+schemaVersion: 1
+id: "use-the-lemma"
+contentVersion: 1
+chapter: 10
+prerequisites: ["exists-and-split"]
+leanEnvironment: core-init-v1
+title:
+  ja: "補題を使う"
+  en: "Using a lemma"
+trustedDeclaration: "theorem goal_use_the_lemma (P Q R : Prop) (key : P → Q) (h : P ∧ R) : Q ∧ R"
+starter: "?_"
+policy:
+  phase: terms
+  forbiddenSyntax: []
+  forbiddenConstants: []
+  permittedAxioms: []
+  allowTactics: false
+  maxHeartbeats: 200000
+solutions:
+  - "⟨key h.1, h.2⟩"
+  - "And.intro (key h.1) h.2"

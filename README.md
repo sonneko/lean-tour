@@ -1,12 +1,16 @@
 # Proof from Terms (lean-tour)
 
-A static web app for learning formal proof: learners write **proof terms**, and real Lean 4
+A static web app for learning formal proof: learners write **proof terms** (and, in
+chapters 7–8 only, tactic blocks), and real Lean 4
 (parser, elaborator and kernel, compiled to WebAssembly) checks them **in a Web Worker on
 their own device**. No proof server, proxy or checking API exists, and proof text never
 leaves the browser. Available in Japanese and English.
 
-Current content: chapters 1–3 (values/types, functions and implication, conjunction),
-24 problems. Chapters 4–10 are scaffolded in `content/course.yaml` and arrive in later phases.
+Current content: 10 chapters, 112 problems. Chapters 1–6 build the term view of logic and
+equality; chapter 7 (Nat and induction) introduces tactics where `Nat.rec` terms become
+unreadable (`induction`, `simp`, `omega`, `decide`); chapter 8 then writes the same theorems
+as terms and as tactics side by side; chapters 9–10 return to terms (classical logic and
+trust, then combined exercises).
 
 ## How checking works
 
@@ -19,7 +23,7 @@ and in the browser. For each answer it requires all of:
 4. Lean's kernel rechecks the finished term — including anything the answer declared on the
    way (`set_option debug.skipKernelTC` cannot smuggle a proof past this);
 5. every transitive axiom is on the problem's permitted list (`sorryAx` and native-code
-   axioms are never permitted), and chapter method limits (no tactics in term chapters,
+   axioms are never permitted), and chapter method limits (tactics only in chapters 7–8,
    per-problem forbidden constants) hold.
 
 Anything undecidable — timeouts, broken statements, internal errors — is `indeterminate`
@@ -112,4 +116,4 @@ itself revalidates) plus basic security headers.
   headless Chromium over localhost) the judge booted in under a second after unpacking and
   the 159 native test cases judged identically in Wasm; your device and connection will differ.
 - `native_decide` cannot work in the browser build (there is no native-code compiler); in
-  Wasm it is rejected, never accepted. Chapter 10 must not rely on it.
+  Wasm it is rejected, never accepted. The `decide` exercise in chapter 7 must not rely on it.

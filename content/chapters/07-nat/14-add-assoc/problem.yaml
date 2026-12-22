@@ -1,0 +1,24 @@
+schemaVersion: 1
+id: "add-assoc"
+contentVersion: 1
+chapter: 7
+prerequisites: ["zero-le"]
+leanEnvironment: "core-init-v1"
+title:
+  ja: "加算の結合律（induction）"
+  en: "Associativity of addition (induction)"
+trustedDeclaration: "theorem goal_add_assoc (n m k : Nat) : n + m + k = n + (m + k)"
+starter: "by\n  induction k with\n  | zero => ?_\n  | succ k ih => ?_"
+policy:
+  phase: tactics
+  forbiddenSyntax: []
+  forbiddenConstants: []
+  permittedAxioms: []
+  allowTactics: true
+  maxHeartbeats: 200000
+solutions:
+  - "by induction k with\n  | zero => rfl\n  | succ k ih => exact congrArg Nat.succ ih"
+  - "Nat.rec (motive := fun k => n + m + k = n + (m + k)) rfl (fun k ih => congrArg Nat.succ ih) k"
+negatives:
+  - answer: "rfl"
+    expect: "rejected"

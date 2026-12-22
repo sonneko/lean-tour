@@ -1,0 +1,20 @@
+schemaVersion: 1
+id: "curry-apply"
+contentVersion: 1
+chapter: 2
+prerequisites: ["const-order"]
+leanEnvironment: core-init-v1
+title:
+  ja: "部分適用"
+  en: "Partial application"
+trustedDeclaration: "theorem goal_curry_apply (P Q R : Prop) (f : P → Q → R) (p : P) : Q → R"
+starter: "?_"
+policy:
+  phase: terms
+  forbiddenSyntax: []
+  forbiddenConstants: []
+  permittedAxioms: []
+  allowTactics: false
+  maxHeartbeats: 200000
+solutions:
+  - "f p"

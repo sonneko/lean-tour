@@ -1,0 +1,20 @@
+schemaVersion: 1
+id: "contrapositive"
+contentVersion: 1
+chapter: 4
+prerequisites: ["not-of-or"]
+leanEnvironment: core-init-v1
+title:
+  ja: "対偶（正しい向き）"
+  en: "Contraposition, the valid direction"
+trustedDeclaration: "theorem goal_contrapositive (P Q : Prop) : (P → Q) → ¬Q → ¬P"
+starter: "fun hpq hnq hp => ?_"
+policy:
+  phase: terms
+  forbiddenSyntax: []
+  forbiddenConstants: []
+  permittedAxioms: []
+  allowTactics: false
+  maxHeartbeats: 200000
+solutions:
+  - "fun hpq hnq hp => hnq (hpq hp)"

@@ -34,7 +34,7 @@ chapters:
       en: "Disjunction, negation and False"
     summary:
       ja: "`P ∨ Q`、「P でない」こと、そして偽の命題 `False` の扱いを学びます。"
-      en: "Still to come."
+      en: "`P ∨ Q`, negation and `False`: proving a disjunction, discarding one side, and deriving anything from a contradiction."
     prerequisites: [3]
   - number: 5
     id: "quantifiers"
@@ -42,8 +42,8 @@ chapters:
       ja: "全称と存在"
       en: "Forall and exists"
     summary:
-      ja: "近日公開。"
-      en: "Still to come."
+      ja: "∀ は「すべてについて」、∃ は「存在する」。証明は関数であり、証拠はペアです。"
+      en: "`∀` means for all and `∃` means there exists. A proof is a function; evidence is a pair."
     prerequisites: [4]
   - number: 6
     id: "equality"
@@ -51,8 +51,8 @@ chapters:
       ja: "等式と計算"
       en: "Equality and computation"
     summary:
-      ja: "近日公開。"
-      en: "Still to come."
+      ja: "等式は対称で推移し、置換できます。定義的に等しい項はカーネルが同じものとして扱います。"
+      en: "Equalities are symmetric and transitive, and they substitute. The kernel treats definitionally equal terms as the same."
     prerequisites: [5]
   - number: 7
     id: "nat"
@@ -60,8 +60,8 @@ chapters:
       ja: "自然数と帰納法"
       en: "Nat and induction"
     summary:
-      ja: "近日公開。"
-      en: "Still to come."
+      ja: "自然数は 0 と後者から作られます。Nat.rec は「すべての自然数について」を証明する仕組みです。"
+      en: "Nat is built from 0 and successors. `Nat.rec` is how to prove something for every natural number."
     prerequisites: [6]
   - number: 8
     id: "combined"
@@ -69,8 +69,8 @@ chapters:
       ja: "総合演習"
       en: "Combined exercises"
     summary:
-      ja: "近日公開。"
-      en: "Still to come."
+      ja: "これまでの道具を組み合わせます。入れ子の量化子、補題の利用、構成的な論理の範囲でできる証明です。"
+      en: "Combining the tools so far: nested quantifiers, using lemmas, and what constructive logic can and cannot prove."
     prerequisites: [7]
   - number: 9
     id: "classical"
@@ -78,8 +78,8 @@ chapters:
       ja: "古典論理と信頼"
       en: "Classical logic and trust"
     summary:
-      ja: "近日公開。"
-      en: "Still to come."
+      ja: "古典論理は公理に依存します。どの公理を使ったかが証明の信頼を決めます。形式化と意図の違いも学びます。"
+      en: "Classical logic rests on axioms; which axioms a proof used decides how much to trust it. We also separate formal statements from intentions."
     prerequisites: [8]
   - number: 10
     id: "tactics"
@@ -87,6 +87,6 @@ chapters:
       ja: "タクティクスによる証明"
       en: "Proving with tactics"
     summary:
-      ja: "近日公開。"
-      en: "Still to come."
+      ja: "第9章までの証明は項でした。タクティクスはゴールに対して段階的に証明を組み立てる記法で、最後は同じ項になります。"
+      en: "Until now proofs were terms. Tactics build a proof step by step against the goal, and elaborate to the same kind of term."
     prerequisites: [9]

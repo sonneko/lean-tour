@@ -1,0 +1,20 @@
+schemaVersion: 1
+id: "succ-inj"
+contentVersion: 1
+chapter: 6
+prerequisites: ["subst-backward"]
+leanEnvironment: core-init-v1
+title:
+  ja: "後者の単射性"
+  en: "Injectivity of successor"
+trustedDeclaration: "theorem goal_succ_inj (n m : Nat) : Nat.succ n = Nat.succ m → n = m"
+starter: "fun h => ?_"
+policy:
+  phase: terms
+  forbiddenSyntax: []
+  forbiddenConstants: []
+  permittedAxioms: []
+  allowTactics: false
+  maxHeartbeats: 200000
+solutions:
+  - "fun h => Nat.succ.inj h"

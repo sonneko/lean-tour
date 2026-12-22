@@ -1,0 +1,20 @@
+schemaVersion: 1
+id: "contrapositive-chain"
+contentVersion: 1
+chapter: 8
+prerequisites: ["double-neg-and"]
+leanEnvironment: core-init-v1
+title:
+  ja: "対偶の連鎖"
+  en: "A chain of contrapositives"
+trustedDeclaration: "theorem goal_contrapositive_chain (P Q R : Prop) (hpq : P → Q) (hqr : Q → R) : ¬R → ¬P"
+starter: "fun hnR hp => ?_"
+policy:
+  phase: terms
+  forbiddenSyntax: []
+  forbiddenConstants: []
+  permittedAxioms: []
+  allowTactics: false
+  maxHeartbeats: 200000
+solutions:
+  - "fun hnR hp => hnR (hqr (hpq hp))"

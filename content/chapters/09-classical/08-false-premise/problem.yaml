@@ -1,0 +1,20 @@
+schemaVersion: 1
+id: "false-premise"
+contentVersion: 1
+chapter: 9
+prerequisites: ["propext-eq"]
+leanEnvironment: core-init-v1
+title:
+  ja: "偽の前提からは何でも出る"
+  en: "Anything from a false premise"
+trustedDeclaration: "theorem goal_false_premise (P : Prop) : (0 : Nat) = 1 → P"
+starter: "fun h => ?_"
+policy:
+  phase: terms
+  forbiddenSyntax: []
+  forbiddenConstants: []
+  permittedAxioms: []
+  allowTactics: false
+  maxHeartbeats: 200000
+solutions:
+  - "fun h => Nat.noConfusion h"

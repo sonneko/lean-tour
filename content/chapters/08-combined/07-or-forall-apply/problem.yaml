@@ -1,0 +1,20 @@
+schemaVersion: 1
+id: "or-forall-apply"
+contentVersion: 1
+chapter: 8
+prerequisites: ["uncurry-pair"]
+leanEnvironment: core-init-v1
+title:
+  ja: "論理和の全称を適用する"
+  en: "Applying inside a disjunction of universals"
+trustedDeclaration: "theorem goal_or_forall_apply (α : Type) (P Q : α → Prop) : ((∀ x, P x) ∨ (∀ x, Q x)) → ∀ x, P x ∨ Q x"
+starter: "fun h x => ?_"
+policy:
+  phase: terms
+  forbiddenSyntax: []
+  forbiddenConstants: []
+  permittedAxioms: []
+  allowTactics: false
+  maxHeartbeats: 200000
+solutions:
+  - "fun h x => match h with | .inl hf => .inl (hf x) | .inr hg => .inr (hg x)"

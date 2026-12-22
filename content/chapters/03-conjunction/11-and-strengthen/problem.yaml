@@ -1,0 +1,20 @@
+schemaVersion: 1
+id: "and-strengthen"
+contentVersion: 1
+chapter: 3
+prerequisites: ["and-assoc-back"]
+leanEnvironment: core-init-v1
+title:
+  ja: "連言を強める"
+  en: "Strengthening a conjunction"
+trustedDeclaration: "theorem goal_and_strengthen (P Q R : Prop) (h : P ∧ Q) (hq : Q → R) : P ∧ R"
+starter: "?_"
+policy:
+  phase: terms
+  forbiddenSyntax: []
+  forbiddenConstants: []
+  permittedAxioms: []
+  allowTactics: false
+  maxHeartbeats: 200000
+solutions:
+  - "And.intro h.1 (hq h.2)"

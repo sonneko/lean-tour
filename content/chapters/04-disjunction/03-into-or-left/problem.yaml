@@ -1,0 +1,20 @@
+schemaVersion: 1
+id: "into-or-left"
+contentVersion: 1
+chapter: 4
+prerequisites: ["or-inr"]
+leanEnvironment: core-init-v1
+title:
+  ja: "含意から論理和へ"
+  en: "From implication to disjunction"
+trustedDeclaration: "theorem goal_into_or_left (P Q : Prop) : P → P ∨ Q"
+starter: "fun hp => ?_"
+policy:
+  phase: terms
+  forbiddenSyntax: []
+  forbiddenConstants: []
+  permittedAxioms: []
+  allowTactics: false
+  maxHeartbeats: 200000
+solutions:
+  - "fun hp => Or.inl hp"

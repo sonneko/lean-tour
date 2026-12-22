@@ -1,0 +1,20 @@
+schemaVersion: 1
+id: "exists-self"
+contentVersion: 1
+chapter: 5
+prerequisites: ["exists-map"]
+leanEnvironment: core-init-v1
+title:
+  ja: "自分自身の存在"
+  en: "Existence of the self"
+trustedDeclaration: "theorem goal_exists_self (α : Type) (a : α) : ∃ x : α, x = x"
+starter: "?_"
+policy:
+  phase: terms
+  forbiddenSyntax: []
+  forbiddenConstants: []
+  permittedAxioms: []
+  allowTactics: false
+  maxHeartbeats: 200000
+solutions:
+  - "⟨a, Eq.refl a⟩"

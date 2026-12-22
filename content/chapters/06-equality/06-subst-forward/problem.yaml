@@ -1,0 +1,23 @@
+schemaVersion: 1
+id: "subst-forward"
+contentVersion: 1
+chapter: 6
+prerequisites: ["congr-pred"]
+leanEnvironment: core-init-v1
+title:
+  ja: "等号で置換する"
+  en: "Substituting along an equality"
+trustedDeclaration: "theorem goal_subst_forward (P : Nat → Prop) (n m : Nat) (h : n = m) (hn : P n) : P m"
+starter: "?_"
+policy:
+  phase: terms
+  forbiddenSyntax: []
+  forbiddenConstants: []
+  permittedAxioms: []
+  allowTactics: false
+  maxHeartbeats: 200000
+solutions:
+  - "h ▸ hn"
+negatives:
+  - answer: "hn"
+    expect: "rejected"

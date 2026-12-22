@@ -1,0 +1,20 @@
+schemaVersion: 1
+id: "succ-is-add-one"
+contentVersion: 1
+chapter: 6
+prerequisites: ["succ-inj"]
+leanEnvironment: core-init-v1
+title:
+  ja: "後者は +1 です"
+  en: "Successor is +1"
+trustedDeclaration: "theorem goal_succ_is_add_one (n : Nat) : Nat.succ n = n + 1"
+starter: "?_"
+policy:
+  phase: terms
+  forbiddenSyntax: []
+  forbiddenConstants: []
+  permittedAxioms: []
+  allowTactics: false
+  maxHeartbeats: 200000
+solutions:
+  - "rfl"

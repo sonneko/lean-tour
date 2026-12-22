@@ -1,0 +1,21 @@
+schemaVersion: 1
+id: "le-succ-self"
+contentVersion: 1
+chapter: 7
+prerequisites: ["mul-succ-rfl"]
+leanEnvironment: core-init-v1
+title:
+  ja: "自分は後者以下"
+  en: "Self is at most its successor"
+trustedDeclaration: "theorem goal_le_succ_self (n : Nat) : n ≤ Nat.succ n"
+starter: "?_"
+policy:
+  phase: terms
+  forbiddenSyntax: []
+  forbiddenConstants: []
+  permittedAxioms: []
+  allowTactics: false
+  maxHeartbeats: 200000
+solutions:
+  - "Nat.le_succ n"
+  - "Nat.le.step Nat.le.refl"

@@ -1,0 +1,23 @@
+schemaVersion: 1
+id: "zero-add"
+contentVersion: 1
+chapter: 7
+prerequisites: ["compute-mul"]
+leanEnvironment: core-init-v1
+title:
+  ja: "0 を左に足す（帰納法入門）"
+  en: "Adding zero on the left (induction)"
+trustedDeclaration: "theorem goal_zero_add (n : Nat) : 0 + n = n"
+starter: "Nat.rec (motive := fun n => 0 + n = n) ?_ ?_ n"
+policy:
+  phase: terms
+  forbiddenSyntax: []
+  forbiddenConstants: []
+  permittedAxioms: []
+  allowTactics: false
+  maxHeartbeats: 200000
+solutions:
+  - "Nat.rec (motive := fun n => 0 + n = n) rfl (fun k ih => congrArg Nat.succ ih) n"
+negatives:
+  - answer: "rfl"
+    expect: "rejected"

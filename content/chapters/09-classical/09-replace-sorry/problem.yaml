@@ -1,0 +1,20 @@
+schemaVersion: 1
+id: "replace-sorry"
+contentVersion: 1
+chapter: 9
+prerequisites: ["false-premise"]
+leanEnvironment: core-init-v1
+title:
+  ja: "sorry を取り除く"
+  en: "Removing a sorry"
+trustedDeclaration: "theorem goal_replace_sorry : True"
+starter: "sorry"
+policy:
+  phase: terms
+  forbiddenSyntax: []
+  forbiddenConstants: []
+  permittedAxioms: []
+  allowTactics: false
+  maxHeartbeats: 200000
+solutions:
+  - "True.intro"

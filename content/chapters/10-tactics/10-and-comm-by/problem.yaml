@@ -1,0 +1,20 @@
+schemaVersion: 1
+id: "and-comm-by"
+contentVersion: 1
+chapter: 10
+prerequisites: ["induction-zero-add"]
+leanEnvironment: core-init-v1
+title:
+  ja: "タクティクスで連言の交換律"
+  en: "Commutativity of conjunction, with tactics"
+trustedDeclaration: "theorem goal_and_comm_by (P Q : Prop) : P ∧ Q → Q ∧ P"
+starter: "by\n  ?_"
+policy:
+  phase: tactics
+  forbiddenSyntax: []
+  forbiddenConstants: []
+  permittedAxioms: []
+  allowTactics: true
+  maxHeartbeats: 200000
+solutions:
+  - "by\n  intro h\n  cases h with\n  | intro hp hq => exact ⟨hq, hp⟩"

@@ -1,0 +1,21 @@
+schemaVersion: 1
+id: "or-comm"
+contentVersion: 1
+chapter: 4
+prerequisites: ["into-or-left"]
+leanEnvironment: core-init-v1
+title:
+  ja: "論理和の交換律"
+  en: "Commuting a disjunction"
+trustedDeclaration: "theorem goal_or_comm (P Q : Prop) : P ∨ Q → Q ∨ P"
+starter: "fun h => ?_"
+policy:
+  phase: terms
+  forbiddenSyntax: []
+  forbiddenConstants: []
+  permittedAxioms: []
+  allowTactics: false
+  maxHeartbeats: 200000
+solutions:
+  - "fun h => match h with | .inl hp => .inr hp | .inr hq => .inl hq"
+  - "fun h => Or.elim h Or.inr Or.inl"

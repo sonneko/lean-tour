@@ -1,0 +1,20 @@
+schemaVersion: 1
+id: "congr-succ"
+contentVersion: 1
+chapter: 6
+prerequisites: ["eq-trans-chain"]
+leanEnvironment: core-init-v1
+title:
+  ja: "後者に等号を移す"
+  en: "Congruence for successor"
+trustedDeclaration: "theorem goal_congr_succ (n m : Nat) : n = m → Nat.succ n = Nat.succ m"
+starter: "fun h => ?_"
+policy:
+  phase: terms
+  forbiddenSyntax: []
+  forbiddenConstants: []
+  permittedAxioms: []
+  allowTactics: false
+  maxHeartbeats: 200000
+solutions:
+  - "fun h => congrArg Nat.succ h"

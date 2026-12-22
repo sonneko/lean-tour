@@ -1,0 +1,23 @@
+schemaVersion: 1
+id: "forall-apply"
+contentVersion: 1
+chapter: 5
+prerequisites: ["distrib-or-and"]
+leanEnvironment: core-init-v1
+title:
+  ja: "全称を適用する"
+  en: "Applying a universal"
+trustedDeclaration: "theorem goal_forall_apply (α : Type) (P : α → Prop) (h : ∀ x, P x) (a : α) : P a"
+starter: "?_"
+policy:
+  phase: terms
+  forbiddenSyntax: []
+  forbiddenConstants: []
+  permittedAxioms: []
+  allowTactics: false
+  maxHeartbeats: 200000
+solutions:
+  - "h a"
+negatives:
+  - answer: "h"
+    expect: "rejected"

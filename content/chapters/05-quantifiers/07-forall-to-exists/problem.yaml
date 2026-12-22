@@ -1,0 +1,20 @@
+schemaVersion: 1
+id: "forall-to-exists"
+contentVersion: 1
+chapter: 5
+prerequisites: ["exists-elim"]
+leanEnvironment: core-init-v1
+title:
+  ja: "全称から存在へ"
+  en: "From for-all to there-exists"
+trustedDeclaration: "theorem goal_forall_to_exists (α : Type) (P : α → Prop) (a : α) (h : ∀ x, P x) : ∃ x, P x"
+starter: "?_"
+policy:
+  phase: terms
+  forbiddenSyntax: []
+  forbiddenConstants: []
+  permittedAxioms: []
+  allowTactics: false
+  maxHeartbeats: 200000
+solutions:
+  - "⟨a, h a⟩"

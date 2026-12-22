@@ -1,0 +1,20 @@
+schemaVersion: 1
+id: "rw-hyp"
+contentVersion: 1
+chapter: 10
+prerequisites: ["cases-or"]
+leanEnvironment: core-init-v1
+title:
+  ja: "rw で等号を使う"
+  en: "Rewriting with rw"
+trustedDeclaration: "theorem goal_rw_hyp (n m : Nat) (h : n = m) : n + 1 = m + 1"
+starter: "by\n  ?_"
+policy:
+  phase: tactics
+  forbiddenSyntax: []
+  forbiddenConstants: []
+  permittedAxioms: []
+  allowTactics: true
+  maxHeartbeats: 200000
+solutions:
+  - "by rw [h]"

@@ -1,0 +1,20 @@
+schemaVersion: 1
+id: "double-neg-and"
+contentVersion: 1
+chapter: 8
+prerequisites: ["exists-elim-subst"]
+leanEnvironment: core-init-v1
+title:
+  ja: "二重否定の連言"
+  en: "Double negation over a conjunction"
+trustedDeclaration: "theorem goal_double_neg_and (P Q : Prop) : ¬¬(P ∧ Q) → ¬¬P ∧ ¬¬Q"
+starter: "fun h => ?_"
+policy:
+  phase: terms
+  forbiddenSyntax: []
+  forbiddenConstants: []
+  permittedAxioms: []
+  allowTactics: false
+  maxHeartbeats: 200000
+solutions:
+  - "fun h => ⟨fun hnP => h (fun hpq => hnP hpq.1), fun hnQ => h (fun hpq => hnQ hpq.2)⟩"

@@ -1,0 +1,20 @@
+schemaVersion: 1
+id: "not-of-or"
+contentVersion: 1
+chapter: 4
+prerequisites: ["or-elim-both"]
+leanEnvironment: core-init-v1
+title:
+  ja: "論理和の否定から"
+  en: "From the negation of a disjunction"
+trustedDeclaration: "theorem goal_not_of_or (P Q : Prop) : ¬(P ∨ Q) → ¬P"
+starter: "fun h hp => ?_"
+policy:
+  phase: terms
+  forbiddenSyntax: []
+  forbiddenConstants: []
+  permittedAxioms: []
+  allowTactics: false
+  maxHeartbeats: 200000
+solutions:
+  - "fun h hp => h (Or.inl hp)"

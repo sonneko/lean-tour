@@ -1,0 +1,24 @@
+schemaVersion: 1
+id: "exists-from-witness"
+contentVersion: 1
+chapter: 5
+prerequisites: ["forall-swap"]
+leanEnvironment: core-init-v1
+title:
+  ja: "証拠を差し出す"
+  en: "Producing evidence"
+trustedDeclaration: "theorem goal_exists_from_witness (α : Type) (P : α → Prop) (w : α) (hw : P w) : ∃ x, P x"
+starter: "?_"
+policy:
+  phase: terms
+  forbiddenSyntax: []
+  forbiddenConstants: []
+  permittedAxioms: []
+  allowTactics: false
+  maxHeartbeats: 200000
+solutions:
+  - "⟨w, hw⟩"
+  - "Exists.intro w hw"
+negatives:
+  - answer: "⟨hw, w⟩"
+    expect: "rejected"

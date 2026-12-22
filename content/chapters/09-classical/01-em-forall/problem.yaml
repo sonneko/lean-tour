@@ -1,0 +1,23 @@
+schemaVersion: 1
+id: "em-forall"
+contentVersion: 1
+chapter: 9
+prerequisites: ["contrapositive-chain"]
+leanEnvironment: core-init-v1
+title:
+  ja: "排中律"
+  en: "The excluded middle"
+trustedDeclaration: "theorem goal_em_forall : ∀ P : Prop, P ∨ ¬P"
+starter: "?_"
+policy:
+  phase: terms
+  forbiddenSyntax: []
+  forbiddenConstants: []
+  permittedAxioms: ["propext", "Classical.choice", "Quot.sound"]
+  allowTactics: false
+  maxHeartbeats: 200000
+solutions:
+  - "Classical.em"
+negatives:
+  - answer: "fun P => Or.inr (fun hp => hp)"
+    expect: "rejected"

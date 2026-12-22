@@ -1,0 +1,20 @@
+schemaVersion: 1
+id: "exists-elim-subst"
+contentVersion: 1
+chapter: 8
+prerequisites: ["or-forall-apply"]
+leanEnvironment: core-init-v1
+title:
+  ja: "存在を等号で消す"
+  en: "Eliminating an existential with an equality"
+trustedDeclaration: "theorem goal_exists_elim_subst (P : Nat → Prop) (a : Nat) : (∃ x, P x ∧ x = a) → P a"
+starter: "fun h => ?_"
+policy:
+  phase: terms
+  forbiddenSyntax: []
+  forbiddenConstants: []
+  permittedAxioms: []
+  allowTactics: false
+  maxHeartbeats: 200000
+solutions:
+  - "fun h => match h with | ⟨x, hx, hxa⟩ => hxa ▸ hx"

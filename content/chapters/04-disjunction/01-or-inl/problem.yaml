@@ -1,0 +1,23 @@
+schemaVersion: 1
+id: "or-inl"
+contentVersion: 1
+chapter: 4
+prerequisites: ["and-four"]
+leanEnvironment: core-init-v1
+title:
+  ja: "左から作る"
+  en: "Proving a disjunction from the left"
+trustedDeclaration: "theorem goal_or_inl (P Q : Prop) (hp : P) : P ∨ Q"
+starter: "?_"
+policy:
+  phase: terms
+  forbiddenSyntax: []
+  forbiddenConstants: []
+  permittedAxioms: []
+  allowTactics: false
+  maxHeartbeats: 200000
+solutions:
+  - "Or.inl hp"
+negatives:
+  - answer: "Or.inr hp"
+    expect: "rejected"

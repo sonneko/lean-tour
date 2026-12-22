@@ -1,0 +1,23 @@
+schemaVersion: 1
+id: "eq-symm"
+contentVersion: 1
+chapter: 6
+prerequisites: ["forall-const"]
+leanEnvironment: core-init-v1
+title:
+  ja: "等号の対称性"
+  en: "Symmetry of equality"
+trustedDeclaration: "theorem goal_eq_symm (α : Type) (a b : α) : a = b → b = a"
+starter: "fun h => ?_"
+policy:
+  phase: terms
+  forbiddenSyntax: []
+  forbiddenConstants: []
+  permittedAxioms: []
+  allowTactics: false
+  maxHeartbeats: 200000
+solutions:
+  - "fun h => h.symm"
+negatives:
+  - answer: "fun h => h"
+    expect: "rejected"

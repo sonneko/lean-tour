@@ -1,0 +1,21 @@
+schemaVersion: 1
+id: "and-four"
+contentVersion: 1
+chapter: 3
+prerequisites: ["and-strengthen"]
+leanEnvironment: core-init-v1
+title:
+  ja: "4つのペアを作る"
+  en: "A fourfold conjunction"
+trustedDeclaration: "theorem goal_and_four (P Q R S : Prop) (hp : P) (hq : Q) (hr : R) (hs : S) : P ∧ Q ∧ R ∧ S"
+starter: "?_"
+policy:
+  phase: terms
+  forbiddenSyntax: []
+  forbiddenConstants: []
+  permittedAxioms: []
+  allowTactics: false
+  maxHeartbeats: 200000
+solutions:
+  - "And.intro hp (And.intro hq (And.intro hr hs))"
+  - "⟨hp, hq, hr, hs⟩"

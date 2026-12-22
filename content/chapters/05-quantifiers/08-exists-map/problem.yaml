@@ -1,0 +1,20 @@
+schemaVersion: 1
+id: "exists-map"
+contentVersion: 1
+chapter: 5
+prerequisites: ["forall-to-exists"]
+leanEnvironment: core-init-v1
+title:
+  ja: "存在を写像する"
+  en: "Mapping an existential"
+trustedDeclaration: "theorem goal_exists_map (α : Type) (P Q : α → Prop) (f : ∀ x, P x → Q x) : (∃ x, P x) → ∃ x, Q x"
+starter: "fun h => ?_"
+policy:
+  phase: terms
+  forbiddenSyntax: []
+  forbiddenConstants: []
+  permittedAxioms: []
+  allowTactics: false
+  maxHeartbeats: 200000
+solutions:
+  - "fun h => match h with | ⟨x, hx⟩ => ⟨x, f x hx⟩"

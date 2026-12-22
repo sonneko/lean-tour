@@ -1,0 +1,20 @@
+schemaVersion: 1
+id: "mul-succ-rfl"
+contentVersion: 1
+chapter: 7
+prerequisites: ["double-succ-rfl"]
+leanEnvironment: core-init-v1
+title:
+  ja: "succ を右に掛ける計算"
+  en: "Multiplying by a successor, by computation"
+trustedDeclaration: "theorem goal_mul_succ_rfl (n m : Nat) : n * Nat.succ m = n * m + n"
+starter: "?_"
+policy:
+  phase: terms
+  forbiddenSyntax: []
+  forbiddenConstants: []
+  permittedAxioms: []
+  allowTactics: false
+  maxHeartbeats: 200000
+solutions:
+  - "rfl"

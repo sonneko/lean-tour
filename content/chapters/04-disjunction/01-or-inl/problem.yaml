@@ -2,7 +2,7 @@ schemaVersion: 1
 id: "or-inl"
 contentVersion: 1
 chapter: 4
-prerequisites: ["and-four"]
+prerequisites: ["iff-comm"]
 leanEnvironment: core-init-v1
 title:
   ja: "左から作る"

@@ -2,7 +2,7 @@ schemaVersion: 1
 id: "apply-hyp"
 contentVersion: 1
 chapter: 2
-prerequisites: ["nested-impl"]
+prerequisites: ["decide-true"]
 leanEnvironment: core-init-v1
 title:
   ja: "仮定を適用する"

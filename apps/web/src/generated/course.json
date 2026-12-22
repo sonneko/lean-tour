@@ -516,11 +516,99 @@
     },
     {
       "schemaVersion": 1,
+      "id": "bool-and-true",
+      "contentVersion": 1,
+      "chapter": 1,
+      "prerequisites": [
+        "nested-impl"
+      ],
+      "leanEnvironment": "core-init-v1",
+      "title": {
+        "ja": "ブール値の場合分け",
+        "en": "Case analysis on Bool"
+      },
+      "trustedDeclaration": "theorem goal_bool_and_true (b : Bool) : (b && true) = b",
+      "starter": "match b with\n  | true => ?_\n  | false => ?_",
+      "policy": {
+        "phase": "terms",
+        "forbiddenSyntax": [],
+        "forbiddenConstants": [],
+        "permittedAxioms": [],
+        "allowTactics": false,
+        "maxHeartbeats": 200000
+      },
+      "solutions": [
+        "match b with | true => rfl | false => rfl"
+      ],
+      "folder": "chapters/01-values/09-bool-and-true",
+      "statement": {
+        "ja": "`b && true = b` をすべてのブール値 `b` について示します。`b` は変数ですが、`true` と `false` の2通りの値しか持ちません。\n\n`match` で場合分けすると、各場合の両辺は計算で揃います。",
+        "en": "Prove `b && true = b` for every boolean `b`. A variable, but `b` takes only two values: `true` and `false`.\n\nCase-split with `match`; in each case both sides compute to the same value."
+      },
+      "hints": {
+        "ja": [
+          "`b` が取りうる値を考えます。",
+          "`match b with` で `true` と `false` に分けます。",
+          "`match b with | true => rfl | false => rfl` です。"
+        ],
+        "en": [
+          "Think about the values `b` can take.",
+          "Split with `match b with` into `true` and `false`.",
+          "`match b with | true => rfl | false => rfl`."
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "decide-true",
+      "contentVersion": 1,
+      "chapter": 1,
+      "prerequisites": [
+        "bool-and-true"
+      ],
+      "leanEnvironment": "core-init-v1",
+      "title": {
+        "ja": "decide の計算",
+        "en": "Computing with decide"
+      },
+      "trustedDeclaration": "theorem goal_decide_true : decide (2 ≤ 3) = true",
+      "starter": "?_",
+      "policy": {
+        "phase": "terms",
+        "forbiddenSyntax": [],
+        "forbiddenConstants": [],
+        "permittedAxioms": [],
+        "allowTactics": false,
+        "maxHeartbeats": 200000
+      },
+      "solutions": [
+        "rfl"
+      ],
+      "folder": "chapters/01-values/10-decide-true",
+      "statement": {
+        "ja": "`decide (2 ≤ 3) = true` を示します。`2 ≤ 3` は決定可能な命題で、`decide` はその判定結果をブール値に変換します。\n\n両辺は `true` まで計算できます。",
+        "en": "Prove `decide (2 ≤ 3) = true`. The proposition `2 ≤ 3` is decidable, and `decide` turns its verdict into a boolean.\n\nBoth sides compute to `true`."
+      },
+      "hints": {
+        "ja": [
+          "左辺を計算します。",
+          "`2 ≤ 3` は成り立つので判定は `true` になります。",
+          "`rfl` です。"
+        ],
+        "en": [
+          "Compute the left side.",
+          "`2 ≤ 3` holds, so the verdict is `true`.",
+          "`rfl`."
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
       "id": "apply-hyp",
       "contentVersion": 1,
       "chapter": 2,
       "prerequisites": [
-        "nested-impl"
+        "decide-true"
       ],
       "leanEnvironment": "core-init-v1",
       "title": {
@@ -1059,11 +1147,143 @@
     },
     {
       "schemaVersion": 1,
+      "id": "inj-comp",
+      "contentVersion": 1,
+      "chapter": 2,
+      "prerequisites": [
+        "feed-function"
+      ],
+      "leanEnvironment": "core-init-v1",
+      "title": {
+        "ja": "単射の合成",
+        "en": "Composing injections"
+      },
+      "trustedDeclaration": "theorem goal_inj_comp {α β γ : Type} (f : α → β) (g : β → γ) (hf : ∀ a b, f a = f b → a = b) (hg : ∀ x y, g x = g y → x = y) : ∀ a b, g (f a) = g (f b) → a = b",
+      "starter": "fun a b h => ?_",
+      "policy": {
+        "phase": "terms",
+        "forbiddenSyntax": [],
+        "forbiddenConstants": [],
+        "permittedAxioms": [],
+        "allowTactics": false,
+        "maxHeartbeats": 200000
+      },
+      "solutions": [
+        "fun a b h => hf a b (hg (f a) (f b) h)"
+      ],
+      "folder": "chapters/02-functions/13-inj-comp",
+      "statement": {
+        "ja": "`hf` は「`f` は単射である（値が等しければ元も等しい）」こと、`hg` は「`g` は単射である」ことを表します。合成した関数も単射であることを示します。\n\n`g (f a) = g (f b)` から、まず `hg` で一段内側の等式を得て、次に `hf` を使います。",
+        "en": "`hf` says `f` is injective (equal values come from equal inputs) and `hg` says the same for `g`. Show the composite is injective too.\n\nFrom `g (f a) = g (f b)`, first use `hg` to get an inner equality, then `hf`."
+      },
+      "hints": {
+        "ja": [
+          "`hg` を `f a` と `f b` に適用します。",
+          "得られた等式に `hf` を適用します。",
+          "`fun a b h => hf a b (hg (f a) (f b) h)` です。"
+        ],
+        "en": [
+          "Apply `hg` to `f a` and `f b`.",
+          "Apply `hf` to the equality you get.",
+          "`fun a b h => hf a b (hg (f a) (f b) h)`."
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "surj-comp",
+      "contentVersion": 1,
+      "chapter": 2,
+      "prerequisites": [
+        "inj-comp"
+      ],
+      "leanEnvironment": "core-init-v1",
+      "title": {
+        "ja": "全射の合成",
+        "en": "Composing surjections"
+      },
+      "trustedDeclaration": "theorem goal_surj_comp {α β γ : Type} (f : α → β) (g : β → γ) (hf : ∀ y, ∃ x, f x = y) (hg : ∀ z, ∃ y, g y = z) : ∀ z, ∃ x, g (f x) = z",
+      "starter": "fun z => ?_",
+      "policy": {
+        "phase": "terms",
+        "forbiddenSyntax": [],
+        "forbiddenConstants": [],
+        "permittedAxioms": [],
+        "allowTactics": false,
+        "maxHeartbeats": 200000
+      },
+      "solutions": [
+        "fun z => match hg z with | ⟨y, hy⟩ => match hf y with | ⟨x, hx⟩ => ⟨x, (congrArg g hx).trans hy⟩"
+      ],
+      "folder": "chapters/02-functions/14-surj-comp",
+      "statement": {
+        "ja": "`hg` は「`g` は全射である（どの先にも届く元がある）」こと、`hf` は「`f` は全射である」ことを表します。合成も全射であることを示します。\n\n目標 `z` に対して `hg` で手がかり `y` を得て、`hf` でさらにたどります。",
+        "en": "`hg` says `g` is surjective (every target is reached) and `hf` says the same for `f`. Show the composite is surjective too.\n\nFor a target `z`, use `hg` to find a clue `y`, then follow it with `hf`."
+      },
+      "hints": {
+        "ja": [
+          "まず `hg z` を分解します。",
+          "次に `hf y` を分解し、`g` を両辺に適用します。",
+          "`fun z => match hg z with | ⟨y, hy⟩ => match hf y with | ⟨x, hx⟩ => ⟨x, (congrArg g hx).trans hy⟩` です。"
+        ],
+        "en": [
+          "First take apart `hg z`.",
+          "Then take apart `hf y` and apply `g` to both sides.",
+          "`fun z => match hg z with | ⟨y, hy⟩ => match hf y with | ⟨x, hx⟩ => ⟨x, (congrArg g hx).trans hy⟩`."
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "inverse-inj",
+      "contentVersion": 1,
+      "chapter": 2,
+      "prerequisites": [
+        "surj-comp"
+      ],
+      "leanEnvironment": "core-init-v1",
+      "title": {
+        "ja": "左逆関数から単射へ",
+        "en": "A left inverse gives injectivity"
+      },
+      "trustedDeclaration": "theorem goal_inverse_inj {α β : Type} (f : α → β) (g : β → α) (h : ∀ a, g (f a) = a) : ∀ a b, f a = f b → a = b",
+      "starter": "fun a b hab => ?_",
+      "policy": {
+        "phase": "terms",
+        "forbiddenSyntax": [],
+        "forbiddenConstants": [],
+        "permittedAxioms": [],
+        "allowTactics": false,
+        "maxHeartbeats": 200000
+      },
+      "solutions": [
+        "fun a b hab => (h a).symm.trans ((congrArg g hab).trans (h b))"
+      ],
+      "folder": "chapters/02-functions/15-inverse-inj",
+      "statement": {
+        "ja": "`g` は `f` の左逆関数です（`f` で進めて `g` で戻すと元に戻ります）。左逆関数があれば `f` は単射であることを示します。\n\n`f a = f b` の両辺に `g` を適用し、`h` で元に戻します。",
+        "en": "`g` is a left inverse of `f`: go by `f`, come back by `g`, and you are home. Show that a left inverse makes `f` injective.\n\nApply `g` to both sides of `f a = f b` and come back with `h`."
+      },
+      "hints": {
+        "ja": [
+          "両辺に `g` を適用します。",
+          "`h a` と `h b` で元に戻ります。",
+          "`(h a).symm.trans ((congrArg g hab).trans (h b))` です。"
+        ],
+        "en": [
+          "Apply `g` to both sides.",
+          "Come back with `h a` and `h b`.",
+          "`(h a).symm.trans ((congrArg g hab).trans (h b))`."
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
       "id": "and-intro",
       "contentVersion": 1,
       "chapter": 3,
       "prerequisites": [
-        "const-order"
+        "inverse-inj"
       ],
       "leanEnvironment": "core-init-v1",
       "title": {
@@ -1591,11 +1811,143 @@
     },
     {
       "schemaVersion": 1,
+      "id": "iff-intro",
+      "contentVersion": 1,
+      "chapter": 3,
+      "prerequisites": [
+        "and-four"
+      ],
+      "leanEnvironment": "core-init-v1",
+      "title": {
+        "ja": "同値を作る",
+        "en": "Building an equivalence"
+      },
+      "trustedDeclaration": "theorem goal_iff_intro (P Q : Prop) (f : P → Q) (g : Q → P) : P ↔ Q",
+      "starter": "?_",
+      "policy": {
+        "phase": "terms",
+        "forbiddenSyntax": [],
+        "forbiddenConstants": [],
+        "permittedAxioms": [],
+        "allowTactics": false,
+        "maxHeartbeats": 200000
+      },
+      "solutions": [
+        "⟨f, g⟩"
+      ],
+      "folder": "chapters/03-conjunction/13-iff-intro",
+      "statement": {
+        "ja": "`P ↔ Q` は「P なら Q」と「Q なら P」の2つの含意のペアです。2つの関数から同値を作ります。\n\nペアの作り方は連言と同じです。",
+        "en": "`P ↔ Q` is a pair of implications: `P` gives `Q`, and `Q` gives `P`. Build the equivalence from the two functions.\n\nPairing works just like conjunction."
+      },
+      "hints": {
+        "ja": [
+          "`P ↔ Q` の中身を考えます。",
+          "前方向と後方向の2つの関数を並べます。",
+          "`⟨f, g⟩` です。"
+        ],
+        "en": [
+          "Look inside `P ↔ Q`.",
+          "Line up the forward and backward functions.",
+          "`⟨f, g⟩`."
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "iff-elim",
+      "contentVersion": 1,
+      "chapter": 3,
+      "prerequisites": [
+        "iff-intro"
+      ],
+      "leanEnvironment": "core-init-v1",
+      "title": {
+        "ja": "同値を使う",
+        "en": "Using an equivalence"
+      },
+      "trustedDeclaration": "theorem goal_iff_elim (P Q : Prop) (h : P ↔ Q) (hp : P) : Q",
+      "starter": "?_",
+      "policy": {
+        "phase": "terms",
+        "forbiddenSyntax": [],
+        "forbiddenConstants": [],
+        "permittedAxioms": [],
+        "allowTactics": false,
+        "maxHeartbeats": 200000
+      },
+      "solutions": [
+        "h.mp hp"
+      ],
+      "folder": "chapters/03-conjunction/14-iff-elim",
+      "statement": {
+        "ja": "同値 `h : P ↔ Q` と `P` の証明から `Q` を得ます。\n\n前方向の射影 `.mp` を使います。",
+        "en": "From an equivalence `h : P ↔ Q` and a proof of `P`, get a proof of `Q`.\n\nUse the forward projection `.mp`."
+      },
+      "hints": {
+        "ja": [
+          "前方向に進む射影を考えます。",
+          "`h.mp` は `P` を受け取ります。",
+          "`h.mp hp` です。"
+        ],
+        "en": [
+          "Think of the forward projection.",
+          "`h.mp` takes a `P`.",
+          "`h.mp hp`."
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "iff-comm",
+      "contentVersion": 1,
+      "chapter": 3,
+      "prerequisites": [
+        "iff-elim"
+      ],
+      "leanEnvironment": "core-init-v1",
+      "title": {
+        "ja": "同値の交換律",
+        "en": "Commutativity of equivalence"
+      },
+      "trustedDeclaration": "theorem goal_iff_comm (P Q : Prop) (h : P ↔ Q) : Q ↔ P",
+      "starter": "?_",
+      "policy": {
+        "phase": "terms",
+        "forbiddenSyntax": [],
+        "forbiddenConstants": [],
+        "permittedAxioms": [],
+        "allowTactics": false,
+        "maxHeartbeats": 200000
+      },
+      "solutions": [
+        "⟨h.mpr, h.mp⟩"
+      ],
+      "folder": "chapters/03-conjunction/15-iff-comm",
+      "statement": {
+        "ja": "`P ↔ Q` から `Q ↔ P` を作ります。2つの射影を入れ替えるだけです。\n\n後方向の射影 `.mpr` が新しい前方向になります。",
+        "en": "Build `Q ↔ P` from `P ↔ Q` by swapping the two projections.\n\nThe backward projection `.mpr` becomes the new forward one."
+      },
+      "hints": {
+        "ja": [
+          "ペアを作り直します。",
+          "順序は `mpr`、`mp` です。",
+          "`⟨h.mpr, h.mp⟩` です。"
+        ],
+        "en": [
+          "Rebuild the pair.",
+          "The order is `mpr`, then `mp`.",
+          "`⟨h.mpr, h.mp⟩`."
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
       "id": "or-inl",
       "contentVersion": 1,
       "chapter": 4,
       "prerequisites": [
-        "and-four"
+        "iff-comm"
       ],
       "leanEnvironment": "core-init-v1",
       "title": {
@@ -2127,11 +2479,143 @@
     },
     {
       "schemaVersion": 1,
+      "id": "knights-pair",
+      "contentVersion": 1,
+      "chapter": 4,
+      "prerequisites": [
+        "distrib-or-and"
+      ],
+      "leanEnvironment": "core-init-v1",
+      "title": {
+        "ja": "騎士とナーヴ①：2人の発言",
+        "en": "Knights and knaves 1: two statements"
+      },
+      "trustedDeclaration": "theorem goal_knights_pair (A B : Prop) (hA : A ↔ ¬B) (hB : B ↔ A) : ¬A ∧ ¬B",
+      "starter": "?_",
+      "policy": {
+        "phase": "terms",
+        "forbiddenSyntax": [],
+        "forbiddenConstants": [],
+        "permittedAxioms": [],
+        "allowTactics": false,
+        "maxHeartbeats": 200000
+      },
+      "solutions": [
+        "let hna : ¬A := fun ha => (hA.mp ha) (hB.mpr ha); ⟨hna, fun hb => hna (hB.mp hb)⟩"
+      ],
+      "folder": "chapters/04-disjunction/13-knights-pair",
+      "statement": {
+        "ja": "騎士は真実だけを言い、ナーヴは嘘だけを言います。`A` を「A は騎士である」、 `B` を「B は騎士である」と置きます。\n\nA は「B はナーヴ」と言い（`hA : A ↔ ¬B`）、B は「A は騎士」と言います（`hB : B ↔ A`）。2人ともナーヴであること、つまり `¬A ∧ ¬B` を示します。",
+        "en": "Knights always tell the truth and knaves always lie. Let `A` mean “A is a knight” and `B` mean “B is a knight”.\n\nA says “B is a knave” (`hA : A ↔ ¬B`) and B says “A is a knight” (`hB : B ↔ A`). Show both are knaves: `¬A ∧ ¬B`."
+      },
+      "hints": {
+        "ja": [
+          "まず `¬A` を示します。`A` と仮定すると `hA` から `¬B` が得られます。",
+          "`hB` から `B` も得られるので矛盾します。`¬B` は `¬A` から従います。",
+          "`let hna : ¬A := fun ha => (hA.mp ha) (hB.mpr ha); ⟨hna, fun hb => hna (hB.mp hb)⟩` です。"
+        ],
+        "en": [
+          "First show `¬A`. Assume `A`; then `hA` gives `¬B`.",
+          "`hB` also gives `B`, a contradiction. Then `¬B` follows from `¬A`.",
+          "`let hna : ¬A := fun ha => (hA.mp ha) (hB.mpr ha); ⟨hna, fun hb => hna (hB.mp hb)⟩`."
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "knights-says-and",
+      "contentVersion": 1,
+      "chapter": 4,
+      "prerequisites": [
+        "knights-pair"
+      ],
+      "leanEnvironment": "core-init-v1",
+      "title": {
+        "ja": "騎士とナーヴ②：自己言及の発言",
+        "en": "Knights and knaves 2: a self-referential claim"
+      },
+      "trustedDeclaration": "theorem goal_knights_says_and (A B : Prop) (hA : A ↔ B ∧ ¬A) : ¬A ∧ ¬B",
+      "starter": "?_",
+      "policy": {
+        "phase": "terms",
+        "forbiddenSyntax": [],
+        "forbiddenConstants": [],
+        "permittedAxioms": [],
+        "allowTactics": false,
+        "maxHeartbeats": 200000
+      },
+      "solutions": [
+        "let hna : ¬A := fun ha => (hA.mp ha).2 ha; ⟨hna, fun hb => hna (hA.mpr ⟨hb, hna⟩)⟩"
+      ],
+      "folder": "chapters/04-disjunction/14-knights-says-and",
+      "statement": {
+        "ja": "A は「B は騎士で、私はナーヴ」と言います（`hA : A ↔ B ∧ ¬A`）。\n\nA が騎士なら、その発言の後半「私はナーヴ」と矛盾します。まず `¬A` を示し、そこから `¬B` を導きます。",
+        "en": "A says “B is a knight and I am a knave” (`hA : A ↔ B ∧ ¬A`).\n\nIf A were a knight, the second half of the claim would contradict it. First show `¬A`, then derive `¬B` from it."
+      },
+      "hints": {
+        "ja": [
+          "`hA.mp ha` の後半を使います。",
+          "`¬A` が分かれば、`B` なら発言が真になって A が騎士になるはずです。",
+          "`let hna : ¬A := fun ha => (hA.mp ha).2 ha; ⟨hna, fun hb => hna (hA.mpr ⟨hb, hna⟩)⟩` です。"
+        ],
+        "en": [
+          "Use the second half of `hA.mp ha`.",
+          "Once `¬A` is known, `B` would make the claim true and A a knight — contradiction.",
+          "`let hna : ¬A := fun ha => (hA.mp ha).2 ha; ⟨hna, fun hb => hna (hA.mpr ⟨hb, hna⟩)⟩`."
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "knights-cycle",
+      "contentVersion": 1,
+      "chapter": 4,
+      "prerequisites": [
+        "knights-says-and"
+      ],
+      "leanEnvironment": "core-init-v1",
+      "title": {
+        "ja": "騎士とナーヴ③：3人の循環",
+        "en": "Knights and knaves 3: a cycle of three"
+      },
+      "trustedDeclaration": "theorem goal_knights_cycle (A B C : Prop) (hA : A ↔ ¬B) (hB : B ↔ ¬C) (hC : C ↔ ¬A) : False",
+      "starter": "?_",
+      "policy": {
+        "phase": "terms",
+        "forbiddenSyntax": [],
+        "forbiddenConstants": [],
+        "permittedAxioms": [],
+        "allowTactics": false,
+        "maxHeartbeats": 200000
+      },
+      "solutions": [
+        "let hna : ¬A := fun ha => let hnb : ¬B := hA.mp ha; let hnnc : ¬¬C := fun hnc => hnb (hB.mpr hnc); let hnnna : ¬¬¬A := fun hnna => hnnc (fun hc => hnna (hC.mp hc)); hnnna (fun hna2 => hna2 ha); let hc : C := hC.mpr hna; let hnb : ¬B := fun hb => (hB.mp hb) hc; hna (hA.mpr hnb)"
+      ],
+      "folder": "chapters/04-disjunction/15-knights-cycle",
+      "statement": {
+        "ja": "3人が次のように言います。A は「B はナーヴ」（`hA : A ↔ ¬B`）、B は「C はナーヴ」（`hB : B ↔ ¬C`）、C は「A はナーヴ」（`hC : C ↔ ¬A`）。\n\nこの3つの発言は両立しません。`False` を導きます。発言をたどると否定が3回重なり、三重否定 `¬¬¬A` は `¬A` と同格に扱えることを使うと、`A ↔ ¬A` の形に帰着できます。",
+        "en": "Three people speak. A says “B is a knave” (`hA : A ↔ ¬B`), B says “C is a knave” (`hB : B ↔ ¬C`), and C says “A is a knave” (`hC : C ↔ ¬A`).\n\nThe three claims cannot all hold; derive `False`. Following the cycle piles up three negations, and triple negation reduces to a single one, giving the shape `A ↔ ¬A`."
+      },
+      "hints": {
+        "ja": [
+          "まず `¬A` を示します。`A` と仮定すると `hA` から `¬B` が得られます。",
+          "`¬B` から `¬¬C` が、`¬¬C` から `¬¬¬A` が得られます。三重否定をほどくと `¬A` に戻ります。",
+          "解答は `let` を重ねた項です。ヒントの流れどおりに組み立ててください。"
+        ],
+        "en": [
+          "First show `¬A`. Assuming `A`, `hA` gives `¬B`.",
+          "From `¬B` get `¬¬C`, and from that `¬¬¬A`; unwrapping triple negation returns `¬A`.",
+          "The answer is a term built from nested `let`s; assemble it following the hints."
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
       "id": "forall-apply",
       "contentVersion": 1,
       "chapter": 5,
       "prerequisites": [
-        "distrib-or-and"
+        "knights-cycle"
       ],
       "leanEnvironment": "core-init-v1",
       "title": {
@@ -2668,11 +3152,99 @@
     },
     {
       "schemaVersion": 1,
+      "id": "sigma-nonempty",
+      "contentVersion": 1,
+      "chapter": 5,
+      "prerequisites": [
+        "forall-const"
+      ],
+      "leanEnvironment": "core-init-v1",
+      "title": {
+        "ja": "依存ペアを作る",
+        "en": "Building a dependent pair"
+      },
+      "trustedDeclaration": "theorem goal_sigma_nonempty (P : Nat → Type) (k : Nat) (hk : P k) : Nonempty (Sigma P)",
+      "starter": "?_",
+      "policy": {
+        "phase": "terms",
+        "forbiddenSyntax": [],
+        "forbiddenConstants": [],
+        "permittedAxioms": [],
+        "allowTactics": false,
+        "maxHeartbeats": 200000
+      },
+      "solutions": [
+        "⟨Sigma.mk k hk⟩"
+      ],
+      "folder": "chapters/05-quantifiers/13-sigma-nonempty",
+      "statement": {
+        "ja": "`Sigma P` は「番号 `n` と、それに依存する値 `P n`」のペアの型です。`k` と `hk : P k` からペアを作ります。\n\n`Sigma.mk` で作り、`Nonempty` に包みます。",
+        "en": "`Sigma P` is the type of pairs: a number `n` together with a value of the dependent type `P n`. Build one from `k` and `hk : P k`.\n\nMake it with `Sigma.mk` and wrap it in `Nonempty`."
+      },
+      "hints": {
+        "ja": [
+          "ペアの材料を揃えます。",
+          "`Sigma.mk k hk` で作ります。",
+          "`⟨Sigma.mk k hk⟩` です。"
+        ],
+        "en": [
+          "Gather the ingredients of the pair.",
+          "Build it with `Sigma.mk k hk`.",
+          "`⟨Sigma.mk k hk⟩`."
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "sigma-eta",
+      "contentVersion": 1,
+      "chapter": 5,
+      "prerequisites": [
+        "sigma-nonempty"
+      ],
+      "leanEnvironment": "core-init-v1",
+      "title": {
+        "ja": "依存ペアの分解と再構成",
+        "en": "Taking a dependent pair apart and rebuilding it"
+      },
+      "trustedDeclaration": "theorem goal_sigma_eta (P : Nat → Type) (s : Sigma P) : Sigma.mk s.1 s.2 = s",
+      "starter": "match s with\n  | ⟨x, hx⟩ => ?_",
+      "policy": {
+        "phase": "terms",
+        "forbiddenSyntax": [],
+        "forbiddenConstants": [],
+        "permittedAxioms": [],
+        "allowTactics": false,
+        "maxHeartbeats": 200000
+      },
+      "solutions": [
+        "match s with | ⟨x, hx⟩ => rfl"
+      ],
+      "folder": "chapters/05-quantifiers/14-sigma-eta",
+      "statement": {
+        "ja": "依存ペア `s` を成分に分解して作り直すと元に戻ります。\n\n`s` で場合分けすると、分解した成分がそのまま戻ります。",
+        "en": "Take a dependent pair `s` apart and rebuild it; you get `s` back.\n\nCase-split on `s`; the components come back as themselves."
+      },
+      "hints": {
+        "ja": [
+          "`s` を分解します。",
+          "`match s with` で中身を取り出します。",
+          "`match s with | ⟨x, hx⟩ => rfl` です。"
+        ],
+        "en": [
+          "Take `s` apart.",
+          "Unpack it with `match s with`.",
+          "`match s with | ⟨x, hx⟩ => rfl`."
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
       "id": "eq-symm",
       "contentVersion": 1,
       "chapter": 6,
       "prerequisites": [
-        "forall-const"
+        "sigma-eta"
       ],
       "leanEnvironment": "core-init-v1",
       "title": {
@@ -3208,11 +3780,99 @@
     },
     {
       "schemaVersion": 1,
+      "id": "heq-congr",
+      "contentVersion": 1,
+      "chapter": 6,
+      "prerequisites": [
+        "compute-mul"
+      ],
+      "leanEnvironment": "core-init-v1",
+      "title": {
+        "ja": "依存先での等号",
+        "en": "Equality across dependent types"
+      },
+      "trustedDeclaration": "theorem goal_heq_congr (P : Nat → Type) (f : ∀ n, P n) (a b : Nat) (h : a = b) : HEq (f a) (f b)",
+      "starter": "?_",
+      "policy": {
+        "phase": "terms",
+        "forbiddenSyntax": [],
+        "forbiddenConstants": [],
+        "permittedAxioms": [],
+        "allowTactics": false,
+        "maxHeartbeats": 200000
+      },
+      "solutions": [
+        "h ▸ HEq.rfl"
+      ],
+      "folder": "chapters/06-equality/13-heq-congr",
+      "statement": {
+        "ja": "`a = b` のとき、`f a` と `f b` は同じとは限らず、型 `P a` と `P b` 自体が異なります。そこで、型が違っても比べられる異種等号 `HEq` を使います。\n\n`h` で型を運ぶと、運ぶ前は `HEq.rfl` の形に揃います。",
+        "en": "When `a = b`, the values `f a` and `f b` need not even have the same type: `P a` and `P b` may differ. Use heterogeneous equality `HEq`, which compares values across types.\n\nTransporting along `h` lines the goal up with `HEq.rfl`."
+      },
+      "hints": {
+        "ja": [
+          "まず `HEq.rfl` を考えます。",
+          "`h` で型 `P a` を `P b` へ運びます。",
+          "`h ▸ HEq.rfl` です。"
+        ],
+        "en": [
+          "Start from `HEq.rfl`.",
+          "Transport the type `P a` to `P b` along `h`.",
+          "`h ▸ HEq.rfl`."
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "proof-irrel",
+      "contentVersion": 1,
+      "chapter": 6,
+      "prerequisites": [
+        "heq-congr"
+      ],
+      "leanEnvironment": "core-init-v1",
+      "title": {
+        "ja": "証明の無味別性",
+        "en": "Proof irrelevance"
+      },
+      "trustedDeclaration": "theorem goal_proof_irrel (P : Prop) (hp hq : P) : hp = hq",
+      "starter": "?_",
+      "policy": {
+        "phase": "terms",
+        "forbiddenSyntax": [],
+        "forbiddenConstants": [],
+        "permittedAxioms": [],
+        "allowTactics": false,
+        "maxHeartbeats": 200000
+      },
+      "solutions": [
+        "rfl"
+      ],
+      "folder": "chapters/06-equality/14-proof-irrel",
+      "statement": {
+        "ja": "同じ命題 `P` の証明 `hp` と `hq` は等しいです。Lean では命題の証明は定義的に無味別（proof irrelevant）だからです。\n\n証明は `rfl` です。",
+        "en": "Two proofs `hp` and `hq` of the same proposition `P` are equal, because proofs of propositions are definitionally irrelevant in Lean.\n\nThe proof is `rfl`."
+      },
+      "hints": {
+        "ja": [
+          "2つの証明を比べます。",
+          "命題の証明同士は定義的に等しいです。",
+          "`rfl` です。"
+        ],
+        "en": [
+          "Compare the two proofs.",
+          "Proofs of a proposition are definitionally equal.",
+          "`rfl`."
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
       "id": "zero-add",
       "contentVersion": 1,
       "chapter": 7,
       "prerequisites": [
-        "compute-mul"
+        "proof-irrel"
       ],
       "leanEnvironment": "core-init-v1",
       "title": {
@@ -3864,11 +4524,281 @@
     },
     {
       "schemaVersion": 1,
+      "id": "add-comm",
+      "contentVersion": 1,
+      "chapter": 7,
+      "prerequisites": [
+        "add-assoc"
+      ],
+      "leanEnvironment": "core-init-v1",
+      "title": {
+        "ja": "加算の交換律（induction）",
+        "en": "Commutativity of addition (induction)"
+      },
+      "trustedDeclaration": "theorem goal_add_comm (n m : Nat) : n + m = m + n",
+      "starter": "by\n  induction m with\n  | zero => ?_\n  | succ k ih => ?_",
+      "policy": {
+        "phase": "tactics",
+        "forbiddenSyntax": [],
+        "forbiddenConstants": [],
+        "permittedAxioms": [],
+        "allowTactics": true,
+        "maxHeartbeats": 200000
+      },
+      "solutions": [
+        "by induction m with\n  | zero => exact (Nat.add_zero n).trans (Nat.zero_add n).symm\n  | succ k ih => rw [Nat.add_succ, Nat.succ_add, ih]"
+      ],
+      "folder": "chapters/07-nat/15-add-comm",
+      "statement": {
+        "ja": "`n + m = m + n` を `m` についての帰納法で証明します。右端の変数で帰納します。\n\n0の場合は両辺を `n` に揃えます。後者の場合は `Nat.add_succ` と `Nat.succ_add` で左右を `Nat.succ` の形にし、帰納仮定を入れます。",
+        "en": "Prove `n + m = m + n` by induction on `m`, the variable on the right.\n\nZero case: both sides become `n`. Successor case: use `Nat.add_succ` and `Nat.succ_add` to put a `Nat.succ` on each side, then the hypothesis."
+      },
+      "hints": {
+        "ja": [
+          "`by induction m with` で始めます。",
+          "後者では両辺に `Nat.succ` を付けて帰納仮定を使います。",
+          "```lean\nby induction m with\n  | zero => exact (Nat.add_zero n).trans (Nat.zero_add n).symm\n  | succ k ih => rw [Nat.add_succ, Nat.succ_add, ih]\n```"
+        ],
+        "en": [
+          "Start with `by induction m with`.",
+          "In the successor case put `Nat.succ` on both sides and use the hypothesis.",
+          "```lean\nby induction m with\n  | zero => exact (Nat.add_zero n).trans (Nat.zero_add n).symm\n  | succ k ih => rw [Nat.add_succ, Nat.succ_add, ih]\n```"
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "mul-comm",
+      "contentVersion": 1,
+      "chapter": 7,
+      "prerequisites": [
+        "add-comm"
+      ],
+      "leanEnvironment": "core-init-v1",
+      "title": {
+        "ja": "乗算の交換律（induction）",
+        "en": "Commutativity of multiplication (induction)"
+      },
+      "trustedDeclaration": "theorem goal_mul_comm (n m : Nat) : n * m = m * n",
+      "starter": "by\n  induction m with\n  | zero => ?_\n  | succ k ih => ?_",
+      "policy": {
+        "phase": "tactics",
+        "forbiddenSyntax": [],
+        "forbiddenConstants": [],
+        "permittedAxioms": [],
+        "allowTactics": true,
+        "maxHeartbeats": 200000
+      },
+      "solutions": [
+        "by induction m with\n  | zero => exact (Nat.mul_zero n).trans (Nat.zero_mul n).symm\n  | succ k ih => rw [Nat.mul_succ, Nat.succ_mul, ih, Nat.add_comm]"
+      ],
+      "folder": "chapters/07-nat/16-mul-comm",
+      "statement": {
+        "ja": "`n * m = m * n` を `m` についての帰納法で証明します。\n\n後者では `Nat.mul_succ` と `Nat.succ_mul` で1段ずらし、帰納仮定と加算の交換律で左右を揃えます。",
+        "en": "Prove `n * m = m * n` by induction on `m`.\n\nIn the successor case, unfold one step with `Nat.mul_succ` and `Nat.succ_mul`, then align the sides with the hypothesis and commutativity of addition."
+      },
+      "hints": {
+        "ja": [
+          "`by induction m with` で始めます。",
+          "後者では `Nat.mul_succ`、`Nat.succ_mul`、帰納仮定、加算の交換律を使います。",
+          "```lean\nby induction m with\n  | zero => exact (Nat.mul_zero n).trans (Nat.zero_mul n).symm\n  | succ k ih => rw [Nat.mul_succ, Nat.succ_mul, ih, Nat.add_comm]\n```"
+        ],
+        "en": [
+          "Start with `by induction m with`.",
+          "In the successor case use `Nat.mul_succ`, `Nat.succ_mul`, the hypothesis, and commutativity of addition.",
+          "```lean\nby induction m with\n  | zero => exact (Nat.mul_zero n).trans (Nat.zero_mul n).symm\n  | succ k ih => rw [Nat.mul_succ, Nat.succ_mul, ih, Nat.add_comm]\n```"
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "distrib-mul-add",
+      "contentVersion": 1,
+      "chapter": 7,
+      "prerequisites": [
+        "mul-comm"
+      ],
+      "leanEnvironment": "core-init-v1",
+      "title": {
+        "ja": "乗法の分配律（induction）",
+        "en": "Distributivity of multiplication (induction)"
+      },
+      "trustedDeclaration": "theorem goal_distrib_mul_add (n m k : Nat) : n * (m + k) = n * m + n * k",
+      "starter": "by\n  induction k with\n  | zero => ?_\n  | succ k ih => ?_",
+      "policy": {
+        "phase": "tactics",
+        "forbiddenSyntax": [],
+        "forbiddenConstants": [],
+        "permittedAxioms": [],
+        "allowTactics": true,
+        "maxHeartbeats": 200000
+      },
+      "solutions": [
+        "by induction k with\n  | zero => rfl\n  | succ k ih => rw [Nat.add_succ, Nat.mul_succ, Nat.mul_succ, ih, Nat.add_assoc]"
+      ],
+      "folder": "chapters/07-nat/17-distrib-mul-add",
+      "statement": {
+        "ja": "`n * (m + k) = n * m + n * k` を `k` についての帰納法で証明します。\n\n後者では定義の1段分を書き換え、帰納仮定と加算の結合律で左右を揃えます。",
+        "en": "Prove `n * (m + k) = n * m + n * k` by induction on `k`.\n\nIn the successor case, unfold the definition one step and align the sides with the hypothesis and associativity of addition."
+      },
+      "hints": {
+        "ja": [
+          "`by induction k with` で始めます。",
+          "後者では `Nat.add_succ`、`Nat.mul_succ`（2回）、帰納仮定、結合律を使います。",
+          "```lean\nby induction k with\n  | zero => rfl\n  | succ k ih => rw [Nat.add_succ, Nat.mul_succ, Nat.mul_succ, ih, Nat.add_assoc]\n```"
+        ],
+        "en": [
+          "Start with `by induction k with`.",
+          "In the successor case use `Nat.add_succ`, `Nat.mul_succ` twice, the hypothesis, and associativity.",
+          "```lean\nby induction k with\n  | zero => rfl\n  | succ k ih => rw [Nat.add_succ, Nat.mul_succ, Nat.mul_succ, ih, Nat.add_assoc]\n```"
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "pow-succ-def",
+      "contentVersion": 1,
+      "chapter": 7,
+      "prerequisites": [
+        "distrib-mul-add"
+      ],
+      "leanEnvironment": "core-init-v1",
+      "title": {
+        "ja": "冪の定義",
+        "en": "The definition of powers"
+      },
+      "trustedDeclaration": "theorem goal_pow_succ_def (n m : Nat) : n ^ (m + 1) = n ^ m * n",
+      "starter": "by\n  ?_",
+      "policy": {
+        "phase": "tactics",
+        "forbiddenSyntax": [],
+        "forbiddenConstants": [],
+        "permittedAxioms": [],
+        "allowTactics": true,
+        "maxHeartbeats": 200000
+      },
+      "solutions": [
+        "by rfl"
+      ],
+      "folder": "chapters/07-nat/18-pow-succ-def",
+      "statement": {
+        "ja": "冪 `n ^ (m + 1)` は定義により `n ^ m * n` です。両辺は定義的に等しいので `by rfl` で閉じます。\n\n指数についての再帰の向きを確認します。",
+        "en": "By definition, `n ^ (m + 1)` is `n ^ m * n`. The two sides are definitionally equal, so `by rfl` closes it.\n\nNote the direction of recursion on the exponent."
+      },
+      "hints": {
+        "ja": [
+          "両辺を計算します。",
+          "定義が1段進むだけです。",
+          "`by rfl` です。"
+        ],
+        "en": [
+          "Compute both sides.",
+          "The definition steps once.",
+          "`by rfl`."
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "add-cancel-right",
+      "contentVersion": 1,
+      "chapter": 7,
+      "prerequisites": [
+        "pow-succ-def"
+      ],
+      "leanEnvironment": "core-init-v1",
+      "title": {
+        "ja": "右からの加算の取消",
+        "en": "Cancelling addition on the right"
+      },
+      "trustedDeclaration": "theorem goal_add_cancel_right (n m k : Nat) (h : n + m = k + m) : n = k",
+      "starter": "by\n  ?_",
+      "policy": {
+        "phase": "tactics",
+        "forbiddenSyntax": [],
+        "forbiddenConstants": [],
+        "permittedAxioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "allowTactics": true,
+        "maxHeartbeats": 200000
+      },
+      "solutions": [
+        "by omega"
+      ],
+      "folder": "chapters/07-nat/19-add-cancel-right",
+      "statement": {
+        "ja": "`n + m = k + m` から `n = k` を得ます。線形算術のゴールは `omega` で閉じます。\n\n生成する証明は `propext` と `Quot.sound` に依存します。",
+        "en": "From `n + m = k + m`, conclude `n = k`. Linear arithmetic goals close with `omega`.\n\nThe proof it produces depends on `propext` and `Quot.sound`."
+      },
+      "hints": {
+        "ja": [
+          "線形等式です。",
+          "`omega` に任せられます。",
+          "`by omega` です。"
+        ],
+        "en": [
+          "It is a linear equation.",
+          "`omega` can do it.",
+          "`by omega`."
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "le-antisymm-nat",
+      "contentVersion": 1,
+      "chapter": 7,
+      "prerequisites": [
+        "add-cancel-right"
+      ],
+      "leanEnvironment": "core-init-v1",
+      "title": {
+        "ja": "順序の反対称性",
+        "en": "Antisymmetry of order"
+      },
+      "trustedDeclaration": "theorem goal_le_antisymm_nat (n m : Nat) (h1 : n ≤ m) (h2 : m ≤ n) : n = m",
+      "starter": "by\n  ?_",
+      "policy": {
+        "phase": "tactics",
+        "forbiddenSyntax": [],
+        "forbiddenConstants": [],
+        "permittedAxioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "allowTactics": true,
+        "maxHeartbeats": 200000
+      },
+      "solutions": [
+        "by omega"
+      ],
+      "folder": "chapters/07-nat/20-le-antisymm-nat",
+      "statement": {
+        "ja": "互いに `≤` で小さい2つの自然数は等しいです。線形算術のゴールは `omega` で閉じます。\n\n生成する証明は `propext` と `Quot.sound` に依存します。",
+        "en": "Two naturals that are each at most the other are equal. Linear arithmetic goals close with `omega`.\n\nThe proof it produces depends on `propext` and `Quot.sound`."
+      },
+      "hints": {
+        "ja": [
+          "仮定は線形不等式です。",
+          "`omega` に任せられます。",
+          "`by omega` です。"
+        ],
+        "en": [
+          "The hypotheses are linear inequalities.",
+          "`omega` can do it.",
+          "`by omega`."
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
       "id": "and-comm-term",
       "contentVersion": 1,
       "chapter": 8,
       "prerequisites": [
-        "add-assoc"
+        "le-antisymm-nat"
       ],
       "leanEnvironment": "core-init-v1",
       "title": {
@@ -4785,11 +5715,59 @@
     },
     {
       "schemaVersion": 1,
+      "id": "impl-or-iff",
+      "contentVersion": 1,
+      "chapter": 9,
+      "prerequisites": [
+        "exists-or-not"
+      ],
+      "leanEnvironment": "core-init-v1",
+      "title": {
+        "ja": "含意を論理和で表す",
+        "en": "Implication as a disjunction"
+      },
+      "trustedDeclaration": "theorem goal_impl_or_iff (P Q : Prop) : (P → Q) ↔ (¬P ∨ Q)",
+      "starter": "?_",
+      "policy": {
+        "phase": "terms",
+        "forbiddenSyntax": [],
+        "forbiddenConstants": [],
+        "permittedAxioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "allowTactics": false,
+        "maxHeartbeats": 200000
+      },
+      "solutions": [
+        "⟨fun h => match Classical.em P with | .inl hp => Or.inr (h hp) | .inr hnp => Or.inl hnp, fun h => match h with | .inl hnp => fun hp => False.elim (hnp hp) | .inr hq => fun _ => hq⟩"
+      ],
+      "folder": "chapters/09-classical/11-impl-or-iff",
+      "statement": {
+        "ja": "古典論理では、含意は論理和で表せます：`(P → Q) ↔ (¬P ∨ Q)`。\n\n左から右へは排中律 `Classical.em P` で場合分けし、右から左へは論理和を分解します。証明は古典公理に依存します。",
+        "en": "Classically, implication can be written as a disjunction: `(P → Q) ↔ (¬P ∨ Q)`.\n\nLeft to right, case-split with the excluded middle `Classical.em P`; right to left, take the disjunction apart. The proof depends on classical axioms."
+      },
+      "hints": {
+        "ja": [
+          "排中律 `Classical.em P` で場合分けします。",
+          "`P` が真なら右の枝、`¬P` なら左の枝です。",
+          "逆向きは論理和の分解です。解答は同値を表すペアです。"
+        ],
+        "en": [
+          "Case-split with `Classical.em P`.",
+          "If `P` holds take the right branch; if `¬P`, the left.",
+          "The backward direction takes the disjunction apart; the answer is one pair."
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
       "id": "swap3",
       "contentVersion": 1,
       "chapter": 10,
       "prerequisites": [
-        "exists-or-not"
+        "impl-or-iff"
       ],
       "leanEnvironment": "core-init-v1",
       "title": {
@@ -5221,6 +6199,94 @@
           "The answer has the shape `fun hnR hp => ...` (`hpq` and `hqr` are hypotheses).",
           "The body is `hnR (hqr (hpq hp))`.",
           "`fun hnR hp => hnR (hqr (hpq hp))`."
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "demorgan-not-or",
+      "contentVersion": 1,
+      "chapter": 10,
+      "prerequisites": [
+        "contrapositive-chain"
+      ],
+      "leanEnvironment": "core-init-v1",
+      "title": {
+        "ja": "否定の分配",
+        "en": "Negating a disjunction"
+      },
+      "trustedDeclaration": "theorem goal_demorgan_not_or (A B : Prop) : ¬(A ∨ B) ↔ ¬A ∧ ¬B",
+      "starter": "?_",
+      "policy": {
+        "phase": "terms",
+        "forbiddenSyntax": [],
+        "forbiddenConstants": [],
+        "permittedAxioms": [],
+        "allowTactics": false,
+        "maxHeartbeats": 200000
+      },
+      "solutions": [
+        "⟨fun h => ⟨fun ha => h (Or.inl ha), fun hb => h (Or.inr hb)⟩, fun h hor => match hor with | .inl ha => h.1 ha | .inr hb => h.2 hb⟩"
+      ],
+      "folder": "chapters/10-combined-terms/11-demorgan-not-or",
+      "statement": {
+        "ja": "`¬(A ∨ B)` と `¬A ∧ ¬B` は同値です。両向きを作ります。\n\n左から右へは `Or.inl` / `Or.inr` を当てはめ、右から左へは論理和を分解します。",
+        "en": "`¬(A ∨ B)` and `¬A ∧ ¬B` are equivalent. Build both directions.\n\nLeft to right, feed `Or.inl` / `Or.inr` to the hypothesis; right to left, take the disjunction apart."
+      },
+      "hints": {
+        "ja": [
+          "同値のペアを作ります。",
+          "左向きは各成分を包んで当てはめます。",
+          "右向きは `match` で論理和を分解します。"
+        ],
+        "en": [
+          "Build a pair for the equivalence.",
+          "Forward: wrap each component and feed it in.",
+          "Backward: take the disjunction apart with `match`."
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "distrib-and-or",
+      "contentVersion": 1,
+      "chapter": 10,
+      "prerequisites": [
+        "demorgan-not-or"
+      ],
+      "leanEnvironment": "core-init-v1",
+      "title": {
+        "ja": "連言の分配（逆向き）",
+        "en": "Distributing conjunction over disjunction"
+      },
+      "trustedDeclaration": "theorem goal_distrib_and_or (A B C : Prop) (h : A ∧ (B ∨ C)) : (A ∧ B) ∨ (A ∧ C)",
+      "starter": "?_",
+      "policy": {
+        "phase": "terms",
+        "forbiddenSyntax": [],
+        "forbiddenConstants": [],
+        "permittedAxioms": [],
+        "allowTactics": false,
+        "maxHeartbeats": 200000
+      },
+      "solutions": [
+        "match h.2 with | .inl hb => Or.inl ⟨h.1, hb⟩ | .inr hc => Or.inr ⟨h.1, hc⟩"
+      ],
+      "folder": "chapters/10-combined-terms/12-distrib-and-or",
+      "statement": {
+        "ja": "`A ∧ (B ∨ C)` から `(A ∧ B) ∨ (A ∧ C)` を作ります。\n\n右の成分で場合分けし、`A` を両側に付け直します。",
+        "en": "Build `(A ∧ B) ∨ (A ∧ C)` from `A ∧ (B ∨ C)`.\n\nCase-split on the right component and attach `A` on each side."
+      },
+      "hints": {
+        "ja": [
+          "`h.2` で場合分けします。",
+          "`h.1` は両側で使えます。",
+          "`match h.2 with | .inl hb => Or.inl ⟨h.1, hb⟩ | .inr hc => Or.inr ⟨h.1, hc⟩` です。"
+        ],
+        "en": [
+          "Case-split on `h.2`.",
+          "`h.1` works on both sides.",
+          "`match h.2 with | .inl hb => Or.inl ⟨h.1, hb⟩ | .inr hc => Or.inr ⟨h.1, hc⟩`."
         ]
       }
     }

@@ -6,9 +6,12 @@ chapters 7–8 only, tactic blocks), and real Lean 4
 their own device**. No proof server, proxy or checking API exists, and proof text never
 leaves the browser. Available in Japanese and English.
 
-Current content: 10 chapters, 112 problems. Chapters 1–6 build the term view of logic and
-equality; chapter 7 (Nat and induction) introduces tactics where `Nat.rec` terms become
-unreadable (`induction`, `simp`, `omega`, `decide`); chapter 8 then writes the same theorems
+Current content: 10 chapters, 136 problems. Chapters 1–6 build the term view of logic and
+equality (including Bool case analysis, injectivity/surjectivity, `↔`, dependent pairs,
+heterogeneous equality and proof irrelevance, and knight/knave-style logic puzzles);
+chapter 7 (Nat and induction) introduces tactics where `Nat.rec` terms become
+unreadable (`induction`, `simp`, `omega`, `decide`) and deepens them (commutativity,
+distributivity, powers, cancellation); chapter 8 then writes the same theorems
 as terms and as tactics side by side; chapters 9–10 return to terms (classical logic and
 trust, then combined exercises).
 
@@ -99,6 +102,16 @@ One-time setup:
 
 `netlify.toml` sets immutable caching for the content-hashed `/lean/*` files (the manifest
 itself revalidates) plus basic security headers.
+
+## 謝辞
+
+分野選びと学習順序の検討にあたって、以下のリポジトリを参考にしました。問題文・ヒント・解答は本リポジトリで独自に作成しています。
+
+- Reintroduction to Proofs (Emily Riehl): https://github.com/emilyriehl/ReintroductionToProofs
+- Natural Number Game (Kevin Buzzard ほか): https://github.com/leanprover-community/nng4
+- Logic Game (Trequetrum): https://github.com/trequetrum/lean4game-logic
+- Knights and Knaves Game (Jad Abou Hawili): https://github.com/jadabouhawili/knightsandknaves-lean4game
+- Robo / Scribble (Marcus Zibrowius ほか): https://github.com/hhu-adam/robo
 
 ## Known limits
 

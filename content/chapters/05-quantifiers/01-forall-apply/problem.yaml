@@ -2,7 +2,7 @@ schemaVersion: 1
 id: "forall-apply"
 contentVersion: 1
 chapter: 5
-prerequisites: ["distrib-or-and"]
+prerequisites: ["knights-cycle"]
 leanEnvironment: core-init-v1
 title:
   ja: "全称を適用する"

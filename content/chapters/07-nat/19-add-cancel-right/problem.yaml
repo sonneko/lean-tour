@@ -1,0 +1,20 @@
+schemaVersion: 1
+id: "add-cancel-right"
+contentVersion: 1
+chapter: 7
+prerequisites: ["pow-succ-def"]
+leanEnvironment: "core-init-v1"
+title:
+  ja: "右からの加算の取消"
+  en: "Cancelling addition on the right"
+trustedDeclaration: "theorem goal_add_cancel_right (n m k : Nat) (h : n + m = k + m) : n = k"
+starter: "by\n  ?_"
+policy:
+  phase: tactics
+  forbiddenSyntax: []
+  forbiddenConstants: []
+  permittedAxioms: ["propext","Quot.sound"]
+  allowTactics: true
+  maxHeartbeats: 200000
+solutions:
+  - "by omega"

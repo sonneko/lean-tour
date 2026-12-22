@@ -1,0 +1,20 @@
+schemaVersion: 1
+id: "le-antisymm-nat"
+contentVersion: 1
+chapter: 7
+prerequisites: ["add-cancel-right"]
+leanEnvironment: "core-init-v1"
+title:
+  ja: "順序の反対称性"
+  en: "Antisymmetry of order"
+trustedDeclaration: "theorem goal_le_antisymm_nat (n m : Nat) (h1 : n ≤ m) (h2 : m ≤ n) : n = m"
+starter: "by\n  ?_"
+policy:
+  phase: tactics
+  forbiddenSyntax: []
+  forbiddenConstants: []
+  permittedAxioms: ["propext","Quot.sound"]
+  allowTactics: true
+  maxHeartbeats: 200000
+solutions:
+  - "by omega"

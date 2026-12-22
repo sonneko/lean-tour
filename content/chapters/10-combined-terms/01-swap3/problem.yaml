@@ -2,7 +2,7 @@ schemaVersion: 1
 id: "swap3"
 contentVersion: 1
 chapter: 10
-prerequisites: ["exists-or-not"]
+prerequisites: ["impl-or-iff"]
 leanEnvironment: core-init-v1
 title:
   ja: "3変数の順序入替"

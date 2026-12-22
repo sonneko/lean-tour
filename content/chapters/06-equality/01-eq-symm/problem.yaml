@@ -2,7 +2,7 @@ schemaVersion: 1
 id: "eq-symm"
 contentVersion: 1
 chapter: 6
-prerequisites: ["forall-const"]
+prerequisites: ["sigma-eta"]
 leanEnvironment: core-init-v1
 title:
   ja: "等号の対称性"

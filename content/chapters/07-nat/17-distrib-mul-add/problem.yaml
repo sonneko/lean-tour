@@ -1,0 +1,20 @@
+schemaVersion: 1
+id: "distrib-mul-add"
+contentVersion: 1
+chapter: 7
+prerequisites: ["mul-comm"]
+leanEnvironment: "core-init-v1"
+title:
+  ja: "乗法の分配律（induction）"
+  en: "Distributivity of multiplication (induction)"
+trustedDeclaration: "theorem goal_distrib_mul_add (n m k : Nat) : n * (m + k) = n * m + n * k"
+starter: "by\n  induction k with\n  | zero => ?_\n  | succ k ih => ?_"
+policy:
+  phase: tactics
+  forbiddenSyntax: []
+  forbiddenConstants: []
+  permittedAxioms: []
+  allowTactics: true
+  maxHeartbeats: 200000
+solutions:
+  - "by induction k with\n  | zero => rfl\n  | succ k ih => rw [Nat.add_succ, Nat.mul_succ, Nat.mul_succ, ih, Nat.add_assoc]"

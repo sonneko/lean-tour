@@ -2,7 +2,7 @@ schemaVersion: 1
 id: "zero-add"
 contentVersion: 1
 chapter: 7
-prerequisites: ["compute-mul"]
+prerequisites: ["proof-irrel"]
 leanEnvironment: "core-init-v1"
 title:
   ja: "0 を左に足す（項）"

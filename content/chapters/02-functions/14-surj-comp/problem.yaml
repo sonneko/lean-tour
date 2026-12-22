@@ -1,0 +1,20 @@
+schemaVersion: 1
+id: "surj-comp"
+contentVersion: 1
+chapter: 2
+prerequisites: ["inj-comp"]
+leanEnvironment: "core-init-v1"
+title:
+  ja: "全射の合成"
+  en: "Composing surjections"
+trustedDeclaration: "theorem goal_surj_comp {α β γ : Type} (f : α → β) (g : β → γ) (hf : ∀ y, ∃ x, f x = y) (hg : ∀ z, ∃ y, g y = z) : ∀ z, ∃ x, g (f x) = z"
+starter: "fun z => ?_"
+policy:
+  phase: terms
+  forbiddenSyntax: []
+  forbiddenConstants: []
+  permittedAxioms: []
+  allowTactics: false
+  maxHeartbeats: 200000
+solutions:
+  - "fun z => match hg z with | ⟨y, hy⟩ => match hf y with | ⟨x, hx⟩ => ⟨x, (congrArg g hx).trans hy⟩"

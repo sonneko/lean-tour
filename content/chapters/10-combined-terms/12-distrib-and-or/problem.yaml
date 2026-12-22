@@ -1,0 +1,20 @@
+schemaVersion: 1
+id: "distrib-and-or"
+contentVersion: 1
+chapter: 10
+prerequisites: ["demorgan-not-or"]
+leanEnvironment: "core-init-v1"
+title:
+  ja: "連言の分配（逆向き）"
+  en: "Distributing conjunction over disjunction"
+trustedDeclaration: "theorem goal_distrib_and_or (A B C : Prop) (h : A ∧ (B ∨ C)) : (A ∧ B) ∨ (A ∧ C)"
+starter: "?_"
+policy:
+  phase: terms
+  forbiddenSyntax: []
+  forbiddenConstants: []
+  permittedAxioms: []
+  allowTactics: false
+  maxHeartbeats: 200000
+solutions:
+  - "match h.2 with | .inl hb => Or.inl ⟨h.1, hb⟩ | .inr hc => Or.inr ⟨h.1, hc⟩"

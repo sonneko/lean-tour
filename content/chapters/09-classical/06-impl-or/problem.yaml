@@ -1,0 +1,20 @@
+schemaVersion: 1
+id: "impl-or"
+contentVersion: 1
+chapter: 9
+prerequisites: ["peirce"]
+leanEnvironment: core-init-v1
+title:
+  ja: "含意のどちらか"
+  en: "One implication or the other"
+trustedDeclaration: "theorem goal_impl_or (P Q : Prop) : (P → Q) ∨ (Q → P)"
+starter: "?_"
+policy:
+  phase: terms
+  forbiddenSyntax: []
+  forbiddenConstants: []
+  permittedAxioms: ["propext", "Classical.choice", "Quot.sound"]
+  allowTactics: false
+  maxHeartbeats: 200000
+solutions:
+  - "match Classical.em P with | .inr hnp => Or.inl (fun hp => False.elim (hnp hp)) | .inl hp => match Classical.em Q with | .inl hq => Or.inl (fun _ => hq) | .inr _ => Or.inr (fun _ => hp)"

@@ -1,0 +1,21 @@
+schemaVersion: 1
+id: "add-zero"
+contentVersion: 1
+chapter: 7
+prerequisites: ["zero-add-by"]
+leanEnvironment: "core-init-v1"
+title:
+  ja: "0 を右に足す（simp）"
+  en: "Adding zero on the right (simp)"
+trustedDeclaration: "theorem goal_add_zero (n : Nat) : n + 0 = n"
+starter: "by\n  ?_"
+policy:
+  phase: tactics
+  forbiddenSyntax: []
+  forbiddenConstants: []
+  permittedAxioms: ["propext"]
+  allowTactics: true
+  maxHeartbeats: 200000
+solutions:
+  - "by simp"
+  - "rfl"

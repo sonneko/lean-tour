@@ -1,0 +1,20 @@
+schemaVersion: 1
+id: "knights-says-and"
+contentVersion: 1
+chapter: 4
+prerequisites: ["knights-pair"]
+leanEnvironment: "core-init-v1"
+title:
+  ja: "騎士とナーヴ②：自己言及の発言"
+  en: "Knights and knaves 2: a self-referential claim"
+trustedDeclaration: "theorem goal_knights_says_and (A B : Prop) (hA : A ↔ B ∧ ¬A) : ¬A ∧ ¬B"
+starter: "?_"
+policy:
+  phase: terms
+  forbiddenSyntax: []
+  forbiddenConstants: []
+  permittedAxioms: []
+  allowTactics: false
+  maxHeartbeats: 200000
+solutions:
+  - "let hna : ¬A := fun ha => (hA.mp ha).2 ha; ⟨hna, fun hb => hna (hA.mpr ⟨hb, hna⟩)⟩"

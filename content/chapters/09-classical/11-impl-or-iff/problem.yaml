@@ -1,0 +1,20 @@
+schemaVersion: 1
+id: "impl-or-iff"
+contentVersion: 1
+chapter: 9
+prerequisites: ["exists-or-not"]
+leanEnvironment: "core-init-v1"
+title:
+  ja: "含意を論理和で表す"
+  en: "Implication as a disjunction"
+trustedDeclaration: "theorem goal_impl_or_iff (P Q : Prop) : (P → Q) ↔ (¬P ∨ Q)"
+starter: "?_"
+policy:
+  phase: terms
+  forbiddenSyntax: []
+  forbiddenConstants: []
+  permittedAxioms: ["propext","Classical.choice","Quot.sound"]
+  allowTactics: false
+  maxHeartbeats: 200000
+solutions:
+  - "⟨fun h => match Classical.em P with | .inl hp => Or.inr (h hp) | .inr hnp => Or.inl hnp, fun h => match h with | .inl hnp => fun hp => False.elim (hnp hp) | .inr hq => fun _ => hq⟩"

@@ -1,0 +1,20 @@
+schemaVersion: 1
+id: "inverse-inj"
+contentVersion: 1
+chapter: 2
+prerequisites: ["surj-comp"]
+leanEnvironment: "core-init-v1"
+title:
+  ja: "左逆関数から単射へ"
+  en: "A left inverse gives injectivity"
+trustedDeclaration: "theorem goal_inverse_inj {α β : Type} (f : α → β) (g : β → α) (h : ∀ a, g (f a) = a) : ∀ a b, f a = f b → a = b"
+starter: "fun a b hab => ?_"
+policy:
+  phase: terms
+  forbiddenSyntax: []
+  forbiddenConstants: []
+  permittedAxioms: []
+  allowTactics: false
+  maxHeartbeats: 200000
+solutions:
+  - "fun a b hab => (h a).symm.trans ((congrArg g hab).trans (h b))"

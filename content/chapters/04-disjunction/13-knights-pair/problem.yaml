@@ -1,0 +1,20 @@
+schemaVersion: 1
+id: "knights-pair"
+contentVersion: 1
+chapter: 4
+prerequisites: ["distrib-or-and"]
+leanEnvironment: "core-init-v1"
+title:
+  ja: "騎士とナーヴ①：2人の発言"
+  en: "Knights and knaves 1: two statements"
+trustedDeclaration: "theorem goal_knights_pair (A B : Prop) (hA : A ↔ ¬B) (hB : B ↔ A) : ¬A ∧ ¬B"
+starter: "?_"
+policy:
+  phase: terms
+  forbiddenSyntax: []
+  forbiddenConstants: []
+  permittedAxioms: []
+  allowTactics: false
+  maxHeartbeats: 200000
+solutions:
+  - "let hna : ¬A := fun ha => (hA.mp ha) (hB.mpr ha); ⟨hna, fun hb => hna (hB.mp hb)⟩"

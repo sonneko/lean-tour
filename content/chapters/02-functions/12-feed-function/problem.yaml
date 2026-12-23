@@ -1,0 +1,23 @@
+schemaVersion: 1
+id: "feed-function"
+contentVersion: 1
+chapter: 2
+prerequisites: ["cycle-compose"]
+leanEnvironment: core-init-v1
+title:
+  ja: "関数を関数に渡す"
+  en: "Feeding a function to a function"
+trustedDeclaration: "theorem goal_feed_function (P : Prop) (f : (P → P) → P) (g : P → P) : P"
+starter: "?_"
+policy:
+  phase: terms
+  forbiddenSyntax: []
+  forbiddenConstants: []
+  permittedAxioms: []
+  allowTactics: false
+  maxHeartbeats: 200000
+solutions:
+  - "f g"
+negatives:
+  - answer: "g"
+    expect: "rejected"

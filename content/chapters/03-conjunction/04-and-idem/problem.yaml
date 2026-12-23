@@ -1,0 +1,20 @@
+schemaVersion: 1
+id: "and-idem"
+contentVersion: 1
+chapter: 3
+prerequisites: ["and-assoc"]
+leanEnvironment: core-init-v1
+title:
+  ja: "同じ証明を2つ使う"
+  en: "Using one proof twice"
+trustedDeclaration: "theorem goal_and_idem (P : Prop) : P → P ∧ P"
+starter: "fun h => ?_"
+policy:
+  phase: terms
+  forbiddenSyntax: []
+  forbiddenConstants: []
+  permittedAxioms: []
+  allowTactics: false
+  maxHeartbeats: 200000
+solutions:
+  - "fun h => And.intro h h"

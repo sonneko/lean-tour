@@ -1,0 +1,20 @@
+schemaVersion: 1
+id: "and-assoc"
+contentVersion: 1
+chapter: 3
+prerequisites: ["and-comm"]
+leanEnvironment: core-init-v1
+title:
+  ja: "連言の結合律"
+  en: "Associativity of conjunction"
+trustedDeclaration: "theorem goal_and_assoc (P Q R : Prop) : P ∧ (Q ∧ R) → (P ∧ Q) ∧ R"
+starter: "fun h => ?_"
+policy:
+  phase: terms
+  forbiddenSyntax: []
+  forbiddenConstants: []
+  permittedAxioms: []
+  allowTactics: false
+  maxHeartbeats: 200000
+solutions:
+  - "fun h => And.intro (And.intro h.1 h.2.1) h.2.2"

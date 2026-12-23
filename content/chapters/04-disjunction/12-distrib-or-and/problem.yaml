@@ -1,0 +1,20 @@
+schemaVersion: 1
+id: "distrib-or-and"
+contentVersion: 1
+chapter: 4
+prerequisites: ["or-assoc"]
+leanEnvironment: core-init-v1
+title:
+  ja: "分配律（右から左へ）"
+  en: "Distributing over a conjunction"
+trustedDeclaration: "theorem goal_distrib_or_and (P Q R : Prop) : (P ∨ Q) ∧ R → (P ∧ R) ∨ (Q ∧ R)"
+starter: "fun h => ?_"
+policy:
+  phase: terms
+  forbiddenSyntax: []
+  forbiddenConstants: []
+  permittedAxioms: []
+  allowTactics: false
+  maxHeartbeats: 200000
+solutions:
+  - "fun h => match h.1 with | .inl hp => .inl ⟨hp, h.2⟩ | .inr hq => .inr ⟨hq, h.2⟩"

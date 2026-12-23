@@ -1,0 +1,20 @@
+schemaVersion: 1
+id: "exists-or-not"
+contentVersion: 1
+chapter: 9
+prerequisites: ["replace-sorry"]
+leanEnvironment: core-init-v1
+title:
+  ja: "存在の排中律"
+  en: "Excluded middle over existence"
+trustedDeclaration: "theorem goal_exists_or_not (P : Nat → Prop) : (∃ x, P x) ∨ ¬(∃ x, P x)"
+starter: "?_"
+policy:
+  phase: terms
+  forbiddenSyntax: []
+  forbiddenConstants: []
+  permittedAxioms: ["propext", "Classical.choice", "Quot.sound"]
+  allowTactics: false
+  maxHeartbeats: 200000
+solutions:
+  - "Classical.em _"

@@ -1,0 +1,27 @@
+# Netlify configuration. Production deploys run from GitHub Actions
+# (.github/workflows/deploy.yml builds the app and the Lean package, then
+# `netlify deploy`); this file carries the headers.
+#
+# The Lean package is a single-threaded WebAssembly build, so no
+# Cross-Origin-Opener-Policy / Cross-Origin-Embedder-Policy headers are
+# needed (they would only be required for a SharedArrayBuffer build).
+
+# Content-hashed, immutable package files.
+[[headers]]
+  for = "/lean/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# The manifest that names them must stay revalidatable.
+[[headers]]
+  for = "/lean/manifest.json"
+  [headers.values]
+    Cache-Control = "public, max-age=300, must-revalidate"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    X-Frame-Options = "DENY"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"

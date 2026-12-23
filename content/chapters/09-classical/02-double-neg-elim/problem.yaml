@@ -1,0 +1,23 @@
+schemaVersion: 1
+id: "double-neg-elim"
+contentVersion: 1
+chapter: 9
+prerequisites: ["em-forall"]
+leanEnvironment: core-init-v1
+title:
+  ja: "二重否定を取り除く（古典）"
+  en: "Removing a double negation (classically)"
+trustedDeclaration: "theorem goal_double_neg_elim (P : Prop) : ¬¬P → P"
+starter: "fun h => ?_"
+policy:
+  phase: terms
+  forbiddenSyntax: []
+  forbiddenConstants: []
+  permittedAxioms: ["propext", "Classical.choice", "Quot.sound"]
+  allowTactics: false
+  maxHeartbeats: 200000
+solutions:
+  - "fun h => match Classical.em P with | .inl hp => hp | .inr hnp => False.elim (h hnp)"
+negatives:
+  - answer: "fun h => h (fun hp => hp)"
+    expect: "rejected"

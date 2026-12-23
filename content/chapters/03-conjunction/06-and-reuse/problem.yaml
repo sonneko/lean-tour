@@ -1,0 +1,20 @@
+schemaVersion: 1
+id: "and-reuse"
+contentVersion: 1
+chapter: 3
+prerequisites: ["and-elim-right"]
+leanEnvironment: core-init-v1
+title:
+  ja: "仮定の再利用"
+  en: "Reusing a hypothesis"
+trustedDeclaration: "theorem goal_reuse (P Q : Prop) (h : P ∧ Q) : Q"
+starter: "?_"
+policy:
+  phase: terms
+  forbiddenSyntax: []
+  forbiddenConstants: []
+  permittedAxioms: []
+  allowTactics: false
+  maxHeartbeats: 200000
+solutions:
+  - "h.2"

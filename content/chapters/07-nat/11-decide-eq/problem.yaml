@@ -1,0 +1,21 @@
+schemaVersion: 1
+id: "decide-eq"
+contentVersion: 1
+chapter: 7
+prerequisites: ["mul-succ-rfl"]
+leanEnvironment: "core-init-v1"
+title:
+  ja: "decide で計算可能ゴールを閉じる"
+  en: "Closing decidable goals with decide"
+trustedDeclaration: "theorem goal_decide_eq : 2 + 2 = 4"
+starter: "by\n  ?_"
+policy:
+  phase: tactics
+  forbiddenSyntax: []
+  forbiddenConstants: []
+  permittedAxioms: []
+  allowTactics: true
+  maxHeartbeats: 200000
+solutions:
+  - "by decide"
+  - "rfl"

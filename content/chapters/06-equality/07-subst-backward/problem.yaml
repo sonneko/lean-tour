@@ -1,0 +1,20 @@
+schemaVersion: 1
+id: "subst-backward"
+contentVersion: 1
+chapter: 6
+prerequisites: ["subst-forward"]
+leanEnvironment: core-init-v1
+title:
+  ja: "等号で逆向きに置換する"
+  en: "Substituting backwards"
+trustedDeclaration: "theorem goal_subst_backward (P : Nat → Prop) (n m : Nat) (h : n = m) (hm : P m) : P n"
+starter: "?_"
+policy:
+  phase: terms
+  forbiddenSyntax: []
+  forbiddenConstants: []
+  permittedAxioms: []
+  allowTactics: false
+  maxHeartbeats: 200000
+solutions:
+  - "h ▸ hm"

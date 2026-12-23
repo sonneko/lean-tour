@@ -1,0 +1,24 @@
+schemaVersion: 1
+id: "compose"
+contentVersion: 1
+chapter: 2
+prerequisites: ["apply-hyp"]
+leanEnvironment: core-init-v1
+title:
+  ja: "関数の合成"
+  en: "Function composition"
+trustedDeclaration: "theorem goal_compose (P Q R : Prop) (hpq : P → Q) (hqr : Q → R) : P → R"
+starter: "fun hp =>\n  ?_"
+policy:
+  phase: terms
+  forbiddenSyntax: []
+  forbiddenConstants: []
+  permittedAxioms: []
+  allowTactics: false
+  maxHeartbeats: 200000
+solutions:
+  - "fun hp => hqr (hpq hp)"
+  - "hqr ∘ hpq"
+negatives:
+  - answer: "fun hp => hpq hp"
+    expect: "rejected"

@@ -1,0 +1,20 @@
+schemaVersion: 1
+id: "double-neg-intro"
+contentVersion: 1
+chapter: 4
+prerequisites: ["not-and-not"]
+leanEnvironment: core-init-v1
+title:
+  ja: "二重否定を作る"
+  en: "Introducing a double negation"
+trustedDeclaration: "theorem goal_double_neg_intro (P : Prop) : P → ¬¬P"
+starter: "fun hp hnp => ?_"
+policy:
+  phase: terms
+  forbiddenSyntax: []
+  forbiddenConstants: []
+  permittedAxioms: []
+  allowTactics: false
+  maxHeartbeats: 200000
+solutions:
+  - "fun hp hnp => hnp hp"

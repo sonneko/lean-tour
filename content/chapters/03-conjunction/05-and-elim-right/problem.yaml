@@ -1,0 +1,20 @@
+schemaVersion: 1
+id: "and-elim-right"
+contentVersion: 1
+chapter: 3
+prerequisites: ["and-idem"]
+leanEnvironment: core-init-v1
+title:
+  ja: "右の成分を取り出す"
+  en: "Taking the right component"
+trustedDeclaration: "theorem goal_elim_r (P : Prop) : True ∧ P → P"
+starter: "fun h => ?_"
+policy:
+  phase: terms
+  forbiddenSyntax: []
+  forbiddenConstants: []
+  permittedAxioms: []
+  allowTactics: false
+  maxHeartbeats: 200000
+solutions:
+  - "fun h => h.2"

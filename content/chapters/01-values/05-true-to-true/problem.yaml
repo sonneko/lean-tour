@@ -1,0 +1,20 @@
+schemaVersion: 1
+id: "true-to-true"
+contentVersion: 1
+chapter: 1
+prerequisites: ["not-false"]
+leanEnvironment: core-init-v1
+title:
+  ja: "真から真へ"
+  en: "True to True"
+trustedDeclaration: "theorem goal_tt : True → True"
+starter: "fun h => ?_"
+policy:
+  phase: terms
+  forbiddenSyntax: []
+  forbiddenConstants: []
+  permittedAxioms: []
+  allowTactics: false
+  maxHeartbeats: 200000
+solutions:
+  - "fun h => h"

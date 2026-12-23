@@ -1,0 +1,20 @@
+schemaVersion: 1
+id: "cycle-compose"
+contentVersion: 1
+chapter: 2
+prerequisites: ["compose-hyps"]
+leanEnvironment: core-init-v1
+title:
+  ja: "往復の合成"
+  en: "Composing a round trip"
+trustedDeclaration: "theorem goal_cycle_compose (P Q : Prop) (f : P → Q) (g : Q → P) : P → P"
+starter: "fun hp => ?_"
+policy:
+  phase: terms
+  forbiddenSyntax: []
+  forbiddenConstants: []
+  permittedAxioms: []
+  allowTactics: false
+  maxHeartbeats: 200000
+solutions:
+  - "fun hp => g (f hp)"

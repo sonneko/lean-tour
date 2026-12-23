@@ -1,0 +1,20 @@
+schemaVersion: 1
+id: "eq-trans-chain"
+contentVersion: 1
+chapter: 6
+prerequisites: ["eq-trans"]
+leanEnvironment: core-init-v1
+title:
+  ja: "3つの等号をつなぐ"
+  en: "Chaining three equalities"
+trustedDeclaration: "theorem goal_eq_trans_chain (α : Type) (a b c d : α) : a = b → b = c → c = d → a = d"
+starter: "fun h1 h2 h3 => ?_"
+policy:
+  phase: terms
+  forbiddenSyntax: []
+  forbiddenConstants: []
+  permittedAxioms: []
+  allowTactics: false
+  maxHeartbeats: 200000
+solutions:
+  - "fun h1 h2 h3 => (h1.trans h2).trans h3"

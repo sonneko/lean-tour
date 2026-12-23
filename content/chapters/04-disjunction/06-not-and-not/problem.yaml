@@ -1,0 +1,20 @@
+schemaVersion: 1
+id: "not-and-not"
+contentVersion: 1
+chapter: 4
+prerequisites: ["false-elim"]
+leanEnvironment: core-init-v1
+title:
+  ja: "矛盾する連言の否定"
+  en: "Negating a contradiction"
+trustedDeclaration: "theorem goal_not_and_not (P : Prop) : ¬(P ∧ ¬P)"
+starter: "fun h => ?_"
+policy:
+  phase: terms
+  forbiddenSyntax: []
+  forbiddenConstants: []
+  permittedAxioms: []
+  allowTactics: false
+  maxHeartbeats: 200000
+solutions:
+  - "fun h => h.2 h.1"

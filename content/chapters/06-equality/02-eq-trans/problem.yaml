@@ -1,0 +1,20 @@
+schemaVersion: 1
+id: "eq-trans"
+contentVersion: 1
+chapter: 6
+prerequisites: ["eq-symm"]
+leanEnvironment: core-init-v1
+title:
+  ja: "等号の推移性"
+  en: "Transitivity of equality"
+trustedDeclaration: "theorem goal_eq_trans (α : Type) (a b c : α) : a = b → b = c → a = c"
+starter: "fun h1 h2 => ?_"
+policy:
+  phase: terms
+  forbiddenSyntax: []
+  forbiddenConstants: []
+  permittedAxioms: []
+  allowTactics: false
+  maxHeartbeats: 200000
+solutions:
+  - "fun h1 h2 => h1.trans h2"

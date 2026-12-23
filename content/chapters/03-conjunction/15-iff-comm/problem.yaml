@@ -1,0 +1,20 @@
+schemaVersion: 1
+id: "iff-comm"
+contentVersion: 1
+chapter: 3
+prerequisites: ["iff-elim"]
+leanEnvironment: "core-init-v1"
+title:
+  ja: "同値の交換律"
+  en: "Commutativity of equivalence"
+trustedDeclaration: "theorem goal_iff_comm (P Q : Prop) (h : P ↔ Q) : Q ↔ P"
+starter: "?_"
+policy:
+  phase: terms
+  forbiddenSyntax: []
+  forbiddenConstants: []
+  permittedAxioms: []
+  allowTactics: false
+  maxHeartbeats: 200000
+solutions:
+  - "⟨h.mpr, h.mp⟩"

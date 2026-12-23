@@ -1,0 +1,20 @@
+schemaVersion: 1
+id: "swap3"
+contentVersion: 1
+chapter: 10
+prerequisites: ["impl-or-iff"]
+leanEnvironment: core-init-v1
+title:
+  ja: "3変数の順序入替"
+  en: "Permuting three variables"
+trustedDeclaration: "theorem goal_swap3 (R : Nat → Nat → Nat → Prop) : (∀ x y z, R x y z) → ∀ z y x, R x y z"
+starter: "fun h z y x => ?_"
+policy:
+  phase: terms
+  forbiddenSyntax: []
+  forbiddenConstants: []
+  permittedAxioms: []
+  allowTactics: false
+  maxHeartbeats: 200000
+solutions:
+  - "fun h z y x => h x y z"

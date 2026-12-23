@@ -1,0 +1,21 @@
+schemaVersion: 1
+id: "or-elim-both"
+contentVersion: 1
+chapter: 4
+prerequisites: ["double-neg-intro"]
+leanEnvironment: core-init-v1
+title:
+  ja: "論理和を取り除く"
+  en: "Eliminating a disjunction"
+trustedDeclaration: "theorem goal_or_elim_both (P Q R : Prop) (h : P ∨ Q) (f : P → R) (g : Q → R) : R"
+starter: "?_"
+policy:
+  phase: terms
+  forbiddenSyntax: []
+  forbiddenConstants: []
+  permittedAxioms: []
+  allowTactics: false
+  maxHeartbeats: 200000
+solutions:
+  - "Or.elim h f g"
+  - "match h with | .inl hp => f hp | .inr hq => g hq"

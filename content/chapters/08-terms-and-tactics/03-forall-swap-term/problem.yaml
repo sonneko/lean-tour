@@ -1,0 +1,20 @@
+schemaVersion: 1
+id: "forall-swap-term"
+contentVersion: 1
+chapter: 8
+prerequisites: ["and-comm-by"]
+leanEnvironment: "core-init-v1"
+title:
+  ja: "順序の入替（項）"
+  en: "Swapping order (term)"
+trustedDeclaration: "theorem goal_forall_swap (α : Type) (R : α → α → Prop) : (∀ x y, R x y) → ∀ y x, R x y"
+starter: "fun h y x => ?_"
+policy:
+  phase: terms
+  forbiddenSyntax: []
+  forbiddenConstants: []
+  permittedAxioms: []
+  allowTactics: false
+  maxHeartbeats: 200000
+solutions:
+  - "fun h y x => h x y"

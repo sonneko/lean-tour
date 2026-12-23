@@ -1,0 +1,20 @@
+schemaVersion: 1
+id: "eq-refl-nat"
+contentVersion: 1
+chapter: 1
+prerequisites: ["true-to-true"]
+leanEnvironment: core-init-v1
+title:
+  ja: "等式の証明"
+  en: "Proving an equality"
+trustedDeclaration: "theorem goal_three : 3 = 3"
+starter: "?_"
+policy:
+  phase: terms
+  forbiddenSyntax: []
+  forbiddenConstants: ["rfl"]
+  permittedAxioms: []
+  allowTactics: false
+  maxHeartbeats: 200000
+solutions:
+  - "Eq.refl 3"

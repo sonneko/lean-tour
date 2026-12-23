@@ -1,0 +1,21 @@
+schemaVersion: 1
+id: "double-succ-rfl"
+contentVersion: 1
+chapter: 7
+prerequisites: ["one-mul"]
+leanEnvironment: "core-init-v1"
+title:
+  ja: "2つ進めて +2"
+  en: "Two successors are +2"
+trustedDeclaration: "theorem goal_double_succ_rfl (n : Nat) : Nat.succ (Nat.succ n) = n + 2"
+starter: "by\n  ?_"
+policy:
+  phase: tactics
+  forbiddenSyntax: []
+  forbiddenConstants: []
+  permittedAxioms: []
+  allowTactics: true
+  maxHeartbeats: 200000
+solutions:
+  - "by rfl"
+  - "rfl"

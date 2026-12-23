@@ -1,0 +1,20 @@
+schemaVersion: 1
+id: "compute-add"
+contentVersion: 1
+chapter: 6
+prerequisites: ["add-congr"]
+leanEnvironment: core-init-v1
+title:
+  ja: "足し算の計算"
+  en: "Computing an addition"
+trustedDeclaration: "theorem goal_compute_add : 2 + 3 = 5"
+starter: "?_"
+policy:
+  phase: terms
+  forbiddenSyntax: []
+  forbiddenConstants: []
+  permittedAxioms: []
+  allowTactics: false
+  maxHeartbeats: 200000
+solutions:
+  - "rfl"

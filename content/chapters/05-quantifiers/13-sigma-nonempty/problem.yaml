@@ -1,0 +1,20 @@
+schemaVersion: 1
+id: "sigma-nonempty"
+contentVersion: 1
+chapter: 5
+prerequisites: ["forall-const"]
+leanEnvironment: "core-init-v1"
+title:
+  ja: "依存ペアを作る"
+  en: "Building a dependent pair"
+trustedDeclaration: "theorem goal_sigma_nonempty (P : Nat → Type) (k : Nat) (hk : P k) : Nonempty (Sigma P)"
+starter: "?_"
+policy:
+  phase: terms
+  forbiddenSyntax: []
+  forbiddenConstants: []
+  permittedAxioms: []
+  allowTactics: false
+  maxHeartbeats: 200000
+solutions:
+  - "⟨Sigma.mk k hk⟩"

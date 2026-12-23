@@ -1,0 +1,20 @@
+schemaVersion: 1
+id: "decide-true"
+contentVersion: 1
+chapter: 1
+prerequisites: ["bool-and-true"]
+leanEnvironment: "core-init-v1"
+title:
+  ja: "decide の計算"
+  en: "Computing with decide"
+trustedDeclaration: "theorem goal_decide_true : decide (2 ≤ 3) = true"
+starter: "?_"
+policy:
+  phase: terms
+  forbiddenSyntax: []
+  forbiddenConstants: []
+  permittedAxioms: []
+  allowTactics: false
+  maxHeartbeats: 200000
+solutions:
+  - "rfl"

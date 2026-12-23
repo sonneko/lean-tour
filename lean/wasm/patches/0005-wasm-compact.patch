@@ -1,0 +1,15 @@
+diff --git a/src/runtime/compact.cpp b/src/runtime/compact.cpp
+index 73c9a4e..706880c 100644
+--- a/src/runtime/compact.cpp
++++ b/src/runtime/compact.cpp
+@@ -100,6 +100,10 @@ LEAN_EXPORT std::vector<lib_info> get_loaded_libs() {
+         if (!name) continue;
+         libs.push_back({reinterpret_cast<size_t>(hdr), name});
+     }
++#elif defined(LEAN_EMSCRIPTEN)
++    // WebAssembly has no loaded libraries to enumerate: every function pointer belongs to
++    // the one module, whose base is 0.
++    libs.push_back({0, ""});
+ #else
+     // Linux: use dl_iterate_phdr
+     dl_iterate_phdr([](struct dl_phdr_info * info, size_t, void * data) -> int {

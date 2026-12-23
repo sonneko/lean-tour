@@ -1,0 +1,21 @@
+schemaVersion: 1
+id: "subst-forward-by"
+contentVersion: 1
+chapter: 8
+prerequisites: ["subst-forward-term"]
+leanEnvironment: "core-init-v1"
+title:
+  ja: "等号で証明を運ぶ（タクティクス）"
+  en: "Transporting a proof (tactics)"
+trustedDeclaration: "theorem goal_subst_forward_by (P : Nat → Prop) (n m : Nat) (h : n = m) (hn : P n) : P m"
+starter: "by\n  ?_"
+policy:
+  phase: tactics
+  forbiddenSyntax: []
+  forbiddenConstants: []
+  permittedAxioms: []
+  allowTactics: true
+  maxHeartbeats: 200000
+solutions:
+  - "by rw [← h]; exact hn"
+  - "h ▸ hn"

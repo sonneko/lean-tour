@@ -1,0 +1,20 @@
+schemaVersion: 1
+id: "bool-and-true"
+contentVersion: 1
+chapter: 1
+prerequisites: ["nested-impl"]
+leanEnvironment: "core-init-v1"
+title:
+  ja: "ブール値の場合分け"
+  en: "Case analysis on Bool"
+trustedDeclaration: "theorem goal_bool_and_true (b : Bool) : (b && true) = b"
+starter: "match b with\n  | true => ?_\n  | false => ?_"
+policy:
+  phase: terms
+  forbiddenSyntax: []
+  forbiddenConstants: []
+  permittedAxioms: []
+  allowTactics: false
+  maxHeartbeats: 200000
+solutions:
+  - "match b with | true => rfl | false => rfl"

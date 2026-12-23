@@ -1,0 +1,20 @@
+schemaVersion: 1
+id: "forall-const"
+contentVersion: 1
+chapter: 5
+prerequisites: ["exists-and-build"]
+leanEnvironment: core-init-v1
+title:
+  ja: "定数な全称"
+  en: "A constant universal"
+trustedDeclaration: "theorem goal_forall_const (α : Type) (P : Prop) (h : P) : ∀ _x : α, P"
+starter: "fun _x => ?_"
+policy:
+  phase: terms
+  forbiddenSyntax: []
+  forbiddenConstants: []
+  permittedAxioms: []
+  allowTactics: false
+  maxHeartbeats: 200000
+solutions:
+  - "fun _x => h"

@@ -1,0 +1,20 @@
+schemaVersion: 1
+id: "triple-neg"
+contentVersion: 1
+chapter: 9
+prerequisites: ["double-neg-elim"]
+leanEnvironment: core-init-v1
+title:
+  ja: "三重否定は構成的です"
+  en: "Triple negation is constructive"
+trustedDeclaration: "theorem goal_triple_neg (P : Prop) : ¬¬¬P → ¬P"
+starter: "fun h hp => ?_"
+policy:
+  phase: terms
+  forbiddenSyntax: []
+  forbiddenConstants: []
+  permittedAxioms: []
+  allowTactics: false
+  maxHeartbeats: 200000
+solutions:
+  - "fun h hp => h (fun hnp => hnp hp)"

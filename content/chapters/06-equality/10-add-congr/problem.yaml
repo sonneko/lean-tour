@@ -1,0 +1,20 @@
+schemaVersion: 1
+id: "add-congr"
+contentVersion: 1
+chapter: 6
+prerequisites: ["succ-is-add-one"]
+leanEnvironment: core-init-v1
+title:
+  ja: "加算と等号"
+  en: "Congruence for addition"
+trustedDeclaration: "theorem goal_add_congr (k n m : Nat) (h : n = m) : n + k = m + k"
+starter: "?_"
+policy:
+  phase: terms
+  forbiddenSyntax: []
+  forbiddenConstants: []
+  permittedAxioms: []
+  allowTactics: false
+  maxHeartbeats: 200000
+solutions:
+  - "congrArg (· + k) h"

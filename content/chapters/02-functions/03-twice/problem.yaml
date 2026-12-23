@@ -1,0 +1,20 @@
+schemaVersion: 1
+id: "twice"
+contentVersion: 1
+chapter: 2
+prerequisites: ["compose"]
+leanEnvironment: core-init-v1
+title:
+  ja: "2回適用する"
+  en: "Applying twice"
+trustedDeclaration: "theorem goal_twice (P : Prop) (f : P → P) (h : P) : P"
+starter: "?_"
+policy:
+  phase: terms
+  forbiddenSyntax: []
+  forbiddenConstants: []
+  permittedAxioms: []
+  allowTactics: false
+  maxHeartbeats: 200000
+solutions:
+  - "f (f h)"

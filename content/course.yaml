@@ -1,0 +1,92 @@
+schema: 1
+chapters:
+  - number: 1
+    id: "values"
+    title:
+      ja: "値・型・命題・証明"
+      en: "Values, types, propositions and proofs"
+    summary:
+      ja: "値には型があり、命題は真か偽かが決まる主張です。この章では、証明を「値」として書く感覚をつかみます。"
+      en: "Every value has a type, and a proposition is a claim that is true or false. This chapter builds the sense that a proof is a value."
+    prerequisites: []
+  - number: 2
+    id: "functions"
+    title:
+      ja: "関数と含意"
+      en: "Functions and implication"
+    summary:
+      ja: "命題 `P → Q` の証明は、P の証明を受け取って Q の証明を返す関数です。関数の合成に慣れましょう。"
+      en: "A proof of `P → Q` is a function taking a proof of P and returning a proof of Q. We practise composing such functions."
+    prerequisites: [1]
+  - number: 3
+    id: "conjunction"
+    title:
+      ja: "連言"
+      en: "Conjunction"
+    summary:
+      ja: "`P ∧ Q` は「P かつ Q」です。作り方はペア、取り出し方は射影です。"
+      en: "`P ∧ Q` means both P and Q. Build it with a pair; take it apart with projections."
+    prerequisites: [2]
+  - number: 4
+    id: "disjunction"
+    title:
+      ja: "論理和・否定・偽"
+      en: "Disjunction, negation and False"
+    summary:
+      ja: "`P ∨ Q`、「P でない」こと、そして偽の命題 `False` の扱いを学びます。"
+      en: "`P ∨ Q`, negation and `False`: proving a disjunction, discarding one side, and deriving anything from a contradiction."
+    prerequisites: [3]
+  - number: 5
+    id: "quantifiers"
+    title:
+      ja: "全称と存在"
+      en: "Forall and exists"
+    summary:
+      ja: "∀ は「すべてについて」、∃ は「存在する」。証明は関数であり、証拠はペアです。"
+      en: "`∀` means for all and `∃` means there exists. A proof is a function; evidence is a pair."
+    prerequisites: [4]
+  - number: 6
+    id: "equality"
+    title:
+      ja: "等式と計算"
+      en: "Equality and computation"
+    summary:
+      ja: "等式は対称で推移し、置換できます。定義的に等しい項はカーネルが同じものとして扱います。"
+      en: "Equalities are symmetric and transitive, and they substitute. The kernel treats definitionally equal terms as the same."
+    prerequisites: [5]
+  - number: 7
+    id: "nat"
+    title:
+      ja: "自然数と帰納法"
+      en: "Nat and induction"
+    summary:
+      ja: "自然数は 0 と後者から作られます。帰納法は `induction` タクティクスで書き、計算と線形算術には `simp` と `omega` も使います。最初の1問だけ、対応する `Nat.rec` の項も示します。"
+      en: "Nat is built from 0 and successors. Induction is written with the `induction` tactic, with `simp` and `omega` for computation and linear arithmetic. Only the first problem also shows the matching `Nat.rec` term."
+    prerequisites: [6]
+  - number: 8
+    id: "terms-and-tactics"
+    title:
+      ja: "Term とタクティクス"
+      en: "Terms and tactics"
+    summary:
+      ja: "同じ定理を項とタクティクスで書きます。`intro`/`cases`/`exact`/`rw` がラムダ・match・コンストラクタ・置換にどう対応するかを見ます。"
+      en: "The same theorem written as a term and with tactics. See how `intro`, `cases`, `exact` and `rw` correspond to lambdas, `match`, constructors and substitution."
+    prerequisites: [7]
+  - number: 9
+    id: "classical"
+    title:
+      ja: "古典論理と信頼"
+      en: "Classical logic and trust"
+    summary:
+      ja: "古典論理は公理に依存します。どの公理を使ったかが証明の信頼を決めます。形式化と意図の違いも学びます。"
+      en: "Classical logic rests on axioms; which axioms a proof used decides how much to trust it. We also separate formal statements from intentions."
+    prerequisites: [8]
+  - number: 10
+    id: "combined-terms"
+    title:
+      ja: "総合演習（項）"
+      en: "Combined exercises (terms)"
+    summary:
+      ja: "第7・8章のタクティクスを離れて、証明項だけで組み立てます。古典論理の章で見た公理への依存も意識しながら進みます。"
+      en: "Leave the tactics of chapters 7–8 behind and assemble everything from proof terms, mindful of axiom dependence as in the classical-logic chapter."
+    prerequisites: [9]

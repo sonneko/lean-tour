@@ -1,0 +1,20 @@
+schemaVersion: 1
+id: "and-swap-middle"
+contentVersion: 1
+chapter: 3
+prerequisites: ["and-triple"]
+leanEnvironment: core-init-v1
+title:
+  ja: "真ん中の入れ替え"
+  en: "Swapping the middle"
+trustedDeclaration: "theorem goal_swap_mid (P Q R : Prop) : P ∧ (Q ∧ R) → P ∧ (R ∧ Q)"
+starter: "fun h => ?_"
+policy:
+  phase: terms
+  forbiddenSyntax: []
+  forbiddenConstants: []
+  permittedAxioms: []
+  allowTactics: false
+  maxHeartbeats: 200000
+solutions:
+  - "fun h => And.intro h.1 (And.intro h.2.2 h.2.1)"

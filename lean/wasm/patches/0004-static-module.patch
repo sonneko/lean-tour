@@ -1,0 +1,83 @@
+Patch 4 for Lean v4.36.0 (lean-tour): what this app's module needs beyond the ports above.
+The Emscripten build uses threads only with MULTI_THREAD=ON and no link-time optimization, and links
+no dynamic loader: the interpreter finds compiled code in the module's own table.
+
+diff --git a/src/CMakeLists.txt b/src/CMakeLists.txt
+index 95b3ee7..4be569c 100644
+--- a/src/CMakeLists.txt
++++ b/src/CMakeLists.txt
+@@ -163,11 +163,14 @@ if(CMAKE_SYSTEM_NAME MATCHES "Emscripten")
+   # - -Oz produces quite slow code
+ 
+   # `-s` settings only take effect when linking; emcc warns when they are passed to a compilation
+-  set(EMSCRIPTEN_FLAGS "-fwasm-exceptions -pthread -flto")
++  set(EMSCRIPTEN_FLAGS "-fwasm-exceptions")
++  if(MULTI_THREAD)
++    string(APPEND EMSCRIPTEN_FLAGS " -pthread")
++    string(APPEND LEANC_EXTRA_CC_FLAGS " -pthread")
++  endif()
+   # the interpreter's symbol table (`lib/temp/lean_symbols.c`, see `stdlib.make.in`) is about 30 MB of static
+   # data, more than Emscripten's default initial memory of 16 MB
+   set(EMSCRIPTEN_LINK_SETTINGS "-sALLOW_MEMORY_GROWTH=1 -sINITIAL_MEMORY=64MB")
+-  string(APPEND LEANC_EXTRA_CC_FLAGS " -pthread")
+   string(APPEND LEAN_EXTRA_CXX_FLAGS " -D LEAN_EMSCRIPTEN ${EMSCRIPTEN_FLAGS}")
+   string(APPEND LEAN_EXTRA_LINKER_FLAGS " ${EMSCRIPTEN_FLAGS} ${EMSCRIPTEN_LINK_SETTINGS}")
+ endif()
+diff --git a/src/library/dynlib.cpp b/src/library/dynlib.cpp
+index 37473ff..623584a 100644
+--- a/src/library/dynlib.cpp
++++ b/src/library/dynlib.cpp
+@@ -74,6 +74,8 @@ extern "C" LEAN_EXPORT obj_res lean_dynlib_load(b_obj_arg path) {
+             << "error loading library " << string_cstr(path) << ": " << GetLastError()).str());
+     }
+     return io_result_mk_ok(wrap_dynlib(h));
++#elif defined(LEAN_EMSCRIPTEN)
++    return io_result_mk_error((sstream() << "no dynamic libraries in WebAssembly: " << string_cstr(path)).str());
+ #else
+     // Both dynlibs and plugins are loaded with RTLD_GLOBAL.
+     // This ensures the interpreter has access to plugin definitions that are also
+@@ -99,6 +101,8 @@ extern "C" LEAN_EXPORT obj_res lean_dynlib_get(b_obj_arg dynlib, b_obj_arg name)
+     } else {
+         return mk_option_none();
+     }
++#elif defined(LEAN_EMSCRIPTEN)
++    return mk_option_none();
+ #else
+     // The address of a valid Linux symbol can be NULL.
+     // Thus, this is the recommended way to validate a symbol.
+diff --git a/src/library/ir_interpreter.cpp b/src/library/ir_interpreter.cpp
+index cd98767..f27dd0f 100644
+--- a/src/library/ir_interpreter.cpp
++++ b/src/library/ir_interpreter.cpp
+@@ -340,26 +340,15 @@ void print_value(tout const & ios, value const & v, type t) {
+ }
+ 
+ #ifdef LEAN_EMSCRIPTEN
+-// `lean.js` keeps the interpreter's symbol table inside the module (see `script/wasm_symbols.py`): Emscripten's
+-// `dlsym` enumerates the export list on every call, and exporting all of Lean costs JavaScript per symbol in every
+-// pthread. Weak so that other Emscripten programs can link `libleancpp.a` without the table.
+-extern "C" void * lean_lookup_native_symbol(char const * sym) __attribute__((weak));
++// The module links no dynamic loader. Its own table of the compiled `Init` library (`lean/wasm/build.py`) answers
++// instead: the interpreter only runs code of imported modules, and only `Init` is ever imported.
++extern "C" void * lean_lookup_native_symbol(char const * sym);
+ #endif
+ 
+ void * lookup_symbol_in_cur_exe(char const * sym) {
+ #ifdef LEAN_EMSCRIPTEN
+-    if (lean_lookup_native_symbol) {
+-        if (void * addr = lean_lookup_native_symbol(sym)) {
+-            return addr;
+-        }
+-        // the table holds every symbol of the Lean archives, so a compiled declaration that is not in it is not in
+-        // `lean.js` at all; only the runtime's symbols are left to `dlsym`
+-        if (strncmp(sym, "l_", 2) == 0 || strncmp(sym, "lp_", 3) == 0) {
+-            return nullptr;
+-        }
+-    }
+-#endif
+-#ifdef LEAN_WINDOWS
++    return lean_lookup_native_symbol(sym);
++#elif defined(LEAN_WINDOWS)
+     std::vector<HMODULE> hmods(128);
+     DWORD bytes_needed;
+     lean_always_assert(EnumProcessModules(GetCurrentProcess(), &hmods[0], hmods.size() * sizeof(HMODULE), &bytes_needed));

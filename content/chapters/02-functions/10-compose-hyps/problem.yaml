@@ -1,0 +1,20 @@
+schemaVersion: 1
+id: "compose-hyps"
+contentVersion: 1
+chapter: 2
+prerequisites: ["curry-apply"]
+leanEnvironment: core-init-v1
+title:
+  ja: "仮定としての合成"
+  en: "Composition from hypotheses"
+trustedDeclaration: "theorem goal_compose_hyps (P Q R : Prop) (f : P → Q) (g : Q → R) : P → R"
+starter: "fun hp => ?_"
+policy:
+  phase: terms
+  forbiddenSyntax: []
+  forbiddenConstants: []
+  permittedAxioms: []
+  allowTactics: false
+  maxHeartbeats: 200000
+solutions:
+  - "fun hp => g (f hp)"

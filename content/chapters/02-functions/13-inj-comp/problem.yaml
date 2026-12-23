@@ -1,0 +1,20 @@
+schemaVersion: 1
+id: "inj-comp"
+contentVersion: 1
+chapter: 2
+prerequisites: ["feed-function"]
+leanEnvironment: "core-init-v1"
+title:
+  ja: "単射の合成"
+  en: "Composing injections"
+trustedDeclaration: "theorem goal_inj_comp {α β γ : Type} (f : α → β) (g : β → γ) (hf : ∀ a b, f a = f b → a = b) (hg : ∀ x y, g x = g y → x = y) : ∀ a b, g (f a) = g (f b) → a = b"
+starter: "fun a b h => ?_"
+policy:
+  phase: terms
+  forbiddenSyntax: []
+  forbiddenConstants: []
+  permittedAxioms: []
+  allowTactics: false
+  maxHeartbeats: 200000
+solutions:
+  - "fun a b h => hf a b (hg (f a) (f b) h)"

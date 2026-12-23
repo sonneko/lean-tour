@@ -1,0 +1,21 @@
+schemaVersion: 1
+id: "mul-zero-rfl"
+contentVersion: 1
+chapter: 7
+prerequisites: ["add-succ-rfl"]
+leanEnvironment: "core-init-v1"
+title:
+  ja: "0 を右に掛ける計算"
+  en: "Multiplying by zero, by computation"
+trustedDeclaration: "theorem goal_mul_zero_rfl (n : Nat) : n * 0 = 0"
+starter: "by\n  ?_"
+policy:
+  phase: tactics
+  forbiddenSyntax: []
+  forbiddenConstants: []
+  permittedAxioms: []
+  allowTactics: true
+  maxHeartbeats: 200000
+solutions:
+  - "by rfl"
+  - "rfl"

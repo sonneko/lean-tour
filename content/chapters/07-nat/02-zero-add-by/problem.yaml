@@ -1,0 +1,24 @@
+schemaVersion: 1
+id: "zero-add-by"
+contentVersion: 1
+chapter: 7
+prerequisites: ["zero-add"]
+leanEnvironment: "core-init-v1"
+title:
+  ja: "0 を左に足す（タクティクス）"
+  en: "Adding zero on the left (tactics)"
+trustedDeclaration: "theorem goal_zero_add_by (n : Nat) : 0 + n = n"
+starter: "by\n  induction n with\n  | zero => ?_\n  | succ k ih => ?_"
+policy:
+  phase: tactics
+  forbiddenSyntax: []
+  forbiddenConstants: []
+  permittedAxioms: []
+  allowTactics: true
+  maxHeartbeats: 200000
+solutions:
+  - "by induction n with\n  | zero => rfl\n  | succ k ih => exact congrArg Nat.succ ih"
+  - "Nat.rec (motive := fun n => 0 + n = n) rfl (fun k ih => congrArg Nat.succ ih) n"
+negatives:
+  - answer: "rfl"
+    expect: "rejected"

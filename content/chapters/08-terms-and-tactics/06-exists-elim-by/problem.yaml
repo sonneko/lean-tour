@@ -1,0 +1,21 @@
+schemaVersion: 1
+id: "exists-elim-by"
+contentVersion: 1
+chapter: 8
+prerequisites: ["exists-elim-term"]
+leanEnvironment: "core-init-v1"
+title:
+  ja: "存在証拠を取り出す（タクティクス）"
+  en: "Unpacking an existential (tactics)"
+trustedDeclaration: "theorem goal_exists_elim_by (α : Type) (P : α → Prop) (Q : Prop) (f : ∀ x, P x → Q) : (∃ x, P x) → Q"
+starter: "by\n  ?_"
+policy:
+  phase: tactics
+  forbiddenSyntax: []
+  forbiddenConstants: []
+  permittedAxioms: []
+  allowTactics: true
+  maxHeartbeats: 200000
+solutions:
+  - "by\n  intro h\n  cases h with\n  | intro x hx => exact f x hx"
+  - "fun h => match h with | ⟨x, hx⟩ => f x hx"

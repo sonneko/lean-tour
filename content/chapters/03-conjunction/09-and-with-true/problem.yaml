@@ -1,0 +1,20 @@
+schemaVersion: 1
+id: "and-with-true"
+contentVersion: 1
+chapter: 3
+prerequisites: ["and-swap-middle"]
+leanEnvironment: core-init-v1
+title:
+  ja: "真との連言を作る"
+  en: "Conjoining with True"
+trustedDeclaration: "theorem goal_and_with_true (P : Prop) : P → P ∧ True"
+starter: "fun hp => ?_"
+policy:
+  phase: terms
+  forbiddenSyntax: []
+  forbiddenConstants: []
+  permittedAxioms: []
+  allowTactics: false
+  maxHeartbeats: 200000
+solutions:
+  - "fun hp => And.intro hp True.intro"

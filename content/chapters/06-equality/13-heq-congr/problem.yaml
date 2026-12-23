@@ -1,0 +1,20 @@
+schemaVersion: 1
+id: "heq-congr"
+contentVersion: 1
+chapter: 6
+prerequisites: ["compute-mul"]
+leanEnvironment: "core-init-v1"
+title:
+  ja: "依存先での等号"
+  en: "Equality across dependent types"
+trustedDeclaration: "theorem goal_heq_congr (P : Nat → Type) (f : ∀ n, P n) (a b : Nat) (h : a = b) : HEq (f a) (f b)"
+starter: "?_"
+policy:
+  phase: terms
+  forbiddenSyntax: []
+  forbiddenConstants: []
+  permittedAxioms: []
+  allowTactics: false
+  maxHeartbeats: 200000
+solutions:
+  - "h ▸ HEq.rfl"

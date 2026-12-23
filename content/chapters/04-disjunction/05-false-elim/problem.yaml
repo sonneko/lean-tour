@@ -1,0 +1,20 @@
+schemaVersion: 1
+id: "false-elim"
+contentVersion: 1
+chapter: 4
+prerequisites: ["or-comm"]
+leanEnvironment: core-init-v1
+title:
+  ja: "偽からの証明"
+  en: "Proving anything from False"
+trustedDeclaration: "theorem goal_false_elim (P : Prop) (h : False) : P"
+starter: "?_"
+policy:
+  phase: terms
+  forbiddenSyntax: []
+  forbiddenConstants: []
+  permittedAxioms: []
+  allowTactics: false
+  maxHeartbeats: 200000
+solutions:
+  - "False.elim h"

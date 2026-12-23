@@ -1,0 +1,20 @@
+schemaVersion: 1
+id: "mul-comm"
+contentVersion: 1
+chapter: 7
+prerequisites: ["add-comm"]
+leanEnvironment: "core-init-v1"
+title:
+  ja: "乗算の交換律（induction）"
+  en: "Commutativity of multiplication (induction)"
+trustedDeclaration: "theorem goal_mul_comm (n m : Nat) : n * m = m * n"
+starter: "by\n  induction m with\n  | zero => ?_\n  | succ k ih => ?_"
+policy:
+  phase: tactics
+  forbiddenSyntax: []
+  forbiddenConstants: []
+  permittedAxioms: []
+  allowTactics: true
+  maxHeartbeats: 200000
+solutions:
+  - "by induction m with\n  | zero => exact (Nat.mul_zero n).trans (Nat.zero_mul n).symm\n  | succ k ih => rw [Nat.mul_succ, Nat.succ_mul, ih, Nat.add_comm]"

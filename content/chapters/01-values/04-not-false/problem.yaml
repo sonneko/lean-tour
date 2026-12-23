@@ -1,0 +1,20 @@
+schemaVersion: 1
+id: "not-false"
+contentVersion: 1
+chapter: 1
+prerequisites: ["const-fn"]
+leanEnvironment: core-init-v1
+title:
+  ja: "否定は関数です"
+  en: "Negation is a function"
+trustedDeclaration: "theorem goal_not_false : ¬False"
+starter: "fun h => ?_"
+policy:
+  phase: terms
+  forbiddenSyntax: []
+  forbiddenConstants: []
+  permittedAxioms: []
+  allowTactics: false
+  maxHeartbeats: 200000
+solutions:
+  - "fun h => h"

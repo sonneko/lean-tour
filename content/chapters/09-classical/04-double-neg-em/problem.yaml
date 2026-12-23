@@ -1,0 +1,20 @@
+schemaVersion: 1
+id: "double-neg-em"
+contentVersion: 1
+chapter: 9
+prerequisites: ["triple-neg"]
+leanEnvironment: core-init-v1
+title:
+  ja: "排中律の二重否定"
+  en: "The double negation of excluded middle"
+trustedDeclaration: "theorem goal_double_neg_em (P : Prop) : ¬¬(P ∨ ¬P)"
+starter: "fun h => ?_"
+policy:
+  phase: terms
+  forbiddenSyntax: []
+  forbiddenConstants: []
+  permittedAxioms: []
+  allowTactics: false
+  maxHeartbeats: 200000
+solutions:
+  - "fun h => h (Or.inr (fun hp => h (Or.inl hp)))"

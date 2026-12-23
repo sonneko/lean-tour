@@ -1,0 +1,20 @@
+schemaVersion: 1
+id: "exists-elim"
+contentVersion: 1
+chapter: 5
+prerequisites: ["exists-nat-self"]
+leanEnvironment: core-init-v1
+title:
+  ja: "存在を取り除く"
+  en: "Eliminating an existential"
+trustedDeclaration: "theorem goal_exists_elim (α : Type) (P : α → Prop) (Q : Prop) (f : ∀ x, P x → Q) : (∃ x, P x) → Q"
+starter: "fun h => ?_"
+policy:
+  phase: terms
+  forbiddenSyntax: []
+  forbiddenConstants: []
+  permittedAxioms: []
+  allowTactics: false
+  maxHeartbeats: 200000
+solutions:
+  - "fun h => match h with | ⟨x, hx⟩ => f x hx"

@@ -1,0 +1,25 @@
+{
+  "name": "lean-tour",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Proof from Terms: learn formal proof by writing Lean proof terms, checked entirely in the browser.",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "workspaces": [
+    "apps/web",
+    "packages/*"
+  ],
+  "scripts": {
+    "content:build": "node scripts/build-content.mjs",
+    "content:validate": "node scripts/validate-content.mjs",
+    "test:solutions": "node scripts/test-solutions.mjs",
+    "typecheck": "npm run typecheck -w @lean-tour/web && npm run typecheck -w @lean-tour/lean-runtime && npm run typecheck -w @lean-tour/content-schema",
+    "build": "npm run content:build && npm run build -w @lean-tour/web",
+    "dev": "npm run content:build && npm run dev -w @lean-tour/web"
+  },
+  "devDependencies": {
+    "yaml": "^2.8.2"
+  }
+}

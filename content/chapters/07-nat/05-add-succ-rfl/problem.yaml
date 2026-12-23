@@ -1,0 +1,21 @@
+schemaVersion: 1
+id: "add-succ-rfl"
+contentVersion: 1
+chapter: 7
+prerequisites: ["pred-succ"]
+leanEnvironment: "core-init-v1"
+title:
+  ja: "succ を右に足す計算"
+  en: "Adding a successor, by computation"
+trustedDeclaration: "theorem goal_add_succ_rfl (n m : Nat) : n + Nat.succ m = Nat.succ (n + m)"
+starter: "by\n  ?_"
+policy:
+  phase: tactics
+  forbiddenSyntax: []
+  forbiddenConstants: []
+  permittedAxioms: []
+  allowTactics: true
+  maxHeartbeats: 200000
+solutions:
+  - "by rfl"
+  - "rfl"

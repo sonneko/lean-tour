@@ -1,0 +1,20 @@
+schemaVersion: 1
+id: "congr-pred"
+contentVersion: 1
+chapter: 6
+prerequisites: ["congr-succ"]
+leanEnvironment: core-init-v1
+title:
+  ja: "命題の等しさを作る"
+  en: "An equality of propositions"
+trustedDeclaration: "theorem goal_congr_pred (P : Nat → Prop) (n m : Nat) : n = m → P n = P m"
+starter: "fun h => ?_"
+policy:
+  phase: terms
+  forbiddenSyntax: []
+  forbiddenConstants: []
+  permittedAxioms: []
+  allowTactics: false
+  maxHeartbeats: 200000
+solutions:
+  - "fun h => congrArg P h"

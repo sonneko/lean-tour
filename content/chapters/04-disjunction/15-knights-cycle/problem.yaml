@@ -1,0 +1,20 @@
+schemaVersion: 1
+id: "knights-cycle"
+contentVersion: 1
+chapter: 4
+prerequisites: ["knights-says-and"]
+leanEnvironment: "core-init-v1"
+title:
+  ja: "騎士とナーヴ③：3人の循環"
+  en: "Knights and knaves 3: a cycle of three"
+trustedDeclaration: "theorem goal_knights_cycle (A B C : Prop) (hA : A ↔ ¬B) (hB : B ↔ ¬C) (hC : C ↔ ¬A) : False"
+starter: "?_"
+policy:
+  phase: terms
+  forbiddenSyntax: []
+  forbiddenConstants: []
+  permittedAxioms: []
+  allowTactics: false
+  maxHeartbeats: 200000
+solutions:
+  - "let hna : ¬A := fun ha => let hnb : ¬B := hA.mp ha; let hnnc : ¬¬C := fun hnc => hnb (hB.mpr hnc); let hnnna : ¬¬¬A := fun hnna => hnnc (fun hc => hnna (hC.mp hc)); hnnna (fun hna2 => hna2 ha); let hc : C := hC.mpr hna; let hnb : ¬B := fun hb => (hB.mp hb) hc; hna (hA.mpr hnb)"

@@ -1,0 +1,20 @@
+schemaVersion: 1
+id: "exists-nat-self"
+contentVersion: 1
+chapter: 5
+prerequisites: ["exists-from-witness"]
+leanEnvironment: core-init-v1
+title:
+  ja: "自然数の自己等式"
+  en: "A natural equals itself"
+trustedDeclaration: "theorem goal_exists_nat_self : ∃ n : Nat, n = n"
+starter: "?_"
+policy:
+  phase: terms
+  forbiddenSyntax: []
+  forbiddenConstants: []
+  permittedAxioms: []
+  allowTactics: false
+  maxHeartbeats: 200000
+solutions:
+  - "⟨0, Eq.refl 0⟩"

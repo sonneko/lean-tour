@@ -1,0 +1,21 @@
+schemaVersion: 1
+id: "or-elim-both-by"
+contentVersion: 1
+chapter: 8
+prerequisites: ["or-elim-both-term"]
+leanEnvironment: "core-init-v1"
+title:
+  ja: "論理和の両側から（タクティクス）"
+  en: "Both sides of a disjunction (tactics)"
+trustedDeclaration: "theorem goal_or_elim_both_by (P Q R : Prop) (h : P ∨ Q) (f : P → R) (g : Q → R) : R"
+starter: "by\n  ?_"
+policy:
+  phase: tactics
+  forbiddenSyntax: []
+  forbiddenConstants: []
+  permittedAxioms: []
+  allowTactics: true
+  maxHeartbeats: 200000
+solutions:
+  - "by cases h with\n  | inl hp => exact f hp\n  | inr hq => exact g hq"
+  - "Or.elim h f g"

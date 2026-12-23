@@ -1,0 +1,20 @@
+schemaVersion: 1
+id: "uncurry-pair"
+contentVersion: 1
+chapter: 10
+prerequisites: ["apply-pair"]
+leanEnvironment: core-init-v1
+title:
+  ja: "ペアを作って渡す"
+  en: "Currying with a pair"
+trustedDeclaration: "theorem goal_uncurry_pair (P Q R : Prop) : (P ∧ Q → R) → P → Q → R"
+starter: "fun f hp hq => ?_"
+policy:
+  phase: terms
+  forbiddenSyntax: []
+  forbiddenConstants: []
+  permittedAxioms: []
+  allowTactics: false
+  maxHeartbeats: 200000
+solutions:
+  - "fun f hp hq => f ⟨hp, hq⟩"

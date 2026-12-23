@@ -1,0 +1,21 @@
+schemaVersion: 1
+id: "zero-mul"
+contentVersion: 1
+chapter: 7
+prerequisites: ["mul-zero-rfl"]
+leanEnvironment: "core-init-v1"
+title:
+  ja: "0 を左に掛ける（タクティクス）"
+  en: "Multiplying by zero on the left (tactics)"
+trustedDeclaration: "theorem goal_zero_mul (n : Nat) : 0 * n = 0"
+starter: "by\n  induction n with\n  | zero => ?_\n  | succ k ih => ?_"
+policy:
+  phase: tactics
+  forbiddenSyntax: []
+  forbiddenConstants: []
+  permittedAxioms: []
+  allowTactics: true
+  maxHeartbeats: 200000
+solutions:
+  - "by induction n with\n  | zero => rfl\n  | succ k ih => exact ih"
+  - "Nat.rec (motive := fun n => 0 * n = 0) rfl (fun k ih => ih) n"

@@ -1,0 +1,20 @@
+schemaVersion: 1
+id: "propext-eq"
+contentVersion: 1
+chapter: 9
+prerequisites: ["impl-or"]
+leanEnvironment: core-init-v1
+title:
+  ja: "命題外延性"
+  en: "Propositional extensionality"
+trustedDeclaration: "theorem goal_propext_eq (P : Prop) : (P ↔ P) = True"
+starter: "?_"
+policy:
+  phase: terms
+  forbiddenSyntax: []
+  forbiddenConstants: []
+  permittedAxioms: ["propext"]
+  allowTactics: false
+  maxHeartbeats: 200000
+solutions:
+  - "propext ⟨fun _ => True.intro, fun _ => ⟨id, id⟩⟩"

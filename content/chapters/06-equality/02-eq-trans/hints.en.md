@@ -1,8 +1,8 @@
-The answer is a function of two arguments.
+Two arguments arrive; neither needs reversing.
 
 ---
 
-Travel along the first, then chain the second.
+Pass `h2 : b = c` to `.trans` of `h1 : a = b`.
 
 ---
 

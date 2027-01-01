@@ -1,8 +1,8 @@
-The goal type is `P n`; `hm` has type `P m`.
+The goal is `P n` and you hold `P m`: rewrite backwards.
 
 ---
 
-`▸` picks the direction from the expected type.
+Same symbol `▸`; Lean chooses the direction from the goal.
 
 ---
 

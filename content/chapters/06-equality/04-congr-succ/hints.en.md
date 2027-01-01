@@ -1,8 +1,8 @@
-The answer is a function of `h`.
+Apply `Nat.succ` to both sides.
 
 ---
 
-Write `congrArg Nat.succ h`.
+`congrArg` takes a function and an equation.
 
 ---
 

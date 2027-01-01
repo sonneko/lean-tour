@@ -1,8 +1,8 @@
-The answer is a function of `h`.
+A ready-made theorem steps one level down.
 
 ---
 
-The proof peeling off the successor is `Nat.succ.inj`.
+Give the equation to `Nat.succ.inj`.
 
 ---
 

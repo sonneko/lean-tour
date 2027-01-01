@@ -1,9 +1,9 @@
-Compare the two proofs.
+The goal is `hp = hq`; both sides are values of the same type P.
 
 ---
 
-Proofs of a proposition are definitionally equal.
+Lean does not distinguish proofs of a proposition, so the two sides are the same.
 
 ---
 
-`rfl`.
+`rfl` closes it.

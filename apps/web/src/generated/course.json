@@ -3086,18 +3086,18 @@
       ],
       "folder": "chapters/06-equality/01-eq-symm",
       "statement": {
-        "ja": "`a = b` から `b = a` を作ります。等号は対称です。方向を反転させるのが `Eq.symm`（あるいは `.symm`）です。\n\n`Eq.symm h` と書いても同じです。`h.symm` はそのメソッド記法です。",
-        "en": "Build `b = a` from `a = b`. Equality is symmetric; `Eq.symm` (or `.symm`) reverses it.\n\n`Eq.symm h` is the same function; `h.symm` is method notation for it."
+        "ja": "`a = b` から `b = a` を導きます。等号の対称性です。数学では当たり前に使う変形ですが、Lean では「逆向きの等号を作る関数」として取り出します。\n\n等号の証明 `h` には `.symm`（symmetric）が付いていて、`h.symm` が逆向きの等号になります。",
+        "en": "From `a = b` derive `b = a`: symmetry of equality. At school this is an obvious rewrite; in Lean it is a function producing the reverse equation.\n\nThe proof `h` carries `.symm`, so `h.symm` is the equation the other way round."
       },
       "hints": {
         "ja": [
-          "答えは関数です。`h` を受け取ります。",
-          "`h.symm` は方向を反転します。",
+          "`h : a = b` から `b = a` を作ります。",
+          "等号の証明の `.symm` が向きを反転します。",
           "`fun h => h.symm` です。"
         ],
         "en": [
-          "The answer is a function of `h`.",
-          "`h.symm` reverses the direction.",
+          "From `h : a = b`, build `b = a`.",
+          "`.symm` on a proof of equality reverses it.",
           "`fun h => h.symm`."
         ]
       }
@@ -3128,18 +3128,18 @@
       ],
       "folder": "chapters/06-equality/02-eq-trans",
       "statement": {
-        "ja": "`a = b` と `b = c` から `a = c` を作ります。等号は推移します。\n\n橋渡しは `Eq.trans`（あるいは `.trans`）です。",
-        "en": "Build `a = c` from `a = b` and `b = c`. Equality is transitive.\n\nThe bridge is `Eq.trans` (or `.trans`)."
+        "ja": "`a = b` と `b = c` から `a = c`。等号の推移性です。「a は b に等しく、b は c に等しいので、a は c に等しい」。\n\n証明の `.trans`（transitive）で2つの等号をつなぎます。",
+        "en": "`a = b` and `b = c` give `a = c`: transitivity. “a equals b, and b equals c, so a equals c”.\n\n`.trans` joins two equations."
       },
       "hints": {
         "ja": [
-          "答えは2つの引数の関数です。",
-          "1つ目で2つ目の始点まで進み、つなぎます。",
+          "2つ受け取ります。1つ目を逆向きに使う必要はありません。",
+          "`h1 : a = b` の `.trans` に `h2 : b = c` を渡します。",
           "`fun h1 h2 => h1.trans h2` です。"
         ],
         "en": [
-          "The answer is a function of two arguments.",
-          "Travel along the first, then chain the second.",
+          "Two arguments arrive; neither needs reversing.",
+          "Pass `h2 : b = c` to `.trans` of `h1 : a = b`.",
           "`fun h1 h2 => h1.trans h2`."
         ]
       }
@@ -3170,18 +3170,18 @@
       ],
       "folder": "chapters/06-equality/03-eq-trans-chain",
       "statement": {
-        "ja": "`a = b`、`b = c`、`c = d` から `a = d` を作ります。推移を2回適用します。\n\nまず `h1.trans h2` で `a = c` を作り、さらに `h3` をつなぎます。",
-        "en": "Build `a = d` from `a = b`, `b = c` and `c = d`. Apply transitivity twice.\n\nFirst `h1.trans h2` gives `a = c`; chain `h3` after it."
+        "ja": "等号が3つ連なっています: `a = b`、`b = c`、`c = d`。これを `a = d` にまとめます。\n\n推移性を2回使います。まず `a = c` を作り、それと `c = d` をつなぎます。",
+        "en": "Three equations chain: `a = b`, `b = c`, `c = d`. Collapse them into `a = d`.\n\nUse transitivity twice: first `a = c`, then join with `c = d`."
       },
       "hints": {
         "ja": [
-          "答えは3つの引数の関数です。",
-          "`h1.trans h2` は `a = c` の証明です。",
+          "まず `h1` と `h2` で `a = c` を作ります。",
+          "その結果に `.trans h3` を続けます。",
           "`fun h1 h2 h3 => (h1.trans h2).trans h3` です。"
         ],
         "en": [
-          "The answer is a function of three arguments.",
-          "`h1.trans h2` proves `a = c`.",
+          "Get `a = c` from `h1` and `h2`.",
+          "Then continue with `.trans h3`.",
           "`fun h1 h2 h3 => (h1.trans h2).trans h3`."
         ]
       }
@@ -3212,18 +3212,18 @@
       ],
       "folder": "chapters/06-equality/04-congr-succ",
       "statement": {
-        "ja": "`n = m` から `Nat.succ n = Nat.succ m` を作ります。同じ関数を両辺に適用すると等号は保たれます。\n\nこれが `congrArg` の仕事です。",
-        "en": "Build `Nat.succ n = Nat.succ m` from `n = m`. Applying the same function to both sides preserves equality.\n\nThat is the job of `congrArg`."
+        "ja": "`n = m` から `n + 1 = m + 1`（Lean では `Nat.succ n = Nat.succ m`）を導きます。「等しいものに同じ操作をしても等しい」。\n\n等号の両辺に同じ関数を適用する操作は `congrArg`（congruence of argument）です。",
+        "en": "From `n = m` derive `n + 1 = m + 1`, written `Nat.succ n = Nat.succ m`: equal things stay equal under the same operation.\n\nApplying a function to both sides of an equation is `congrArg`."
       },
       "hints": {
         "ja": [
-          "答えは関数です。`h` を受け取ります。",
-          "`congrArg Nat.succ h` と書きます。",
+          "両辺に `Nat.succ` を適用します。",
+          "`congrArg` は「関数」と「等号」を受け取ります。",
           "`fun h => congrArg Nat.succ h` です。"
         ],
         "en": [
-          "The answer is a function of `h`.",
-          "Write `congrArg Nat.succ h`.",
+          "Apply `Nat.succ` to both sides.",
+          "`congrArg` takes a function and an equation.",
           "`fun h => congrArg Nat.succ h`."
         ]
       }
@@ -3254,18 +3254,18 @@
       ],
       "folder": "chapters/06-equality/05-congr-pred",
       "statement": {
-        "ja": "`n = m` から `P n = P m` を作ります。ここでは `P` 自体が関数なので、`congrArg P` がそのまま使えます。\n\n`P n` と `P m` は命題であり、等号も書けます。",
-        "en": "Build `P n = P m` from `n = m`. Here `P` itself is the function, so `congrArg P` applies directly.\n\n`P n` and `P m` are propositions, and propositions can be equal too."
+        "ja": "`n = m` のとき、`P n` と `P m` は同じ命題です。命題そのものが等しくなる、という少し不思議な主張です。\n\n`concrArg` と同じ仕組みで、`P` を「自然数から命題への関数」とみなして両辺に適用します。",
+        "en": "If `n = m` then `P n` and `P m` are the same proposition — equality of propositions rather than of numbers.\n\nSame mechanism as before: treat `P` as a function from naturals to propositions and apply it to both sides."
       },
       "hints": {
         "ja": [
-          "答えは関数です。`h` を受け取ります。",
-          "関数として `P` を渡します。",
+          "`P` は自然数を受け取って命題を返す関数です。",
+          "`congrArg P h` が `P n = P m` を作ります。",
           "`fun h => congrArg P h` です。"
         ],
         "en": [
-          "The answer is a function of `h`.",
-          "Pass `P` as the function.",
+          "`P` takes a natural and returns a proposition.",
+          "`congrArg P h` gives `P n = P m`.",
           "`fun h => congrArg P h`."
         ]
       }
@@ -3302,18 +3302,18 @@
       ],
       "folder": "chapters/06-equality/06-subst-forward",
       "statement": {
-        "ja": "`h : n = m` と `hn : P n` から `P m` を作ります。`n` と `m` は等しいので、証明を移しても型が合います。\n\n`h ▸ hn` は、等式 `h` を使って証明 `hn` の型を `P n` から `P m` へ運ぶ書き方です。",
-        "en": "From `h : n = m` and `hn : P n`, build `P m`. Since `n` and `m` are equal, the proof can be transported.\n\n`h ▸ hn` transports the proof `hn` along the equality `h`, from `P n` to `P m`."
+        "ja": "`h : n = m` と `hn : P n` から `P m` を導きます。高校数学で「n = m なので、P n の n を m に置き換えてよい」とやる操作です。\n\nLean では `h ▸ hn` と書きます。`▸` は「この等号で置き換える」という記号です。",
+        "en": "From `h : n = m` and `hn : P n`, derive `P m`: the school move of replacing n by m because they are equal.\n\nIn Lean that is `h ▸ hn`, where `▸` means “rewrite with this equation”."
       },
       "hints": {
         "ja": [
-          "`congrArg P h` の型を確認します。",
-          "`h ▸ hn` は等式 `h` を使って証明を運びます。",
+          "`P n` の `n` を `m` に置き換えたい。",
+          "使う記号は `▸`（置換）。左に等号、右に置き換えたい証明。",
           "`h ▸ hn` です。"
         ],
         "en": [
-          "Check the type of `congrArg P h`.",
-          "`h ▸ hn` transports a proof along the equality `h`.",
+          "Replace the `n` in `P n` by `m`.",
+          "The rewrite symbol is `▸`: equation on the left, proof to rewrite on the right.",
           "`h ▸ hn`."
         ]
       }
@@ -3344,18 +3344,18 @@
       ],
       "folder": "chapters/06-equality/07-subst-backward",
       "statement": {
-        "ja": "`h : n = m` と `hm : P m` から `P n` を作ります。前の問題と逆向きです。\n\n`h ▸ hm` と書けます。`▸` は等号を使って証明を運ぶ記法で、向きは期待する型から決まります。",
-        "en": "From `h : n = m` and `hm : P m`, build `P n` — the reverse of the previous problem.\n\nWrite `h ▸ hm`: `▸` transports a proof along an equality, and the expected type fixes the direction."
+        "ja": "今度は逆向きです。`h : n = m` と `hm : P m` から `P n` を導きます。\n\n同じ `▸` を使いますが、置き換える向きが逆になります。Lean はゴールの形を見て、合う向きを自動で選びます。",
+        "en": "The other direction: from `h : n = m` and `hm : P m`, derive `P n`.\n\nThe same `▸` is used; the direction differs, and Lean picks the direction that fits the goal."
       },
       "hints": {
         "ja": [
-          "期待する型は `P n`、`hm` の型は `P m` です。",
-          "`▸` は期待する型に合わせて方向を選びます。",
+          "ゴールは `P n`、手元は `P m`。逆向きに置き換えます。",
+          "記号は同じ `▸`。向きはゴールに合わせて Lean が選びます。",
           "`h ▸ hm` です。"
         ],
         "en": [
-          "The goal type is `P n`; `hm` has type `P m`.",
-          "`▸` picks the direction from the expected type.",
+          "The goal is `P n` and you hold `P m`: rewrite backwards.",
+          "Same symbol `▸`; Lean chooses the direction from the goal.",
           "`h ▸ hm`."
         ]
       }
@@ -3386,18 +3386,18 @@
       ],
       "folder": "chapters/06-equality/08-succ-inj",
       "statement": {
-        "ja": "`Nat.succ n = Nat.succ m` から `n = m` を作ります。後者は前者を戻せます。\n\n`Nat.succ.inj` がその証明です。",
-        "en": "Build `n = m` from `Nat.succ n = Nat.succ m`. Successor can be undone.\n\n`Nat.succ.inj` is that proof."
+        "ja": "`Nat.succ n = Nat.succ m` から `n = m` を導きます。「+1 した結果が等しいなら、元も等しい」。これが自然数の単射性です。\n\n`Nat.succ.inj` がその定理で、等式を受け取って1段下の等式を返します。",
+        "en": "From `Nat.succ n = Nat.succ m` derive `n = m`: if the results of +1 agree, so did the inputs. This is injectivity of `Nat.succ`.\n\nThe theorem `Nat.succ.inj` takes the equation and returns the one below it."
       },
       "hints": {
         "ja": [
-          "答えは関数です。`h` を受け取ります。",
-          "後者を外す証明は `Nat.succ.inj` です。",
+          "1段下げる定理が用意されています。",
+          "`Nat.succ.inj` に等式を渡します。",
           "`fun h => Nat.succ.inj h` です。"
         ],
         "en": [
-          "The answer is a function of `h`.",
-          "The proof peeling off the successor is `Nat.succ.inj`.",
+          "A ready-made theorem steps one level down.",
+          "Give the equation to `Nat.succ.inj`.",
           "`fun h => Nat.succ.inj h`."
         ]
       }
@@ -3428,19 +3428,19 @@
       ],
       "folder": "chapters/06-equality/09-succ-is-add-one",
       "statement": {
-        "ja": "`Nat.succ n = n + 1` を証明します。`n + 1` は定義により `Nat.succ (n + 0)` となり、さらに `Nat.succ n` になります。\n\nカーネルはこの計算をそのまま見ます。`rfl` で十分です。",
-        "en": "Prove `Nat.succ n = n + 1`. By definition `n + 1` is `Nat.succ (n + 0)`, which is `Nat.succ n`.\n\nThe kernel sees this computation directly; `rfl` suffices."
+        "ja": "`Nat.succ n` と `n + 1` が同じものであることを示します。Lean の自然数では「1つ進める」と「1を足す」が定義から一致しています。\n\n定義に沿って計算すると両辺が同じ形になるので、証明は計算だけで終わります。",
+        "en": "Show `Nat.succ n` and `n + 1` are the same. In Lean's naturals, “step forward by one” and “add one” agree by definition.\n\nComputing both sides by definition gives the same form, so the proof is pure computation."
       },
       "hints": {
         "ja": [
-          "両辺が定義的に等しいかを考えます。",
-          "`n + 1` は `n + Nat.succ 0` で、一段計算できます。",
-          "`rfl` です。"
+          "両辺を定義に従って計算します。",
+          "`n + 1` は `n + Nat.succ 0`、定義から `Nat.succ (n + 0)`、さらに `Nat.succ n`。",
+          "両辺が同じになったので `rfl` です。"
         ],
         "en": [
-          "Consider whether the two sides are definitionally equal.",
-          "`n + 1` is `n + Nat.succ 0` and computes one step.",
-          "`rfl`."
+          "Compute both sides by their definitions.",
+          "`n + 1` is `n + Nat.succ 0`, which is `Nat.succ (n + 0)`, then `Nat.succ n`.",
+          "Both sides agree, so `rfl`."
         ]
       }
     },
@@ -3470,18 +3470,18 @@
       ],
       "folder": "chapters/06-equality/10-add-congr",
       "statement": {
-        "ja": "`h : n = m` から `n + k = m + k` を作ります。`congrArg` で関数 `(· + k)` を使います。\n\n部分適用で関数を作る書き方です。",
-        "en": "From `h : n = m`, build `n + k = m + k`. Use `congrArg` with the function `(· + k)`.\n\nThis is how partial application writes such a function."
+        "ja": "`n = m` のとき `n + k = m + k` を示します。両辺に同じ数を足しても等しい、という性質です。\n\n「`k` を足す」という操作を関数 `(· + k)` とみなして、`congrArg` で両辺に適用します。",
+        "en": "Given `n = m`, show `n + k = m + k`: adding the same number to both sides.\n\nRead “add `k`” as the function `(· + k)` and apply it to both sides with `congrArg`."
       },
       "hints": {
         "ja": [
-          "答えは `h` への関数です（`h` は仮定としてあります）。",
-          "関数として `(· + k)` を渡します。",
+          "「`k` を足す」を関数として書くと `(· + k)`。",
+          "その関数を `h` の両辺に適用します。",
           "`congrArg (· + k) h` です。"
         ],
         "en": [
-          "The answer is a function of `h` (already a hypothesis).",
-          "Pass `(· + k)` as the function.",
+          "“Add `k`” as a function is `(· + k)`.",
+          "Apply that function to both sides of `h`.",
           "`congrArg (· + k) h`."
         ]
       }
@@ -3512,19 +3512,19 @@
       ],
       "folder": "chapters/06-equality/11-compute-add",
       "statement": {
-        "ja": "`2 + 3 = 5` を証明します。両辺はカーネルにとって同じ値まで計算できます。\n\n足し算は第2引数について再帰するので、`2 + 3` は `succ (2 + 2)`、`succ (succ (2 + 1))` と1段ずつ進み、最後は `5` になります。",
-        "en": "Prove `2 + 3 = 5`. Both sides compute to the same value for the kernel.\n\nAddition recurses on its second argument, so `2 + 3` steps through `succ (2 + 2)`, `succ (succ (2 + 1))` and ends at `5`."
+        "ja": "`2 + 3 = 5` を証明します。足し算は第2引数について再帰するので、`2 + 3` は `succ (2 + 2)`、`succ (succ (2 + 1))` と1段ずつ進み、最後は `5` になります。\n\nLean はこの計算を勝手にやってくれるので、両辺が同じ値になることを示せば終わりです。",
+        "en": "Prove `2 + 3 = 5`. Addition recurses on its second argument, so `2 + 3` steps through `succ (2 + 2)`, `succ (succ (2 + 1))` and ends at `5`.\n\nLean performs the computation, so it is enough that both sides become the same value."
       },
       "hints": {
         "ja": [
           "両辺を計算した結果を比べます。",
-          "右辺の `5` は `succ (succ (succ (succ (succ 0))))` です。左辺も同じ形まで進みます。",
-          "`rfl` です。"
+          "右辺の 5 は `succ (succ (succ (succ (succ 0))))`。左辺も同じ形まで進みます。",
+          "両辺が同じなので `rfl` です。"
         ],
         "en": [
-          "Compare the values both sides compute to.",
+          "Compare what both sides compute to.",
           "`5` is `succ (succ (succ (succ (succ 0))))`; the left side reduces to the same form.",
-          "`rfl`."
+          "Both agree, so `rfl`."
         ]
       }
     },
@@ -3554,18 +3554,18 @@
       ],
       "folder": "chapters/06-equality/13-heq-congr",
       "statement": {
-        "ja": "`a = b` のとき、`f a` と `f b` は同じとは限らず、型 `P a` と `P b` 自体が異なります。そこで、型が違っても比べられる異種等号 `HEq` を使います。\n\n`h ▸ HEq.rfl` と書きます。`h` で `P b` を `P a` に揃えると、両辺は同じ型の同じ値になり、`HEq.rfl` で閉じます。",
-        "en": "When `a = b`, the values `f a` and `f b` need not even have the same type: `P a` and `P b` may differ. Use heterogeneous equality `HEq`, which compares values across types.\n\nThe answer is `h ▸ HEq.rfl`: transporting along `h` makes both sides the same value at the same type, which `HEq.rfl` proves."
+        "ja": "型が等しくないものを比べる等号 `HEq`（heterogeneous equality）の問題です。`f : ∀ n, P n` は n ごとに**型の違う**値を返すので、`f a` と `f b` は（`a = b` でも）型が違って見えます。\n\n`h : a = b` で `f b` の型を `f a` の型に揃えると、両辺は同じ型の同じ値になり、`HEq.rfl` で閉じます。",
+        "en": "A problem about `HEq`, equality that compares values whose types may differ. `f : ∀ n, P n` returns values of **different types** for different n, so `f a` and `f b` look type-different even when `a = b`.\n\nUse `h : a = b` to line the types up; then both sides are the same value at the same type, closed by `HEq.rfl`."
       },
       "hints": {
         "ja": [
-          "まず `HEq.rfl` を考えます。",
-          "`h` で型 `P a` を `P b` へ運びます。",
+          "まず `h` で型を揃えます。`h ▸ …` の形です。",
+          "揃えたあとは「同じものは HEq で等しい」を意味する `HEq.rfl` で終わります。",
           "`h ▸ HEq.rfl` です。"
         ],
         "en": [
-          "Start from `HEq.rfl`.",
-          "Transport the type `P a` to `P b` along `h`.",
+          "First line up the types with `h`: the shape is `h ▸ …`.",
+          "After that, `HEq.rfl` finishes it — “the same thing is HEq to itself”.",
           "`h ▸ HEq.rfl`."
         ]
       }
@@ -3596,19 +3596,19 @@
       ],
       "folder": "chapters/06-equality/14-proof-irrel",
       "statement": {
-        "ja": "同じ命題 `P` の証明 `hp` と `hq` は、書き方が違っても等しい証明です。Lean は命題の証明を中身で区別しない（proof irrelevance）ので、`hp = hq` は計算だけで閉じます。\n\n証明は `rfl` です。",
-        "en": "Two proofs `hp` and `hq` of the same proposition `P` are equal however they were written: Lean does not distinguish proofs of a proposition by their content (proof irrelevance), so `hp = hq` closes by computation.\n\nThe proof is `rfl`."
+        "ja": "同じ命題 `P` の証明が2つあります。Lean では、命題の証明は書き方が違っても「同じもの」として扱われます（proof irrelevance、証明の無差別性）。\n\nだから `hp = hq` は計算だけで示せます。これは「証明には情報がない」という考え方の表れで、後に古典論理の議論でも効いてきます。",
+        "en": "Two proofs of the same proposition `P`. Lean treats proofs of a proposition as the same thing however they were written (proof irrelevance).\n\nSo `hp = hq` holds by computation. This “a proof carries no information” idea matters again in the classical-logic chapter."
       },
       "hints": {
         "ja": [
-          "2つの証明を比べます。",
-          "命題の証明同士は定義的に等しいです。",
-          "`rfl` です。"
+          "示すのは `hp = hq`。両辺は同じ型 P の値です。",
+          "Lean は命題の証明を区別しないので、両辺は同じものとして扱われます。",
+          "`rfl` で閉じます。"
         ],
         "en": [
-          "Compare the two proofs.",
-          "Proofs of a proposition are definitionally equal.",
-          "`rfl`."
+          "The goal is `hp = hq`; both sides are values of the same type P.",
+          "Lean does not distinguish proofs of a proposition, so the two sides are the same.",
+          "`rfl` closes it."
         ]
       }
     },

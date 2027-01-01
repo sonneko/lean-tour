@@ -1,8 +1,8 @@
-The answer is a function of `h`.
+From `h : a = b`, build `b = a`.
 
 ---
 
-`h.symm` reverses the direction.
+`.symm` on a proof of equality reverses it.
 
 ---
 

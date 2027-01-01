@@ -1,4 +1,4 @@
-Compare the values both sides compute to.
+Compare what both sides compute to.
 
 ---
 
@@ -6,4 +6,4 @@ Compare the values both sides compute to.
 
 ---
 
-`rfl`.
+Both agree, so `rfl`.

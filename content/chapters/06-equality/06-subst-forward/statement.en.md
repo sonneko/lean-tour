@@ -1,3 +1,3 @@
-From `h : n = m` and `hn : P n`, build `P m`. Since `n` and `m` are equal, the proof can be transported.
+From `h : n = m` and `hn : P n`, derive `P m`: the school move of replacing n by m because they are equal.
 
-`h ▸ hn` transports the proof `hn` along the equality `h`, from `P n` to `P m`.
+In Lean that is `h ▸ hn`, where `▸` means “rewrite with this equation”.

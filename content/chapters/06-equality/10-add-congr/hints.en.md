@@ -1,8 +1,8 @@
-The answer is a function of `h` (already a hypothesis).
+“Add `k`” as a function is `(· + k)`.
 
 ---
 
-Pass `(· + k)` as the function.
+Apply that function to both sides of `h`.
 
 ---
 

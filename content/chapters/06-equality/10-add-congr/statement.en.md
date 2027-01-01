@@ -1,3 +1,3 @@
-From `h : n = m`, build `n + k = m + k`. Use `congrArg` with the function `(· + k)`.
+Given `n = m`, show `n + k = m + k`: adding the same number to both sides.
 
-This is how partial application writes such a function.
+Read “add `k`” as the function `(· + k)` and apply it to both sides with `congrArg`.

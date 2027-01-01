@@ -1,3 +1,3 @@
-When `a = b`, the values `f a` and `f b` need not even have the same type: `P a` and `P b` may differ. Use heterogeneous equality `HEq`, which compares values across types.
+A problem about `HEq`, equality that compares values whose types may differ. `f : ∀ n, P n` returns values of **different types** for different n, so `f a` and `f b` look type-different even when `a = b`.
 
-The answer is `h ▸ HEq.rfl`: transporting along `h` makes both sides the same value at the same type, which `HEq.rfl` proves.
+Use `h : a = b` to line the types up; then both sides are the same value at the same type, closed by `HEq.rfl`.

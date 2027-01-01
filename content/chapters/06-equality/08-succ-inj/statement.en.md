@@ -1,3 +1,3 @@
-Build `n = m` from `Nat.succ n = Nat.succ m`. Successor can be undone.
+From `Nat.succ n = Nat.succ m` derive `n = m`: if the results of +1 agree, so did the inputs. This is injectivity of `Nat.succ`.
 
-`Nat.succ.inj` is that proof.
+The theorem `Nat.succ.inj` takes the equation and returns the one below it.

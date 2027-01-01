@@ -1,3 +1,3 @@
-From `h : n = m` and `hm : P m`, build `P n` — the reverse of the previous problem.
+The other direction: from `h : n = m` and `hm : P m`, derive `P n`.
 
-Write `h ▸ hm`: `▸` transports a proof along an equality, and the expected type fixes the direction.
+The same `▸` is used; the direction differs, and Lean picks the direction that fits the goal.

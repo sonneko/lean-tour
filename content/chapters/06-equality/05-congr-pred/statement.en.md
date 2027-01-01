@@ -1,3 +1,3 @@
-Build `P n = P m` from `n = m`. Here `P` itself is the function, so `congrArg P` applies directly.
+If `n = m` then `P n` and `P m` are the same proposition — equality of propositions rather than of numbers.
 
-`P n` and `P m` are propositions, and propositions can be equal too.
+Same mechanism as before: treat `P` as a function from naturals to propositions and apply it to both sides.

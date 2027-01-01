@@ -1,3 +1,3 @@
-Build `a = c` from `a = b` and `b = c`. Equality is transitive.
+`a = b` and `b = c` give `a = c`: transitivity. “a equals b, and b equals c, so a equals c”.
 
-The bridge is `Eq.trans` (or `.trans`).
+`.trans` joins two equations.

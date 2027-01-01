@@ -1,8 +1,8 @@
-The answer is a function of `h`.
+`P` takes a natural and returns a proposition.
 
 ---
 
-Pass `P` as the function.
+`congrArg P h` gives `P n = P m`.
 
 ---
 

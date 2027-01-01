@@ -1,3 +1,3 @@
-Build `a = d` from `a = b`, `b = c` and `c = d`. Apply transitivity twice.
+Three equations chain: `a = b`, `b = c`, `c = d`. Collapse them into `a = d`.
 
-First `h1.trans h2` gives `a = c`; chain `h3` after it.
+Use transitivity twice: first `a = c`, then join with `c = d`.

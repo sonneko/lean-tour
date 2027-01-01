@@ -1,3 +1,3 @@
-Build `b = a` from `a = b`. Equality is symmetric; `Eq.symm` (or `.symm`) reverses it.
+From `a = b` derive `b = a`: symmetry of equality. At school this is an obvious rewrite; in Lean it is a function producing the reverse equation.
 
-`Eq.symm h` is the same function; `h.symm` is method notation for it.
+The proof `h` carries `.symm`, so `h.symm` is the equation the other way round.

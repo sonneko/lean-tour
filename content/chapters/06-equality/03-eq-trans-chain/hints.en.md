@@ -1,8 +1,8 @@
-The answer is a function of three arguments.
+Get `a = c` from `h1` and `h2`.
 
 ---
 
-`h1.trans h2` proves `a = c`.
+Then continue with `.trans h3`.
 
 ---
 

@@ -1,3 +1,3 @@
-Two proofs `hp` and `hq` of the same proposition `P` are equal however they were written: Lean does not distinguish proofs of a proposition by their content (proof irrelevance), so `hp = hq` closes by computation.
+Two proofs of the same proposition `P`. Lean treats proofs of a proposition as the same thing however they were written (proof irrelevance).
 
-The proof is `rfl`.
+So `hp = hq` holds by computation. This “a proof carries no information” idea matters again in the classical-logic chapter.

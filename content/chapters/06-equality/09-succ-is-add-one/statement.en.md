@@ -1,3 +1,3 @@
-Prove `Nat.succ n = n + 1`. By definition `n + 1` is `Nat.succ (n + 0)`, which is `Nat.succ n`.
+Show `Nat.succ n` and `n + 1` are the same. In Lean's naturals, “step forward by one” and “add one” agree by definition.
 
-The kernel sees this computation directly; `rfl` suffices.
+Computing both sides by definition gives the same form, so the proof is pure computation.

@@ -1,3 +1,3 @@
-`n = m` から `Nat.succ n = Nat.succ m` を作ります。同じ関数を両辺に適用すると等号は保たれます。
+`n = m` から `n + 1 = m + 1`（Lean では `Nat.succ n = Nat.succ m`）を導きます。「等しいものに同じ操作をしても等しい」。
 
-これが `congrArg` の仕事です。
+等号の両辺に同じ関数を適用する操作は `congrArg`（congruence of argument）です。

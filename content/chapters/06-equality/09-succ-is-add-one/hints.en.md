@@ -1,9 +1,9 @@
-Consider whether the two sides are definitionally equal.
+Compute both sides by their definitions.
 
 ---
 
-`n + 1` is `n + Nat.succ 0` and computes one step.
+`n + 1` is `n + Nat.succ 0`, which is `Nat.succ (n + 0)`, then `Nat.succ n`.
 
 ---
 
-`rfl`.
+Both sides agree, so `rfl`.

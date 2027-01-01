@@ -1,8 +1,8 @@
-Start from `HEq.rfl`.
+First line up the types with `h`: the shape is `h ▸ …`.
 
 ---
 
-Transport the type `P a` to `P b` along `h`.
+After that, `HEq.rfl` finishes it — “the same thing is HEq to itself”.
 
 ---
 

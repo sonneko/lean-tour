@@ -2,8 +2,8 @@
 
 ---
 
-右辺の `5` は `succ (succ (succ (succ (succ 0))))` です。左辺も同じ形まで進みます。
+右辺の 5 は `succ (succ (succ (succ (succ 0))))`。左辺も同じ形まで進みます。
 
 ---
 
-`rfl` です。
+両辺が同じなので `rfl` です。

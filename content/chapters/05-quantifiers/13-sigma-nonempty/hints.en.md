@@ -1,9 +1,9 @@
-Gather the ingredients of the pair.
+`Sigma.mk` builds the “number together with value” pair.
 
 ---
 
-Build it with `Sigma.mk k hk`.
+The number is `k`, the value `hk`.
 
 ---
 
-`⟨Sigma.mk k hk⟩`.
+`⟨Sigma.mk k hk⟩` (`Nonempty` wraps the actual value).

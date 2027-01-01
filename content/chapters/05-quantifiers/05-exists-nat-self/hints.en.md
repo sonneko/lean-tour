@@ -1,8 +1,8 @@
-For `∃ n, n = n` you choose the witness yourself and hand it over.
+Pick a natural number as the witness — any will do.
 
 ---
 
-The witness is 0; the proof is `Eq.refl 0`.
+With 0, what remains is `0 = 0`.
 
 ---
 

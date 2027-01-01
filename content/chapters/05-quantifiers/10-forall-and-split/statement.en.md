@@ -1,3 +1,3 @@
-Build `(∀ x, P x) ∧ (∀ x, Q x)` from `∀ x, P x ∧ Q x`.
+From `∀ x, P x ∧ Q x` build `(∀ x, P x) ∧ (∀ x, Q x)`: “both hold for each x” versus “each holds for all x”.
 
-For each x take the left and right parts, and rewrap each as a universal.
+The left component is a function taking the left half at each x; the right is the same for the right half.

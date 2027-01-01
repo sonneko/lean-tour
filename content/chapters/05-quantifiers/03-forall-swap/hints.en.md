@@ -1,8 +1,8 @@
-The answer has the shape `fun h y x => ...`.
+A proof of a universal statement is a function: `fun h y x => …`.
 
 ---
 
-The body is `h x y`: swap the order you pass them.
+`h` wants x first, so pass `h x y`.
 
 ---
 

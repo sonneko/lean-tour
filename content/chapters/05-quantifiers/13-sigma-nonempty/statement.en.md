@@ -1,3 +1,3 @@
-`Sigma P` is the type of pairs: a number `n` together with a value of the dependent type `P n`. Build one from `k` and `hk : P k`.
+Another form of existence. `∃ x, P x` is existence as a proposition; to carry the actual value around, use `Sigma P`: a pair of a number `n` and a value `P n` depending on it.
 
-Make it with `Sigma.mk` and wrap it in `Nonempty`.
+`Nonempty (Sigma P)` says an element of `Sigma P` exists. From `k : Nat` and `hk : P k`, build the actual pair `Sigma.mk k hk`.

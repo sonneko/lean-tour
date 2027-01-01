@@ -1,8 +1,8 @@
-The function already exists; just apply it.
+The goal is `P a`; use the proof of the universal statement at the element `a`.
 
 ---
 
-Feed `a` to `h`.
+`h` takes an element and returns the proof for it.
 
 ---
 

@@ -1,8 +1,8 @@
-The answer is a function of two arguments.
+Receive x and the proof of P x with `fun x hx => …`.
 
 ---
 
-Ignore `x`; return `hx`.
+The goal is `P x`, and `hx` is exactly that.
 
 ---
 

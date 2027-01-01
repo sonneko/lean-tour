@@ -1,9 +1,9 @@
-The proof is a pair.
+Put the witness and the proof about that witness into a pair.
 
 ---
 
-First the witness, then its proof.
+The witness is `w`, the proof is `hw : P w`.
 
 ---
 
-`⟨w, hw⟩`; also `Exists.intro w hw`.
+`⟨w, hw⟩`.

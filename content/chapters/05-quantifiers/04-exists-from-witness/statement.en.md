@@ -1,3 +1,3 @@
-`∃ x, P x` says some x satisfies P. A proof is a pair: the witness and its proof.
+`∃ x, P x` means some x satisfies P. Its proof has two parts: the **witness** (which x) and a **proof that this x satisfies P**.
 
-The witness `w` and proof `hw` are at hand; pair them.
+Pair them: `⟨w, hw⟩`, the same as `Exists.intro w hw`.

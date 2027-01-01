@@ -1,8 +1,8 @@
-Show `∃ y, a = y` with the witness `a`.
+The witness is the `a` at hand.
 
 ---
 
-The witness is `a`; the proof is `Eq.refl a`.
+What must be shown is `a = a`, which is `Eq.refl` from chapter 1.
 
 ---
 

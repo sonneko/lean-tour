@@ -1,3 +1,3 @@
-Build `∃ x, Q x` from `∃ x, P x`. Keep the same element; convert only the proof with `f`.
+From `∃ x, P x` build `∃ x, Q x`: keep the witness and convert only the proof about it with `f`.
 
-Unpack, map the proof, and rewrap with the same witness.
+“Some x satisfies P; P implies Q; hence some x satisfies Q.”

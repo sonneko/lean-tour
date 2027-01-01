@@ -1,8 +1,8 @@
-The answer is a function using `match`.
+Destructure `h` into the witness `x` and `hx : P x`.
 
 ---
 
-From `⟨x, hx⟩` build `⟨x, hx, f x hx⟩`.
+`f x hx : Q x` is the other component, so the shape is `⟨x, hx, f x hx⟩`.
 
 ---
 

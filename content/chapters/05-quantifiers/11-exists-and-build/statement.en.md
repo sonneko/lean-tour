@@ -1,3 +1,3 @@
-From `∃ x, P x` and `∀ x, P x → Q x`, get `∃ x, P x ∧ Q x`.
+From `∃ x, P x` and `∀ x, P x → Q x`, build `∃ x, P x ∧ Q x`.
 
-Keep the witness; widen its proof to a conjunction.
+Keep the same witness and show it satisfies both P and Q.

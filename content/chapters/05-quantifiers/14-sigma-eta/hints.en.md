@@ -1,8 +1,8 @@
-Take `s` apart.
+Split on `s`: `match s with | ⟨x, hx⟩ => …`.
 
 ---
 
-Unpack it with `match s with`.
+In that case `Sigma.mk s.1 s.2` computes to `⟨x, hx⟩`.
 
 ---
 

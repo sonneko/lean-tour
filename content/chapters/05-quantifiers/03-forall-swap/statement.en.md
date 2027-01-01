@@ -1,3 +1,3 @@
-Build `∀ y x, R x y` from `∀ x y, R x y`. Only the order of taking arguments differs.
+`∀ x y, R x y` and `∀ y x, R x y` state the same thing with the variables written in a different order, so the proofs differ only in order.
 
-Retake the arguments in the new order and pass them on swapped.
+`R x y` is a proposition with two arguments: a condition on a pair.

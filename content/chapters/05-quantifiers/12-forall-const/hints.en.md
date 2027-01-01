@@ -1,8 +1,8 @@
-The answer is a function; the argument need not be used.
+A universal proof is a function: receive an element and return `h`.
 
 ---
 
-Return `h` for any argument.
+An unused argument can be written `_x`.
 
 ---
 

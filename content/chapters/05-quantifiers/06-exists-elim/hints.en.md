@@ -1,8 +1,8 @@
-The answer is a function of `h`.
+Destructure `h : ∃ x, P x` into the witness and its proof.
 
 ---
 
-Unpack the pair `⟨x, hx⟩` and write `f x hx`.
+Give `f` the witness `x` and the proof `hx`, in that order.
 
 ---
 

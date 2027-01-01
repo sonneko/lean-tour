@@ -2485,18 +2485,18 @@
       ],
       "folder": "chapters/05-quantifiers/01-forall-apply",
       "statement": {
-        "ja": "`∀ x, P x` は「すべての x について P x が成り立つ」です。`α` は型、`P` は各要素についての命題です。\n\n証明 `h` に要素 `a` を渡すと、`P a` が得られます。",
-        "en": "`∀ x, P x` says P holds for every x. `α` is a type and `P` a proposition about each element.\n\nFeeding the element `a` to the proof `h` gives `P a`."
+        "ja": "`∀ x, P x` は「どんな x についても P x が成り立つ」という主張です。`α` は要素の集まり（型）、`P` は各要素についての命題です。\n\nこの証明 `h` は「要素を受け取ると、その要素についての証明を返す関数」だと思えます。だから `h a` と書けば、`a` についての証明 `P a` が得られます。高校数学で「すべての x で成り立つ」から x = a を代入するのと同じです。",
+        "en": "`∀ x, P x` says P x holds for every x. Here `α` is the collection of elements (a type) and `P` is a proposition about each element.\n\nThe proof `h` behaves like a function: give it an element and it returns the proof for that element. So `h a` is a proof of `P a`, just as “for all x” lets you substitute x = a at school."
       },
       "hints": {
         "ja": [
-          "関数はすでにあるので、適用するだけです。",
-          "`h` に `a` を渡します。",
+          "ゴールは `P a`。全称の証明 `h` を、要素 `a` に使います。",
+          "`h` は要素を受け取ってその要素の証明を返します。",
           "`h a` です。"
         ],
         "en": [
-          "The function already exists; just apply it.",
-          "Feed `a` to `h`.",
+          "The goal is `P a`; use the proof of the universal statement at the element `a`.",
+          "`h` takes an element and returns the proof for it.",
           "`h a`."
         ]
       }
@@ -2527,18 +2527,18 @@
       ],
       "folder": "chapters/05-quantifiers/02-forall-id",
       "statement": {
-        "ja": "`∀ x, P x → P x` は「すべての x について、P x の証明を P x の証明に変える」主張です。\n\n`x` と `hx` の両方を受け取り、`hx` を返します。",
-        "en": "`∀ x, P x → P x` says: for every x, turn a proof of P x into a proof of P x.\n\nTake both `x` and `hx`, and return `hx`."
+        "ja": "`∀ x, P x → P x` は「どんな x についても、P x の証明は P x の証明に変えられる」という、当たり前の主張です。\n\n全称の証明は関数なので、`fun x => …` で x を受け取ります。そのあと `P x → P x` の証明、つまり「P x の証明を受け取って返す関数」を書きます。引数を2つ続けて受け取る形になります。",
+        "en": "`∀ x, P x → P x` says that for every x, a proof of P x can be turned into a proof of P x — trivially true.\n\nA proof of a universal statement is a function, so receive x with `fun x => …`. Then write the proof of `P x → P x`: a function taking a proof of P x and returning it. Two arguments in a row."
       },
       "hints": {
         "ja": [
-          "答えは2つの引数の関数です。",
-          "`x` は使わず、`hx` だけ返します。",
+          "`fun x hx => …` で x と P x の証明を受け取ります。",
+          "ゴールは `P x` で、手元の `hx` がまさにそれです。",
           "`fun x hx => hx` です。"
         ],
         "en": [
-          "The answer is a function of two arguments.",
-          "Ignore `x`; return `hx`.",
+          "Receive x and the proof of P x with `fun x hx => …`.",
+          "The goal is `P x`, and `hx` is exactly that.",
           "`fun x hx => hx`."
         ]
       }
@@ -2569,18 +2569,18 @@
       ],
       "folder": "chapters/05-quantifiers/03-forall-swap",
       "statement": {
-        "ja": "`∀ x y, R x y` から `∀ y x, R x y` を作ります。受け取る順番だけが違います。\n\n関数として受け直して、順序を入れ替えて渡し直します。",
-        "en": "Build `∀ y x, R x y` from `∀ x y, R x y`. Only the order of taking arguments differs.\n\nRetake the arguments in the new order and pass them on swapped."
+        "ja": "`∀ x y, R x y` は「どんな x と y の組についても R x y」、`∀ y x, R x y` は同じことを y を先に書いただけです。主張としては同じなので、証明も順序を入れ替えるだけです。\n\n`R x y` は x と y の2つの引数を取る命題（2変数の条件）です。",
+        "en": "`∀ x y, R x y` and `∀ y x, R x y` state the same thing with the variables written in a different order, so the proofs differ only in order.\n\n`R x y` is a proposition with two arguments: a condition on a pair."
       },
       "hints": {
         "ja": [
-          "答えは `fun h y x => ...` の形です。",
-          "内側は `h x y` です。渡す順序を入れ替えます。",
+          "全称の証明は関数なので、`fun h y x => …` と受け取ります。",
+          "`h` は x を先に欲しがります。`h x y` の順で渡します。",
           "`fun h y x => h x y` です。"
         ],
         "en": [
-          "The answer has the shape `fun h y x => ...`.",
-          "The body is `h x y`: swap the order you pass them.",
+          "A proof of a universal statement is a function: `fun h y x => …`.",
+          "`h` wants x first, so pass `h x y`.",
           "`fun h y x => h x y`."
         ]
       }
@@ -2618,19 +2618,19 @@
       ],
       "folder": "chapters/05-quantifiers/04-exists-from-witness",
       "statement": {
-        "ja": "`∃ x, P x` は「P x を満たす x が存在する」です。証明は、証拠となる要素と、その証明のペアです。\n\n証拠 `w` と証明 `hw` は手元にあります。ペアにします。",
-        "en": "`∃ x, P x` says some x satisfies P. A proof is a pair: the witness and its proof.\n\nThe witness `w` and proof `hw` are at hand; pair them."
+        "ja": "`∃ x, P x` は「P x を満たす x が存在する」。証明は2つの部品からなります: **証拠**（どの x か）と、**その x で条件が成り立つことの証明**です。\n\nこの2つを組にします。`⟨w, hw⟩` と書き、`Exists.intro w hw` と同じ意味です。",
+        "en": "`∃ x, P x` means some x satisfies P. Its proof has two parts: the **witness** (which x) and a **proof that this x satisfies P**.\n\nPair them: `⟨w, hw⟩`, the same as `Exists.intro w hw`."
       },
       "hints": {
         "ja": [
-          "証明はペアです。",
-          "1つ目が証拠、2つ目がその証明です。",
-          "`⟨w, hw⟩` です。`Exists.intro w hw` とも書けます。"
+          "証拠となる要素と、その要素についての証明を組にします。",
+          "証拠は `w`、証明は `hw : P w` です。",
+          "`⟨w, hw⟩` です。"
         ],
         "en": [
-          "The proof is a pair.",
-          "First the witness, then its proof.",
-          "`⟨w, hw⟩`; also `Exists.intro w hw`."
+          "Put the witness and the proof about that witness into a pair.",
+          "The witness is `w`, the proof is `hw : P w`.",
+          "`⟨w, hw⟩`."
         ]
       }
     },
@@ -2660,18 +2660,18 @@
       ],
       "folder": "chapters/05-quantifiers/05-exists-nat-self",
       "statement": {
-        "ja": "`∃ n : Nat, n = n` を証明します。証拠として 0 を差し出し、証明は `Eq.refl 0` です。\n\n等式の証明は第1章で学んだ `Eq.refl` です。",
-        "en": "Prove `∃ n : Nat, n = n`. Offer 0 as the witness and `Eq.refl 0` as the proof.\n\nThe equality proof is `Eq.refl` from chapter 1."
+        "ja": "`∃ n : Nat, n = n` を証明します。「自分自身と等しい自然数が存在する」という主張です。\n\n存在の証明は「証拠を1つ選んで差し出す」こと。どの自然数を選んでも `n = n` は成り立つので、好きな数を選べます。ここでは 0 を選びましょう。",
+        "en": "Prove `∃ n : Nat, n = n`: some natural number equals itself.\n\nA proof of existence hands over one witness. Any natural works, since `n = n` always holds; choose 0."
       },
       "hints": {
         "ja": [
-          "`∃ n, n = n` の証拠は、自分で1つ選んで差し出します。",
-          "証拠は 0、証明は `Eq.refl 0` です。",
+          "証拠として自然数を1つ選びます。何でもかまいません。",
+          "0 を選ぶと、示すべきは `0 = 0` です。",
           "`⟨0, Eq.refl 0⟩` です。"
         ],
         "en": [
-          "For `∃ n, n = n` you choose the witness yourself and hand it over.",
-          "The witness is 0; the proof is `Eq.refl 0`.",
+          "Pick a natural number as the witness — any will do.",
+          "With 0, what remains is `0 = 0`.",
           "`⟨0, Eq.refl 0⟩`."
         ]
       }
@@ -2702,18 +2702,18 @@
       ],
       "folder": "chapters/05-quantifiers/06-exists-elim",
       "statement": {
-        "ja": "`h : ∃ x, P x` と、「P x の証明から Q を作る」関数 `f` があれば Q が得られます。\n\n`match` で証拠を取り出すと、`x` とその証明が使えます。",
-        "en": "Given `h : ∃ x, P x` and a function `f` building Q from a proof of P x, get Q.\n\nWith `match`, unpack the witness and use `x` and its proof."
+        "ja": "`∃ x, P x` から Q を導きます。存在の証明を受け取ったら、その中身（証拠 `x` と証明）を取り出して使い、Q を作ります。\n\n`f : ∀ x, P x → Q` は「x とその条件の証明があれば Q を作る」関数です。取り出した2つを `f` に渡せば終わりです。\n\n`match h with | ⟨x, hx⟩ => …` は組を分解して名前を付ける書き方です。",
+        "en": "Derive Q from `∃ x, P x`: open the existence proof, take out the witness and its proof, and use them.\n\n`f : ∀ x, P x → Q` builds Q from an x and a proof about x, so pass both.\n\n`match h with | ⟨x, hx⟩ => …` destructures a pair and names the parts."
       },
       "hints": {
         "ja": [
-          "答えは関数で、`h` を受け取ります。",
-          "ペア `⟨x, hx⟩` に分解して `f x hx` とします。",
+          "`h : ∃ x, P x` を分解して、証拠とその証明を取り出します。",
+          "`f` に証拠 `x` と証明 `hx` をこの順で渡します。",
           "`fun h => match h with | ⟨x, hx⟩ => f x hx` です。"
         ],
         "en": [
-          "The answer is a function of `h`.",
-          "Unpack the pair `⟨x, hx⟩` and write `f x hx`.",
+          "Destructure `h : ∃ x, P x` into the witness and its proof.",
+          "Give `f` the witness `x` and the proof `hx`, in that order.",
           "`fun h => match h with | ⟨x, hx⟩ => f x hx`."
         ]
       }
@@ -2744,18 +2744,18 @@
       ],
       "folder": "chapters/05-quantifiers/07-forall-to-exists",
       "statement": {
-        "ja": "∀ の証明と、要素 `a` があれば `∃ x, P x` が作れます。証拠は `a` です。\n\n`h a` が `P a` の証明になります。",
-        "en": "With a ∀-proof and an element `a`, build `∃ x, P x`. The witness is `a`.\n\n`h a` is a proof of `P a`."
+        "ja": "`∀ x, P x`（すべての x で P x）と、要素 `a` から `∃ x, P x`（P x を満たす x がある）を作ります。\n\n「すべてで成り立つ」なら「少なくとも1つで成り立つ」なので、`a` を証拠に差し出せば十分です。",
+        "en": "From `∀ x, P x` and an element `a`, build `∃ x, P x`.\n\nIf P holds for all x, it holds for at least one: hand over `a` as the witness."
       },
       "hints": {
         "ja": [
-          "`h a` が使えるのは、証拠として `a` を選んだときです。",
-          "証拠は `a`、証明は `h a` です。",
+          "証拠は `a` にします。示すべきは `P a`。",
+          "`h` は全称の証明なので、`a` に使えます。",
           "`⟨a, h a⟩` です。"
         ],
         "en": [
-          "`h a` is available exactly when `a` is the witness you picked.",
-          "The witness is `a`; the proof is `h a`.",
+          "Take `a` as the witness; what must be shown is `P a`.",
+          "`h` is a proof of the universal statement, so it applies to `a`.",
           "`⟨a, h a⟩`."
         ]
       }
@@ -2786,18 +2786,18 @@
       ],
       "folder": "chapters/05-quantifiers/08-exists-map",
       "statement": {
-        "ja": "`∃ x, P x` から `∃ x, Q x` を作ります。要素は同じものを使い、証明だけ `f` で変換します。\n\n証拠を取り出して、証明を写像し、同じ証拠で包み直します。",
-        "en": "Build `∃ x, Q x` from `∃ x, P x`. Keep the same element; convert only the proof with `f`.\n\nUnpack, map the proof, and rewrap with the same witness."
+        "ja": "`∃ x, P x` から `∃ x, Q x` を作ります。証拠は同じものを使い、その証拠についての証明だけを `f` で Q に変換します。\n\n「条件 P を満たす x がある。P を満たすなら Q も満たす。だから Q を満たす x がある」という推論です。",
+        "en": "From `∃ x, P x` build `∃ x, Q x`: keep the witness and convert only the proof about it with `f`.\n\n“Some x satisfies P; P implies Q; hence some x satisfies Q.”"
       },
       "hints": {
         "ja": [
-          "答えは関数で、`match` を使います。",
-          "`⟨x, hx⟩` から `⟨x, f x hx⟩` を作ります。",
+          "まず `h` を分解して証拠 `x` と証明 `hx` を取り出します。",
+          "同じ `x` を証拠に、`f x hx : Q x` を証明にします。",
           "`fun h => match h with | ⟨x, hx⟩ => ⟨x, f x hx⟩` です。"
         ],
         "en": [
-          "The answer is a function using `match`.",
-          "From `⟨x, hx⟩` build `⟨x, f x hx⟩`.",
+          "Destructure `h` into the witness `x` and the proof `hx`.",
+          "Use the same `x` as witness and `f x hx : Q x` as the proof.",
           "`fun h => match h with | ⟨x, hx⟩ => ⟨x, f x hx⟩`."
         ]
       }
@@ -2828,18 +2828,18 @@
       ],
       "folder": "chapters/05-quantifiers/09-exists-self",
       "statement": {
-        "ja": "要素 `a` があれば `∃ x, x = x` が証明できます。証拠は `a` 自身です。\n\n証明は `Eq.refl a` です。",
-        "en": "Given an element `a`, prove `∃ x, x = x`. The witness is `a` itself.\n\nThe proof is `Eq.refl a`."
+        "ja": "要素 `a` があるとき、`∃ x : α, x = x` を証明します。「自分自身と等しい要素が存在する」で、証拠は `a` 自身。\n\n第5問の自然数版を、一般の型でやるだけです。",
+        "en": "Given an element `a`, prove `∃ x : α, x = x`: something equals itself, with `a` as the witness.\n\nProblem 5 over a general type instead of the naturals."
       },
       "hints": {
         "ja": [
-          "`∃ y, a = y` を、証拠 `a` で示します。",
-          "証拠は `a`、証明は `Eq.refl a` です。",
+          "証拠は手元の `a` で足ります。",
+          "示すべきは `a = a`。第1章の `Eq.refl` です。",
           "`⟨a, Eq.refl a⟩` です。"
         ],
         "en": [
-          "Show `∃ y, a = y` with the witness `a`.",
-          "The witness is `a`; the proof is `Eq.refl a`.",
+          "The witness is the `a` at hand.",
+          "What must be shown is `a = a`, which is `Eq.refl` from chapter 1.",
           "`⟨a, Eq.refl a⟩`."
         ]
       }
@@ -2870,18 +2870,18 @@
       ],
       "folder": "chapters/05-quantifiers/10-forall-and-split",
       "statement": {
-        "ja": "`∀ x, P x ∧ Q x` から `(∀ x, P x) ∧ (∀ x, Q x)` を作ります。\n\n各 x について左と右を取り出し、それぞれ全称に包み直します。",
-        "en": "Build `(∀ x, P x) ∧ (∀ x, Q x)` from `∀ x, P x ∧ Q x`.\n\nFor each x take the left and right parts, and rewrap each as a universal."
+        "ja": "`∀ x, P x ∧ Q x`（すべての x で P x かつ Q x）から、`(∀ x, P x) ∧ (∀ x, Q x)`（すべてで P、かつ、すべてで Q）を作ります。\n\n「各 x について両方成り立つ」と「両方それぞれがすべての x で成り立つ」は同じ内容です。左の成分は「x ごとに左を取り出す関数」、右は「x ごとに右を取り出す関数」になります。",
+        "en": "From `∀ x, P x ∧ Q x` build `(∀ x, P x) ∧ (∀ x, Q x)`: “both hold for each x” versus “each holds for all x”.\n\nThe left component is a function taking the left half at each x; the right is the same for the right half."
       },
       "hints": {
         "ja": [
-          "答えはペアです。",
-          "1つ目は `x` ごとの左の集まり、2つ目は右の集まりです。",
+          "組の左は `∀ x, P x`、右は `∀ x, Q x` で、どちらも関数です。",
+          "左は `fun x => (h x).1`、右は `fun x => (h x).2`。",
           "`fun h => ⟨fun x => (h x).1, fun x => (h x).2⟩` です。"
         ],
         "en": [
-          "The answer is a pair.",
-          "The first collects the left parts, the second the right.",
+          "The pair's left is `∀ x, P x` and its right `∀ x, Q x`; both are functions.",
+          "Left: `fun x => (h x).1`; right: `fun x => (h x).2`.",
           "`fun h => ⟨fun x => (h x).1, fun x => (h x).2⟩`."
         ]
       }
@@ -2912,18 +2912,18 @@
       ],
       "folder": "chapters/05-quantifiers/11-exists-and-build",
       "statement": {
-        "ja": "`∃ x, P x` と `∀ x, P x → Q x` があれば `∃ x, P x ∧ Q x` が得られます。\n\n証拠はそのまま、証明は連言に広げます。",
-        "en": "From `∃ x, P x` and `∀ x, P x → Q x`, get `∃ x, P x ∧ Q x`.\n\nKeep the witness; widen its proof to a conjunction."
+        "ja": "`∃ x, P x`（条件 P を満たす x がある）と、`∀ x, P x → Q x`（P を満たす x は Q も満たす）から、`∃ x, P x ∧ Q x` を作ります。\n\n証拠は同じ x を使い、その x が P と Q の両方を満たすことを示します。",
+        "en": "From `∃ x, P x` and `∀ x, P x → Q x`, build `∃ x, P x ∧ Q x`.\n\nKeep the same witness and show it satisfies both P and Q."
       },
       "hints": {
         "ja": [
-          "答えは関数で、`match` を使います。",
-          "`⟨x, hx⟩` から `⟨x, hx, f x hx⟩` を作ります。",
+          "`h` を分解して証拠 `x` と `hx : P x` を取り出します。",
+          "`f x hx : Q x` がもう1つの成分。組は `⟨x, hx, f x hx⟩` の形（証拠と2つの性質）。",
           "`fun h => match h with | ⟨x, hx⟩ => ⟨x, hx, f x hx⟩` です。"
         ],
         "en": [
-          "The answer is a function using `match`.",
-          "From `⟨x, hx⟩` build `⟨x, hx, f x hx⟩`.",
+          "Destructure `h` into the witness `x` and `hx : P x`.",
+          "`f x hx : Q x` is the other component, so the shape is `⟨x, hx, f x hx⟩`.",
           "`fun h => match h with | ⟨x, hx⟩ => ⟨x, hx, f x hx⟩`."
         ]
       }
@@ -2954,18 +2954,18 @@
       ],
       "folder": "chapters/05-quantifiers/12-forall-const",
       "statement": {
-        "ja": "命題 P の証明があれば、`∀ x : α, P` が証明できます。どの `x` に対しても同じ証明を返します。\n\n引数を受け取って、無視して `h` を返します。",
-        "en": "Given a proof of P, prove `∀ x : α, P`. Return the same proof for every x.\n\nTake the argument, ignore it, and return `h`."
+        "ja": "命題 P の証明が手元にあります。このとき `∀ _x : α, P`（どんな要素についても P）を証明します。\n\nx の値は P の証明に影響しません。だから、要素を受け取っては捨て、いつも同じ証明を返します。",
+        "en": "A proof of P is at hand; prove `∀ _x : α, P`: P holds whatever the element.\n\nThe element plays no role in the proof of P, so receive it, ignore it, and always return the same proof."
       },
       "hints": {
         "ja": [
-          "答えは関数です。引数は使わなくて良いはずです。",
-          "どんな引数でも `h` を返します。",
+          "全称の証明は関数です。要素を受け取って `h` を返します。",
+          "使わない引数は `_x` と書けます。",
           "`fun _x => h` です。"
         ],
         "en": [
-          "The answer is a function; the argument need not be used.",
-          "Return `h` for any argument.",
+          "A universal proof is a function: receive an element and return `h`.",
+          "An unused argument can be written `_x`.",
           "`fun _x => h`."
         ]
       }
@@ -2996,19 +2996,19 @@
       ],
       "folder": "chapters/05-quantifiers/13-sigma-nonempty",
       "statement": {
-        "ja": "`Sigma P` は「番号 `n` と、それに依存する値 `P n`」のペアの型です。`k` と `hk : P k` からペアを作ります。\n\n`Sigma.mk` で作り、`Nonempty` に包みます。",
-        "en": "`Sigma P` is the type of pairs: a number `n` together with a value of the dependent type `P n`. Build one from `k` and `hk : P k`.\n\nMake it with `Sigma.mk` and wrap it in `Nonempty`."
+        "ja": "ここからは「存在」のもう1つの形です。`∃ x, P x` は命題としての存在でしたが、実際に値を持ち歩きたいときは `Sigma P` を使います。`Sigma P` は「番号 `n` と、その番号に応じた値 `P n`」の組です。\n\n`Nonempty (Sigma P)` は「`Sigma P` の要素が存在する」という型の世界の存在です。`k : Nat` と `hk : P k` があれば、`Sigma.mk k hk` という現物を作れます。",
+        "en": "Another form of existence. `∃ x, P x` is existence as a proposition; to carry the actual value around, use `Sigma P`: a pair of a number `n` and a value `P n` depending on it.\n\n`Nonempty (Sigma P)` says an element of `Sigma P` exists. From `k : Nat` and `hk : P k`, build the actual pair `Sigma.mk k hk`."
       },
       "hints": {
         "ja": [
-          "ペアの材料を揃えます。",
-          "`Sigma.mk k hk` で作ります。",
-          "`⟨Sigma.mk k hk⟩` です。"
+          "`Sigma.mk` で「番号と値」の組を作ります。",
+          "番号は `k`、値は `hk` です。",
+          "`⟨Sigma.mk k hk⟩` です（`Nonempty` は現物を1つ包む形）。"
         ],
         "en": [
-          "Gather the ingredients of the pair.",
-          "Build it with `Sigma.mk k hk`.",
-          "`⟨Sigma.mk k hk⟩`."
+          "`Sigma.mk` builds the “number together with value” pair.",
+          "The number is `k`, the value `hk`.",
+          "`⟨Sigma.mk k hk⟩` (`Nonempty` wraps the actual value)."
         ]
       }
     },
@@ -3038,18 +3038,18 @@
       ],
       "folder": "chapters/05-quantifiers/14-sigma-eta",
       "statement": {
-        "ja": "依存ペア `s` を成分に分解して作り直すと元に戻ります。\n\n`s` で場合分けすると、分解した成分がそのまま戻ります。",
-        "en": "Take a dependent pair `s` apart and rebuild it; you get `s` back.\n\nCase-split on `s`; the components come back as themselves."
+        "ja": "`Sigma P` の要素 `s` は「番号 `s.1` と値 `s.2`」に分解できます。分解してすぐ組み直すと、元の `s` に戻ります。\n\n`s` の場合分けをすると、`s` が `⟨x, hx⟩` の形だったことが分かり、組み直したものと元のものが計算で一致します。",
+        "en": "An element `s : Sigma P` splits into a number `s.1` and a value `s.2`. Taking it apart and putting it back gives `s` again.\n\nA case split on `s` reveals it as `⟨x, hx⟩`, and rebuilding computes back to it."
       },
       "hints": {
         "ja": [
-          "`s` を分解します。",
-          "`match s with` で中身を取り出します。",
+          "`s` で場合分けします: `match s with | ⟨x, hx⟩ => …`。",
+          "その場合、`Sigma.mk s.1 s.2` は `⟨x, hx⟩` に計算されます。",
           "`match s with | ⟨x, hx⟩ => rfl` です。"
         ],
         "en": [
-          "Take `s` apart.",
-          "Unpack it with `match s with`.",
+          "Split on `s`: `match s with | ⟨x, hx⟩ => …`.",
+          "In that case `Sigma.mk s.1 s.2` computes to `⟨x, hx⟩`.",
           "`match s with | ⟨x, hx⟩ => rfl`."
         ]
       }

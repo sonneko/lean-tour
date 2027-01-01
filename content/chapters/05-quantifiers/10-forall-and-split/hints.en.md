@@ -1,8 +1,8 @@
-The answer is a pair.
+The pair's left is `∀ x, P x` and its right `∀ x, Q x`; both are functions.
 
 ---
 
-The first collects the left parts, the second the right.
+Left: `fun x => (h x).1`; right: `fun x => (h x).2`.
 
 ---
 

@@ -1,3 +1,3 @@
-Prove `∃ n : Nat, n = n`. Offer 0 as the witness and `Eq.refl 0` as the proof.
+Prove `∃ n : Nat, n = n`: some natural number equals itself.
 
-The equality proof is `Eq.refl` from chapter 1.
+A proof of existence hands over one witness. Any natural works, since `n = n` always holds; choose 0.

@@ -1,3 +1,5 @@
-Given `h : ∃ x, P x` and a function `f` building Q from a proof of P x, get Q.
+Derive Q from `∃ x, P x`: open the existence proof, take out the witness and its proof, and use them.
 
-With `match`, unpack the witness and use `x` and its proof.
+`f : ∀ x, P x → Q` builds Q from an x and a proof about x, so pass both.
+
+`match h with | ⟨x, hx⟩ => …` destructures a pair and names the parts.

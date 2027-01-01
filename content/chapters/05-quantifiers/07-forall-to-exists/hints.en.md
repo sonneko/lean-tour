@@ -1,8 +1,8 @@
-`h a` is available exactly when `a` is the witness you picked.
+Take `a` as the witness; what must be shown is `P a`.
 
 ---
 
-The witness is `a`; the proof is `h a`.
+`h` is a proof of the universal statement, so it applies to `a`.
 
 ---
 

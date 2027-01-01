@@ -1,8 +1,8 @@
-The answer is a function using `match`.
+Destructure `h` into the witness `x` and the proof `hx`.
 
 ---
 
-From `⟨x, hx⟩` build `⟨x, f x hx⟩`.
+Use the same `x` as witness and `f x hx : Q x` as the proof.
 
 ---
 

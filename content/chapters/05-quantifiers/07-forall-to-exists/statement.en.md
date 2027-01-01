@@ -1,3 +1,3 @@
-With a ∀-proof and an element `a`, build `∃ x, P x`. The witness is `a`.
+From `∀ x, P x` and an element `a`, build `∃ x, P x`.
 
-`h a` is a proof of `P a`.
+If P holds for all x, it holds for at least one: hand over `a` as the witness.

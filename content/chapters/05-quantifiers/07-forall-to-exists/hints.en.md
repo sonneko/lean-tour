@@ -1,4 +1,4 @@
-The proof is a pair.
+`h a` is available exactly when `a` is the witness you picked.
 
 ---
 

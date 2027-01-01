@@ -1,4 +1,4 @@
-It is a linear equation.
+A linear equation in `n`, `m`, `k`, which is inside `omega`'s range.
 
 ---
 

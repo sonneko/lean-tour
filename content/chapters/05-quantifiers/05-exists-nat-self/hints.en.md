@@ -1,4 +1,4 @@
-The proof is a pair.
+For `∃ n, n = n` you choose the witness yourself and hand it over.
 
 ---
 

@@ -7,7 +7,7 @@ leanEnvironment: "core-init-v1"
 title:
   ja: "否定の分配"
   en: "Negating a disjunction"
-trustedDeclaration: "theorem goal_demorgan_not_or (A B : Prop) : ¬(A ∨ B) ↔ ¬A ∧ ¬B"
+trustedDeclaration: "theorem goal_demorgan_not_or (P Q : Prop) : ¬(P ∨ Q) ↔ ¬P ∧ ¬Q"
 starter: "?_"
 policy:
   forbiddenConstants: []
@@ -15,4 +15,4 @@ policy:
   allowTactics: false
   maxHeartbeats: 200000
 solutions:
-  - "⟨fun h => ⟨fun ha => h (Or.inl ha), fun hb => h (Or.inr hb)⟩, fun h hor => match hor with | .inl ha => h.1 ha | .inr hb => h.2 hb⟩"
+  - "⟨fun h => ⟨fun hp => h (Or.inl hp), fun hq => h (Or.inr hq)⟩, fun h hor => match hor with | .inl hp => h.1 hp | .inr hq => h.2 hq⟩"

@@ -2707,12 +2707,12 @@
       },
       "hints": {
         "ja": [
-          "証明はペアです。",
+          "`∃ n, n = n` の証拠は、自分で1つ選んで差し出します。",
           "証拠は 0、証明は `Eq.refl 0` です。",
           "`⟨0, Eq.refl 0⟩` です。"
         ],
         "en": [
-          "The proof is a pair.",
+          "For `∃ n, n = n` you choose the witness yourself and hand it over.",
           "The witness is 0; the proof is `Eq.refl 0`.",
           "`⟨0, Eq.refl 0⟩`."
         ]
@@ -2791,12 +2791,12 @@
       },
       "hints": {
         "ja": [
-          "証明はペアです。",
+          "`h a` が使えるのは、証拠として `a` を選んだときです。",
           "証拠は `a`、証明は `h a` です。",
           "`⟨a, h a⟩` です。"
         ],
         "en": [
-          "The proof is a pair.",
+          "`h a` is available exactly when `a` is the witness you picked.",
           "The witness is `a`; the proof is `h a`.",
           "`⟨a, h a⟩`."
         ]
@@ -2875,12 +2875,12 @@
       },
       "hints": {
         "ja": [
-          "証明はペアです。",
+          "`∃ y, a = y` を、証拠 `a` で示します。",
           "証拠は `a`、証明は `Eq.refl a` です。",
           "`⟨a, Eq.refl a⟩` です。"
         ],
         "en": [
-          "The proof is a pair.",
+          "Show `∃ y, a = y` with the witness `a`.",
           "The witness is `a`; the proof is `Eq.refl a`.",
           "`⟨a, Eq.refl a⟩`."
         ]
@@ -4526,12 +4526,12 @@
       },
       "hints": {
         "ja": [
-          "線形等式です。",
+          "`n`, `m`, `k` の線形な等式です。`omega` の守備範囲に入ります。",
           "`omega` に任せられます。",
           "`by omega` です。"
         ],
         "en": [
-          "It is a linear equation.",
+          "A linear equation in `n`, `m`, `k`, which is inside `omega`'s range.",
           "`omega` can do it.",
           "`by omega`."
         ]
@@ -5943,7 +5943,7 @@
         "ja": "否定の分配",
         "en": "Negating a disjunction"
       },
-      "trustedDeclaration": "theorem goal_demorgan_not_or (A B : Prop) : ¬(A ∨ B) ↔ ¬A ∧ ¬B",
+      "trustedDeclaration": "theorem goal_demorgan_not_or (P Q : Prop) : ¬(P ∨ Q) ↔ ¬P ∧ ¬Q",
       "starter": "?_",
       "policy": {
         "forbiddenConstants": [],
@@ -5952,12 +5952,12 @@
         "maxHeartbeats": 200000
       },
       "solutions": [
-        "⟨fun h => ⟨fun ha => h (Or.inl ha), fun hb => h (Or.inr hb)⟩, fun h hor => match hor with | .inl ha => h.1 ha | .inr hb => h.2 hb⟩"
+        "⟨fun h => ⟨fun hp => h (Or.inl hp), fun hq => h (Or.inr hq)⟩, fun h hor => match hor with | .inl hp => h.1 hp | .inr hq => h.2 hq⟩"
       ],
       "folder": "chapters/10-combined-terms/11-demorgan-not-or",
       "statement": {
-        "ja": "`¬(A ∨ B)` と `¬A ∧ ¬B` は同値です。両向きを作ります。\n\n左から右へは `Or.inl` / `Or.inr` を当てはめ、右から左へは論理和を分解します。",
-        "en": "`¬(A ∨ B)` and `¬A ∧ ¬B` are equivalent. Build both directions.\n\nLeft to right, feed `Or.inl` / `Or.inr` to the hypothesis; right to left, take the disjunction apart."
+        "ja": "`¬(P ∨ Q)` と `¬P ∧ ¬Q` は同値です。否定が中へ入ると、論理和が連言に入れ替わります。\n\n左から右へは `Or.inl` / `Or.inr` で場合を作って矛盾させ、右から左へは論理和を `match` で分解します。",
+        "en": "`¬(P ∨ Q)` and `¬P ∧ ¬Q` are equivalent: pushing a negation inside turns the disjunction into a conjunction.\n\nLeft to right, feed `Or.inl` / `Or.inr` to the hypothesis and get a contradiction; right to left, take the disjunction apart with `match`."
       },
       "hints": {
         "ja": [

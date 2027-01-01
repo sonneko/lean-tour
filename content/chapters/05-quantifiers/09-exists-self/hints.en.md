@@ -1,4 +1,4 @@
-The proof is a pair.
+Show `∃ y, a = y` with the witness `a`.
 
 ---
 

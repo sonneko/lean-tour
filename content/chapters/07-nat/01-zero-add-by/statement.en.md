@@ -2,4 +2,4 @@ The naturals run `0`, `Nat.succ 0`, `Nat.succ (Nat.succ 0)`, … where `Nat.succ
 
 Addition is defined by two equations: `n + 0 = n` and `n + (m+1) = (n + m) + 1` (recursion on the second argument). With that definition `0 + n` does not compute by itself: n is unknown.
 
-So: induction. Start with `by` and split with `induction n with` into the case n = 0 and the case n is a successor `succ k`. In the second case, the statement is assumed for `k` (the induction hypothesis, named `ih`).
+So: induction. Starting with `by` lets you write **steps**; each step is called a **tactic**. Split with `induction n with` into the case n = 0 and the case n is a successor `succ k`. In the second case, the statement is assumed for `k` (the induction hypothesis, named `ih`).

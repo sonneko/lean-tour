@@ -5,8 +5,8 @@ chapter: 2
 prerequisites: ["swap-args"]
 leanEnvironment: core-init-v1
 title:
-  ja: "カリー化と交換"
-  en: "Currying and swapping"
+  ja: "関数を返す関数と引数の入れ替え"
+  en: "A function that returns a function"
 trustedDeclaration: "theorem goal_curry (P Q R : Prop) : (P → Q → R) → Q → P → R"
 starter: "fun f hq hp => ?_"
 policy:

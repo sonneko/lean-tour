@@ -2,7 +2,7 @@
   "name": "lean-tour",
   "private": true,
   "version": "0.1.0",
-  "description": "Proof from Terms: learn formal proof by writing Lean proof terms, checked entirely in the browser.",
+  "description": "Learn to prove mathematical statements with Lean; checking runs entirely in the browser.",
   "type": "module",
   "engines": {
     "node": ">=20"

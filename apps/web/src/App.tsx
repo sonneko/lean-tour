@@ -426,7 +426,7 @@ export function App() {
   const copyEnvInfo = async () => {
     const manifest = runtime.manifest;
     const text = [
-      "Proof from Terms — environment info",
+      "lean-tour — environment info",
       `Lean: ${manifest?.lean.version ?? "?"} (${manifest?.lean.commit.slice(0, 12) ?? "?"})`,
       `Emscripten: ${manifest?.emscripten ?? "?"}`,
       `Runtime phase: ${runtime.phase}`,
@@ -803,10 +803,21 @@ export function App() {
                       {resultIsStale && <p className="muted">{t(lang, "previousResult")}</p>}
                       {result.report.detail && <p className="muted">{result.report.detail}</p>}
                       {result.report.method.length > 0 && (
-                        <p>
-                          {t(lang, "methodUsed")}:{" "}
-                          <code>{result.report.method.join(", ")}</code>
-                        </p>
+                        <>
+                          <p>
+                            {t(lang, "methodUsed")}:{" "}
+                            <code>
+                              {result.report.method
+                                .map((m) => (m === "tactics" ? t(lang, "methodTactics") : m))
+                                .join(", ")}
+                            </code>
+                          </p>
+                          <p className="muted small">
+                            {result.report.method.includes("tactics")
+                              ? t(lang, "methodTacticsHint")
+                              : t(lang, "methodForbiddenHint")}
+                          </p>
+                        </>
                       )}
                       {result.report.disallowedAxioms.length > 0 && (
                         <p>

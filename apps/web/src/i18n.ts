@@ -1,10 +1,10 @@
 export type Lang = "ja" | "en";
 
 export const STRINGS = {
-  appTitle: { ja: "Proof from Terms", en: "Proof from Terms" },
+  appTitle: { ja: "Lean で学ぶ証明", en: "Proving with Lean" },
   tagline: {
-    ja: "証明の言葉を書き、判定はブラウザの中の Lean に任せる学習アプリ",
-    en: "Write proof terms; Lean in your browser does the checking",
+    ja: "数学の命題を書き、判定はブラウザの中の Lean に任せる学習アプリ",
+    en: "Write mathematical proofs; Lean in your browser checks them",
   },
   mainNav: { ja: "メインナビゲーション", en: "Main navigation" },
   languageGroup: { ja: "言語 / Language", en: "Language / 言語" },
@@ -98,8 +98,17 @@ export const STRINGS = {
   },
   verdictAccepted: { ja: "正解です", en: "Correct" },
   verdictMethod: {
-    ja: "Lean では正しいですが、指定の方法ではありません",
-    en: "Valid Lean, but not by the required method",
+    ja: "Lean の証明としては正しいのですが、この問題の条件に合いません",
+    en: "A valid Lean proof, but it does not fit this problem's conditions",
+  },
+  methodTactics: { ja: "`by` ブロック", en: "a `by` block" },
+  methodTacticsHint: {
+    ja: "この問題は式で書く練習なので、`by` は使えません。第7章から使えるようになります。",
+    en: "This problem practises writing the proof as an expression, so `by` is not accepted here. It becomes available in chapter 7.",
+  },
+  methodForbiddenHint: {
+    ja: "この問題では使わないと決めた名前が入っています。ヒントの書き方で解いてみてください。",
+    en: "The proof uses a name this problem is meant to be solved without. Try the route in the hints.",
   },
   verdictAxioms: {
     ja: "許可されていない公理に依存しています",

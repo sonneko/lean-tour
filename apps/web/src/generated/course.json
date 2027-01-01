@@ -3789,7 +3789,7 @@
           "`by rfl` です。"
         ],
         "en": [
-          "Compute the left side by definition.",
+          "Unfold the left side once.",
           "`pred (succ n)` is `n` by definition.",
           "`by rfl`."
         ]
@@ -3832,7 +3832,7 @@
           "`by rfl` です。"
         ],
         "en": [
-          "Compute the left side one step by definition.",
+          "Unfold the left side one step.",
           "`n + succ m` is `succ (n + m)` by definition.",
           "`by rfl`."
         ]
@@ -3875,7 +3875,7 @@
           "`by rfl` です。"
         ],
         "en": [
-          "Compute the left side by definition.",
+          "Apply the definition of `*` to the left side.",
           "`n * 0` is `0` by definition.",
           "`by rfl`."
         ]
@@ -4047,7 +4047,7 @@
           "`by rfl` です。"
         ],
         "en": [
-          "Compute the left side one step by definition.",
+          "Step the left side once with the definition of `*`.",
           "`n * succ m` is `n * m + n` by definition.",
           "`by rfl`."
         ]

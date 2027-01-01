@@ -49,8 +49,9 @@ Only `Init` is imported in the browser, at `level := .exported`, so the download
 `.olean` / `.ir.sig` / `.ir` files of `Init` packed under `/lean/`. The judge and the part of
 Lean it needs are linked statically into one single-threaded WebAssembly module
 (`lean/wasm/build.py`, patches in `lean/wasm/patches/`). Because the build uses no threads,
-no `SharedArrayBuffer` and no COOP/COEP headers are required; the site runs on any static
-host. (The Netlify configuration in this repo keeps it that way.)
+no `SharedArrayBuffer` and no COOP/COEP headers are required. That is the whole hosting
+requirement: a static file server. GitHub Pages, which cannot set response headers at all,
+serves the site as it is.
 
 ## Repository layout
 
@@ -86,8 +87,9 @@ npm run test:solutions     # 828 cases: every solution accepted, every negative 
 
 The browser package (`apps/web/public/lean/`) is built by `lean/wasm/build.py`.
 Measured for the current build: 31,373,185 bytes total transfer (29.9 MiB) — the judge module
-in three parts of at most ~2 MiB and the `Init` library in four packs of at most ~7 MiB,
-every file under Netlify's comfortable size range. Pack files are gzip data under opaque
+in three parts of at most ~2 MiB and the `Init` library in four packs of at most ~7 MiB, so
+every file is far below GitHub Pages' 100 MB per-file limit and the 30 MB total is well
+inside its 1 GB site limit. Pack files are gzip data under opaque
 names (`.pack` / `.wasmpart`), never `*.gz`: some static servers answer `*.gz` requests with
 `Content-Encoding: gzip`, and browsers then transparently decompress, which would break the
 manifest hash check. It needs Linux with a 32-bit-capable clang and i386
@@ -100,23 +102,30 @@ python3 lean/wasm/build.py module package   # incremental rebuilds reuse --work 
 
 First full build is slow (the stage0 bootstrap plus ~1,350 modules); CI caches `.lean-wasm/`.
 
-## Deployment (GitHub Actions → Netlify)
+## Deployment (GitHub Actions → GitHub Pages)
 
 - `.github/workflows/ci.yml` — content sync check, validation, native solution tests,
   typecheck and web build on every push/PR.
 - `.github/workflows/lean-wasm.yml` — builds the Lean package, uploads it as an artifact.
 - `.github/workflows/deploy.yml` — on pushes to `main`: builds the Lean package (reusing the
-  cache), builds the site, deploys to Netlify.
+  cache), builds the site, publishes `apps/web/dist` to GitHub Pages.
 
-One-time setup:
+One-time setup: in **Settings → Pages**, set **Source** to *GitHub Actions*. Nothing else:
+the deploy uses the workflow's own token, so there are no secrets to add.
 
-1. Create a Netlify site and note its **site ID**; create a Netlify access token
-   (user settings → applications).
-2. Add them as repository secrets: `NETLIFY_AUTH_TOKEN`, `NETLIFY_SITE_ID`.
-3. Push to `main` (or run the deploy workflow manually).
+A project site is served under `https://<owner>.github.io/<repo>/`, so the workflow builds
+with `SITE_BASE=/<repo>/`. The app derives every URL from `import.meta.env.BASE_URL`, and the
+Lean package URL is resolved against the page, so this prefix is the only thing that changes
+for a custom domain (set the repository variable `SITE_BASE=/`) or a user site.
 
-`netlify.toml` sets immutable caching for the content-hashed `/lean/*` files (the manifest
-itself revalidates) plus basic security headers.
+What GitHub Pages cannot do, and what that costs:
+
+- **No `Cache-Control`.** Pages answers every file with `max-age=600` plus an ETag. The
+  content-hashed `/lean/*` files are therefore revalidated (304, no re-download) rather than
+  cached for a year. Correct, slightly chattier on repeat visits.
+- **No `X-Frame-Options` / `Permissions-Policy` / `nosniff`.** Only `Referrer-Policy` can be
+  approximated, with the `<meta name="referrer">` in `index.html`. The app needs none of them
+  to work; they were hardening.
 
 ## 謝辞
 

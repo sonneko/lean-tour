@@ -42,6 +42,13 @@ function report(check, level, where, message, hint = "") {
 // -- loading ---------------------------------------------------------------------------------
 
 const read = (path) => readFileSync(join(root, path), "utf8");
+const hasFile = (path) => {
+  try {
+    return statSync(join(root, path)).isFile();
+  } catch {
+    return false;
+  }
+};
 
 function filesUnder(dir, extensions, skip = []) {
   const out = [];
@@ -391,6 +398,44 @@ const readme = read("README.md");
         );
       }
       break;
+    }
+  }
+}
+
+// 4d. hosting configuration that nothing deploys with, or a deploy with no configuration
+{
+  const workflows = filesUnder(".github/workflows", [".yml", ".yaml"])
+    .map((path) => read(path))
+    .join("\n");
+  const packageText = read("package.json");
+  // Match the deploy itself, not the name of the host: a comment that explains why we left a
+  // host is not a deploy to it.
+  const hosts = [
+    ["netlify.toml", "Netlify", /netlify (?:deploy|build)|netlify-cli|nwtgck\/actions-netlify|netlify\/actions\/deploy/],
+    ["vercel.json", "Vercel", /vercel (?:deploy|build|--prod)|amondnet\/vercel-action/],
+    ["firebase.json", "Firebase", /firebase (?:deploy|hosting)|FirebaseExtended\/action-hosting-deploy/],
+    ["staticwebapp.config.json", "Azure Static Web Apps", /azure\/static-web-apps-deploy/],
+  ];
+  for (const [file, name, deployPattern] of hosts) {
+    const exists = hasFile(file);
+    const deploys = deployPattern.test(workflows) || deployPattern.test(packageText);
+    if (exists && !deploys) {
+      report(
+        "unused-hosting-config",
+        "error",
+        file,
+        `${file} configures ${name}, but no workflow or npm script deploys there`,
+        "A hosting config nothing deploys with is a claim about deployment that is false: delete it, or restore the deploy step.",
+      );
+    }
+    if (!exists && deploys) {
+      report(
+        "unused-hosting-config",
+        "warn",
+        ".github/workflows/",
+        `a workflow deploys to ${name} but ${file} is missing`,
+        "The deploy will lose whatever that file configured (headers, redirects, rewrites).",
+      );
     }
   }
 }

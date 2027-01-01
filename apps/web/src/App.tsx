@@ -142,7 +142,10 @@ export function App() {
   const [savedAt, setSavedAt] = useState<number | undefined>(undefined);
 
   const adapterRef = useRef<ReturnType<typeof createLeanAdapter> | undefined>(undefined);
-  if (!adapterRef.current) adapterRef.current = createLeanAdapter("/lean/manifest.json");
+  if (!adapterRef.current)
+      // Relative to the page, so a site served under a sub-path (GitHub Pages) finds its own
+      // package. `BASE_URL` always ends with a slash.
+      adapterRef.current = createLeanAdapter(`${import.meta.env.BASE_URL}lean/manifest.json`);
   const adapter = adapterRef.current;
 
   const editorRef = useRef<EditorHandle>(null);

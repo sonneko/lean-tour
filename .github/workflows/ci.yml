@@ -41,3 +41,11 @@ jobs:
 
       - name: Typecheck and build the web app
         run: npm run build
+
+      # GitHub Pages serves the site under /<repo>/. Build once with that base and assert the
+      # prefix reaches the HTML and the Lean package URL, so the deploy cannot regress silently.
+      - name: Build under a sub-path (as GitHub Pages serves it)
+        run: |
+          SITE_BASE=/lean-tour/ npm run build --workspace @lean-tour/web
+          grep -q '"/lean-tour/assets/' apps/web/dist/index.html
+          grep -q '/lean-tour/lean/manifest.json' apps/web/dist/assets/*.js

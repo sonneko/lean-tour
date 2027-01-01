@@ -27,7 +27,7 @@ npm run audit -- --json     # 機械可読
 
 ## 1. 検知器 `scripts/audit-slop.mjs`
 
-型検査とコンパイルでは見えないものだけを見る。チェックは 4 群・23 種。
+型検査とコンパイルでは見えないものだけを見る。チェックは 4 群・24 種。
 
 ### (a) 意味のないコード
 
@@ -231,8 +231,10 @@ WCAG 2.2 AA を名乗る README の記述に合わせるなら `Escape` と `Tab
 - `copyEnvInfo`: clipboard 失敗を無言で握り潰している（ボタンが無反応に見える）。
 - `build.py`: `--jobs` の既定が `os.cpu_count()` で `None` になり得る（`-jNone` で make が落ちる）。
 - `deploy.yml`: `elan-init.sh` をバージョン指定なしで curl している（供給網の観点で固定したい）。
-- `netlify.toml`: CSP が無い。`script-src 'self' blob:` / `worker-src blob:` / `wasm-unsafe-eval` を明示すると、
-  Blob URL からモジュールを読む現在の設計を保ったまま守りを固められる。
+- CSP が無い。`script-src 'self' blob:` / `worker-src blob:` / `wasm-unsafe-eval` を明示すると、
+  Blob URL からモジュールを読む現在の設計を保ったまま守りを固められる。ただし GitHub Pages は
+  レスポンスヘッダを設定できないので、`<meta http-equiv>` で入れるしかなく、`frame-ancestors` は
+  meta では効かない（クリックジャッキング対策は Pages では不可能）。
 
 **P2-9. `prerequisites` と `negatives` をブラウザに送っている**
 `prerequisites` は 136 問中 135 問が持ち、検証もされるが UI は一切使わない（学習順の制御は未実装）。

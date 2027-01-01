@@ -1,8 +1,8 @@
-`induction k with`; zero case: both sides are `n * m`, so `rfl`.
+Induct on k with `induction k with`. On the left `n * (m + (k+1))` and on the right `n*m + n*(k+1)`: both “gain one”.
 
 ---
 
-Successor case: open both sides with `Nat.add_succ` and `Nat.mul_succ`.
+Zero case: both sides are `n * m`, so `rfl`. Successor case: open both sides with `Nat.add_succ` and `Nat.mul_succ`, then apply `ih`.
 
 ---
 

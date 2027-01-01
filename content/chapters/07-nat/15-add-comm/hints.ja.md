@@ -1,9 +1,9 @@
-`induction m with`。0 の場合: `(Nat.add_zero n).trans (Nat.zero_add n).symm`。
+`induction m with` で m について帰納法を回します。0 の場合は `n + 0 = n` と `0 + n = n` の2つをつなぐ必要があります（`.trans`）。
 
 ---
 
-succ の場合: `rw [Nat.add_succ, Nat.succ_add, ih]` で書き換えます。
+succ の場合は `n + (k+1)` を `Nat.add_succ` で、`(k+1) + n` を `Nat.succ_add` で開いてから、帰納法の仮定 `ih` を当てます。`rw [ … ]` に補題を並べます。
 
 ---
 
-この2行で閉じます（完成形はヒント3の形）。
+`by induction m with | zero => exact (Nat.add_zero n).trans (Nat.zero_add n).symm | succ k ih => rw [Nat.add_succ, Nat.succ_add, ih]` です。

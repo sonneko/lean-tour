@@ -1,3 +1,3 @@
-Build `Q ↔ P` from `P ↔ Q` by swapping the two projections.
+From `P ↔ Q` build `Q ↔ P`: just swap the two directions.
 
-The backward projection `.mpr` becomes the new forward one.
+The new forward direction is the old backward one, so the pair is `⟨h.mpr, h.mp⟩`.

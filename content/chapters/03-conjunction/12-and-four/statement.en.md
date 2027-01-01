@@ -1,3 +1,3 @@
-`P ∧ Q ∧ R ∧ S` reads right-associatively as `P ∧ (Q ∧ (R ∧ S))`. Nest `And.intro` three deep.
+Build `P ∧ Q ∧ R ∧ S` from four proofs. It is right-associative: `P ∧ (Q ∧ (R ∧ S))`.
 
-Build the pairs from the outside in.
+The shorthand `⟨hp, hq, hr, hs⟩` works; write `And.intro` three deep to see the nesting.

@@ -1,3 +1,3 @@
-Build a proof of `P ∧ True` from a proof of P. The right component is `True.intro`.
+From a proof of P build `P ∧ True`. `True` always holds and has the single proof `True.intro` (chapter 1).
 
-The pair's left side is the proof at hand; the right is a proof of `True`.
+“P and true” says no more than P, but as a proof it is still a pair of two components.

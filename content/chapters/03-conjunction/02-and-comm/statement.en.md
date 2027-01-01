@@ -1,3 +1,3 @@
-From `P ∧ Q` build `Q ∧ P`: take the pair apart, swap, and pair again.
+From `P ∧ Q` build `Q ∧ P`: “P and Q” gives “Q and P” by swapping.
 
-`h.1` is the first component, `h.2` the second.
+The components of a pair are `.1` and `.2`. With `h : P ∧ Q`, we have `h.1 : P` and `h.2 : Q`.

@@ -1,8 +1,8 @@
-The goal is P; you hold a proof of `False`.
+The goal is P and there is a proof of `False`.
 
 ---
 
-`False.elim` can return any type.
+`False.elim` produces a value of any type.
 
 ---
 

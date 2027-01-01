@@ -1,8 +1,8 @@
-The answer is a function of `h : P ∧ ¬P`.
+Given `h : P ∧ ¬P`, build a contradiction.
 
 ---
 
-`h.2` is ¬P and `h.1` is P.
+`h.1` is P and `h.2` is “P implies contradiction”.
 
 ---
 

@@ -1,3 +1,3 @@
-A proof of `P ∧ Q` is a pair: a proof of P and a proof of Q. The constructor is `And.intro`.
+`P ∧ Q` means “P and Q”. A proof is a pair: a proof of P together with a proof of Q, written `⟨hp, hq⟩`. Spelled out, the function is `And.intro hp hq`.
 
-Both proofs are already here; pair them.
+This is the school rule: to prove “P and Q”, prove both.

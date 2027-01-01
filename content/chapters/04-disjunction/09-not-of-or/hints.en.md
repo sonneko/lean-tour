@@ -1,8 +1,8 @@
-The answer is a two-stage function.
+Write a function taking `hp : P` to a contradiction.
 
 ---
 
-Inside, pass `Or.inl hp` to the outer negation.
+`Or.inl hp` is a proof of `P ∨ Q`; give it to `h`.
 
 ---
 

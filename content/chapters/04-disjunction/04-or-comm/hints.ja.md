@@ -1,9 +1,9 @@
-答えは関数です。`h` を受け取って場合分けします。
+`h` が左（P）の場合と右（Q）の場合に分けます。
 
 ---
 
-左だったら右を選び、右だったら左を選びます。
+左なら右を選ぶ（`Or.inr`）、右なら左を選ぶ（`Or.inl`）。
 
 ---
 
-`fun h => match h with | .inl hp => .inr hp | .inr hq => .inl hq` です。`Or.elim` でも書けます。
+`fun h => match h with | .inl hp => .inr hp | .inr hq => .inl hq` です。

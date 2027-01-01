@@ -1,9 +1,9 @@
-Use `h` for both components.
+Both components of `P ∧ P` are P, and there is one proof at hand — which suffices.
 
 ---
 
-The constructor is `And.intro`.
+Write `h` twice.
 
 ---
 
-`fun h => And.intro h h`.
+`fun h => ⟨h, h⟩`.

@@ -1,3 +1,3 @@
-Chapter 3's associativity was `P ∧ (Q ∧ R) → (P ∧ Q) ∧ R`. Now regroup the other way.
+The reverse of problem 3: from `(P ∧ Q) ∧ R` build `P ∧ (Q ∧ R)`. Same components, different rebuilding.
 
-Extract the same components; only the regrouping differs.
+Now the first outer component is itself a pair, hence `h.1.1` and `h.1.2`.

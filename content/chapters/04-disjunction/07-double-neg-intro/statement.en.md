@@ -1,3 +1,3 @@
-Prove `P → ¬¬P`. ¬¬P means "not not-P".
+`¬¬P` says “it is not the case that not P”. From `P`, `¬¬P` is provable constructively; the converse needs classical logic (chapter 9).
 
-With a proof `hp` of P and a proof `hnp` of ¬P, `hnp hp` gives `False`.
+`¬¬P` is `(P → False) → False`, so take a proof of P and a proof of “not P” and build a contradiction.

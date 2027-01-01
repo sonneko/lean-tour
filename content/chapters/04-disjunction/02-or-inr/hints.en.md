@@ -1,8 +1,8 @@
-You hold a proof of Q.
+You have a proof of Q: which side do you pick?
 
 ---
 
-The constructor choosing the right is `Or.inr`.
+The right-side constructor is `Or.inr`.
 
 ---
 

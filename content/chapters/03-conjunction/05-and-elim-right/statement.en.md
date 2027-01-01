@@ -1,3 +1,3 @@
-Take the proof of P from the right side of `True ∧ P`, with the projection `.2`.
+Take a proof of P out of `True ∧ P`. `True` carries no information, so the left component is of no use.
 
-The left component is `True` and is not needed: the goal is P alone.
+The second component of a pair is `.2`, and a single expression does the job — no function needed.

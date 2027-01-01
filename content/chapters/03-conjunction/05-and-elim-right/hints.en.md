@@ -1,8 +1,8 @@
-The answer is a function.
+The goal is P: which component of the pair is P?
 
 ---
 
-`h.2` has type P.
+The second component is `h.2`.
 
 ---
 

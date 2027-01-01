@@ -1,8 +1,8 @@
-Look inside `P ↔ Q`.
+`↔` is a pair of `→`. Put the forward and backward ones together.
 
 ---
 
-Line up the forward and backward functions.
+Forward is `f`, backward is `g`.
 
 ---
 

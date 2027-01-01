@@ -1,3 +1,5 @@
-Three people speak. A says “B is a knave” (`hA : A ↔ ¬B`), B says “C is a knave” (`hB : B ↔ ¬C`), and C says “A is a knave” (`hC : C ↔ ¬A`).
+A cycle of three. A says “B is a knave”, B says “C is a knave”, C says “A is a knave”.
 
-The three claims cannot all hold; derive `False`. Following the cycle piles up three negations, and triple negation reduces to a single one, giving the shape `A ↔ ¬A`.
+`hA : A ↔ ¬B`, `hB : B ↔ ¬C`, `hC : C ↔ ¬A`. No assignment satisfies all three, so the goal is `False`. Assume one person at a time and pile up contradictions.
+
+The proof is long; name intermediate results with `let` as you go.

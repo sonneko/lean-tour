@@ -1,8 +1,8 @@
-`h : P ↔ Q` bundles one implication each way. The goal's type decides which way you need.
+The goal is Q, so use the forward direction.
 
 ---
 
-`h.mp` takes a `P`.
+`h.mp` has type `P → Q`.
 
 ---
 

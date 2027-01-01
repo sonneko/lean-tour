@@ -1,8 +1,8 @@
-First show `¬A`. Assume `A`; then `hA` gives `¬B`.
+Show `¬A` first. Assume A: then `hA.mp ha : ¬B` and `hB.mpr ha : B`.
 
 ---
 
-`hB` also gives `B`, a contradiction. Then `¬B` follows from `¬A`.
+Apply `¬B` to `B` for a contradiction, so assuming A fails: `¬A`.
 
 ---
 

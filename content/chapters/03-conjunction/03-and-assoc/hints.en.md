@@ -1,9 +1,9 @@
-Extract three proofs: P, Q and R.
+Take all three components: P, Q, R.
 
 ---
 
-The new nesting is (P ∧ Q) outside, R inside.
+The outer pair is `(P ∧ Q)` and `R`; the inner one is `h.1` and `h.2.1`.
 
 ---
 
-`fun h => And.intro (And.intro h.1 h.2.1) h.2.2`.
+`fun h => ⟨⟨h.1, h.2.1⟩, h.2.2⟩`.

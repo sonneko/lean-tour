@@ -1,3 +1,3 @@
-From the hypothesis `h : P ∧ Q` both components can be taken; this time Q is needed.
+From the hypothesis `h : P ∧ Q`, take a proof of Q. The goal is not a function, so no `fun` is needed.
 
-With a projection the whole proof is one term: no lambda, no `match`.
+The component you take out is the goal itself.

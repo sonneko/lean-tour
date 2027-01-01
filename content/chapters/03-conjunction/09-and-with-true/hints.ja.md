@@ -1,9 +1,9 @@
-答えは関数で、ペアを返します。
+組の左は手元の `hp`、右は `True` の証明。
 
 ---
 
-左の成分は入力 `hp`、右は `True.intro` です。
+`True` の証明は `True.intro` でした。
 
 ---
 
-`fun hp => And.intro hp True.intro` です。
+`fun hp => ⟨hp, True.intro⟩` です。

@@ -1,9 +1,9 @@
-The answer is a function returning a pair.
+The left component is `hp`; the right is the proof of `True`.
 
 ---
 
-The left component is the input `hp`; the right is `True.intro`.
+The proof of `True` is `True.intro`.
 
 ---
 
-`fun hp => And.intro hp True.intro`.
+`fun hp => ⟨hp, True.intro⟩`.

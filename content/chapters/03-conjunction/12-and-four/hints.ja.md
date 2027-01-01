@@ -1,9 +1,9 @@
-一番外側は `hp` と (Q ∧ R ∧ S の証明) のペアです。
+一番外側は `hp` と「Q ∧ R ∧ S」。
 
 ---
 
-内側は `hq` と (R ∧ S の証明) のペアです。
+その内側は `hq` と「R ∧ S」、最後が `hr` と `hs`。
 
 ---
 
-`And.intro hp (And.intro hq (And.intro hr hs))` です。
+`⟨hp, hq, hr, hs⟩` です。

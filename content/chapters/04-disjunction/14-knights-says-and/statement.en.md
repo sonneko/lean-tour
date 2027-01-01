@@ -1,3 +1,3 @@
-A says “B is a knight and I am a knave” (`hA : A ↔ B ∧ ¬A`).
+A says “B is a knight and I am a knave”, i.e. `hA : A ↔ (B ∧ ¬A)`.
 
-If A were a knight, the second half of the claim would contradict it. First show `¬A`, then derive `¬B` from it.
+The self-reference does the work: assuming A is a knight immediately clashes with the second half. Show `¬A`, then derive `¬B`.

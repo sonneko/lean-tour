@@ -1,8 +1,8 @@
-A function of three arguments.
+Take three arguments: the implication `hpq`, a proof `hnq` of `¬Q`, and a proof `hp` of P.
 
 ---
 
-`hpq hp` gives a proof of Q, which `hnq` refutes.
+`hpq hp` gives Q; hand it to `hnq` for a contradiction.
 
 ---
 

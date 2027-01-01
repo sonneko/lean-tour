@@ -1,3 +1,3 @@
-From one proof of P, build a proof of `P ∧ P`.
+One proof of P can be used twice to build `P ∧ P`; a proof may be used as often as you like (think of taking a copy each time).
 
-Both components are the same proposition P, so the one proof at hand can be written twice.
+“P and P” says nothing beyond P, so a single piece of material is enough.

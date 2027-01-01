@@ -1,9 +1,9 @@
-You need the right component.
+The goal is Q and the only hypothesis is `h : P ∧ Q`.
 
 ---
 
-Use the projection `.2`.
+The second component is Q.
 
 ---
 
-`h.2`.
+Just `h.2`.

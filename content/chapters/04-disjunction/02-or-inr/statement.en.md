@@ -1,3 +1,3 @@
-`Or.inr` turns a proof of the right side into a proof of `P ∨ Q`. It pairs with `Or.inl`, which chooses the left.
+This time only a proof of Q is at hand. Picking the right side gives “P or Q”.
 
-A disjunction needs one side only: nothing has to be proved about P here.
+`Or.inr` (“in right”) wraps the right-hand proof; it mirrors `Or.inl`. Nothing needs to be proved about P.

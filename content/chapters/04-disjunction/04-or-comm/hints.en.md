@@ -1,9 +1,9 @@
-The answer is a function of `h`; split on it.
+Split into the case where `h` is left (P) and where it is right (Q).
 
 ---
 
-If it was the left, choose the right; if the right, choose the left.
+If left, pick the right side (`Or.inr`); if right, pick the left (`Or.inl`).
 
 ---
 
-`fun h => match h with | .inl hp => .inr hp | .inr hq => .inl hq`; `Or.elim` also works.
+`fun h => match h with | .inl hp => .inr hp | .inr hq => .inl hq`.

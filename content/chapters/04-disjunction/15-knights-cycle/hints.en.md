@@ -1,9 +1,9 @@
-First show `¬A`. Assuming `A`, `hA` gives `¬B`.
+Assume A first: `hA.mp ha : ¬B`.
 
 ---
 
-From `¬B` get `¬¬C`, and from that `¬¬¬A`; unwrapping triple negation returns `¬A`.
+From `¬B`, `hB.mpr` gives `¬¬C`, i.e. C (used in the shape `hB.mpr hnc`).
 
 ---
 
-The answer is a term built from nested `let`s; assemble it following the hints.
+From C, `hC.mp` gives `¬A`, contradicting the assumption on A. Chain these with `let`; the sample solution is one such chain.

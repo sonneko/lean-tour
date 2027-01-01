@@ -1,8 +1,8 @@
-A function of two arguments.
+A function of two arguments: `hp` and `hnp`.
 
 ---
 
-Apply the second to the first to get `False`.
+`hnp` takes a P and returns a contradiction; give it `hp`.
 
 ---
 

@@ -1,8 +1,8 @@
-Rebuild the pair.
+Rebuild the pair: which direction becomes forward?
 
 ---
 
-The order is `mpr`, then `mp`.
+The new forward direction is the old backward one, `h.mpr`.
 
 ---
 

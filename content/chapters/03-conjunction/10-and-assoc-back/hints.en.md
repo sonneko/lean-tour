@@ -1,9 +1,9 @@
-Extract three proofs: P, Q and R.
+`h.1` is `P ∧ Q`, `h.2` is R.
 
 ---
 
-The new outer pair is P and a proof of Q ∧ R.
+The target nests P, Q, R in that order.
 
 ---
 
-`fun h => And.intro h.1.1 (And.intro h.1.2 h.2)`.
+`fun h => ⟨h.1.1, ⟨h.1.2, h.2⟩⟩`.

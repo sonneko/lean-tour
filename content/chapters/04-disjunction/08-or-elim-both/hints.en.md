@@ -1,9 +1,9 @@
-`Or.elim` takes three arguments.
+Split on `h`: use `f` on the left and `g` on the right.
 
 ---
 
-First `h`, then `f` for the left, then `g` for the right.
+`Or.elim` takes exactly those three things.
 
 ---
 
-`Or.elim h f g`.
+`Or.elim h f g` (`match` works too).

@@ -1,8 +1,8 @@
-Split on `h.1`; use `h.2` on both sides.
+Split on `h.1`; `h.2` is the proof of R and is usable in both cases.
 
 ---
 
-Left becomes `.inl`, right becomes `.inr`.
+Left: `⟨hp, h.2⟩` on the left; right: `⟨hq, h.2⟩` on the right.
 
 ---
 

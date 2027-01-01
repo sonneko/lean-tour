@@ -1,8 +1,8 @@
-Use the second half of `hA.mp ha`.
+Assume A: `hA.mp ha` gives `B ∧ ¬A`, whose second half contradicts `ha`.
 
 ---
 
-Once `¬A` is known, `B` would make the claim true and A a knight — contradiction.
+With `¬A`, a knight B would make A a knight via `hA.mpr`.
 
 ---
 

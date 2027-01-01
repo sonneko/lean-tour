@@ -1,8 +1,8 @@
-You must prove `P ∨ Q` and hold a proof of P.
+You have a proof of P (`hp`): which side can you show?
 
 ---
 
-The constructor choosing the left is `Or.inl`.
+The left-side constructor is `Or.inl`.
 
 ---
 

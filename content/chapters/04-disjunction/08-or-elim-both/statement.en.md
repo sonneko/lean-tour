@@ -1,3 +1,3 @@
-Given `h : P ∨ Q` and functions `f`, `g` building R from each side, produce a proof of R.
+With `h : P ∨ Q`, a function `f` from P to R, and a function `g` from Q to R, R follows: either case gives R.
 
-`Or.elim` does the case split.
+This is proof by cases. `Or.elim h f g` reads “split on `h`: `f` if left, `g` if right”.

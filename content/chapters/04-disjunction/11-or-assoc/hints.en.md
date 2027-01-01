@@ -1,8 +1,8 @@
-Split the outer left and right first.
+Split on the outside first, then split the left case: three cases in total.
 
 ---
 
-The inner left splits again into left and right.
+P goes left-left, Q right-left, R right-right.
 
 ---
 

@@ -1,9 +1,9 @@
-The left side of the pair you need is `h.1`.
+The left component is `h.1` unchanged.
 
 ---
 
-The right side is `h.2` passed through `hq`.
+The right one is `hq h.2`.
 
 ---
 
-`And.intro h.1 (hq h.2)`.
+`⟨h.1, hq h.2⟩`.

@@ -1,3 +1,3 @@
-`P ∨ Q` means P or Q. A proof must say which side holds.
+`P ∨ Q` means “P or Q”. A proof picks one side and proves it; both are never needed.
 
-`Or.inl` turns a proof of the left side into a proof of `P ∨ Q`.
+To pick the left side, use `Or.inl` (“in left”): `Or.inl hp` wraps a proof of P into a proof of “P or Q”.

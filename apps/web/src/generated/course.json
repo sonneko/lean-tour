@@ -907,7 +907,7 @@
       ],
       "folder": "chapters/02-functions/09-curry-apply",
       "statement": {
-        "ja": "`f : P → Q → R` は P を受け取ったあと、Q を受け取る関数を返します。P の証明 `p` はもう手元にあるので、`f p` を計算すると「Q を受け取って R を返す関数」が残ります。\n\nこれは new な関数を作っているのではなく、引数を1つだけ渡して残りを待たせているだけです。",
+        "ja": "`f : P → Q → R` は P を受け取ったあと、Q を受け取る関数を返します。P の証明 `p` はもう手元にあるので、`f p` を計算すると「Q を受け取って R を返す関数」が残ります。\n\n新しい関数を作っているのではなく、引数を1つだけ渡して残りを待たせているだけです。",
         "en": "`f : P → Q → R` takes a P and returns a function waiting for a Q. Since the proof `p : P` is already at hand, `f p` is a function from Q to R.\n\nNothing new is being built: one argument is supplied and the rest is left waiting."
       },
       "hints": {
@@ -1208,19 +1208,19 @@
       ],
       "folder": "chapters/03-conjunction/01-and-intro",
       "statement": {
-        "ja": "`P ∧ Q` の証明は、P の証明と Q の証明のペアです。作るコンストラクタは `And.intro` です。\n\n2つの証明がすでにあります。それらをペアにします。",
-        "en": "A proof of `P ∧ Q` is a pair: a proof of P and a proof of Q. The constructor is `And.intro`.\n\nBoth proofs are already here; pair them."
+        "ja": "`P ∧ Q` は「P かつ Q」。証明は「P の証明と Q の証明の組」で、`⟨hp, hq⟩` と山かっこで並べて書きます。関数の名前で書くなら `And.intro hp hq` です。\n\n高校数学の「P かつ Q が成り立つことを示すには、両方を示す」と同じです。",
+        "en": "`P ∧ Q` means “P and Q”. A proof is a pair: a proof of P together with a proof of Q, written `⟨hp, hq⟩`. Spelled out, the function is `And.intro hp hq`.\n\nThis is the school rule: to prove “P and Q”, prove both."
       },
       "hints": {
         "ja": [
-          "答えはペアです。",
-          "`And.intro` は2つの証明を受け取ります。",
-          "`And.intro hp hq` です。"
+          "材料は P の証明 `hp` と Q の証明 `hq` の2つ。どちらも揃っています。",
+          "組を作るには `⟨…, …⟩` で2つを並べます。",
+          "`⟨hp, hq⟩` です（`And.intro hp hq` でも同じ）。"
         ],
         "en": [
-          "The answer is a pair.",
-          "`And.intro` takes two proofs.",
-          "`And.intro hp hq`."
+          "The material is a proof of P (`hp`) and a proof of Q (`hq`); both are at hand.",
+          "A pair is written with `⟨…, …⟩`.",
+          "`⟨hp, hq⟩` (`And.intro hp hq` is the same)."
         ]
       }
     },
@@ -1251,19 +1251,19 @@
       ],
       "folder": "chapters/03-conjunction/02-and-comm",
       "statement": {
-        "ja": "`P ∧ Q` から `Q ∧ P` を作ります。ペアの中身を取り出して、順序を入れ替えてペアを作り直します。\n\n`h.1` は1つ目、`h.2` は2つ目の成分です。",
-        "en": "From `P ∧ Q` build `Q ∧ P`: take the pair apart, swap, and pair again.\n\n`h.1` is the first component, `h.2` the second."
+        "ja": "`P ∧ Q` から `Q ∧ P` を作ります。「P かつ Q」から「Q かつ P」を導くのは、順序を入れ替えるだけです。\n\n組みの成分は `.1`（1つ目）と `.2`（2つ目）で取り出します。`h : P ∧ Q` なら `h.1 : P`、`h.2 : Q` です。",
+        "en": "From `P ∧ Q` build `Q ∧ P`: “P and Q” gives “Q and P” by swapping.\n\nThe components of a pair are `.1` and `.2`. With `h : P ∧ Q`, we have `h.1 : P` and `h.2 : Q`."
       },
       "hints": {
         "ja": [
-          "答えは関数です。`h` を受け取ります。",
-          "欲しい順序は `Q` が先、`P` が後です。",
-          "`fun h => And.intro h.2 h.1` です。"
+          "まず `h` から2つの成分を取り出します。",
+          "欲しい組は Q が先、P が後。つまり `h.2` と `h.1` の順。",
+          "`fun h => ⟨h.2, h.1⟩` です。"
         ],
         "en": [
-          "The answer is a function of `h`.",
-          "You need Q first, then P.",
-          "`fun h => And.intro h.2 h.1`."
+          "Take the two components out of `h` first.",
+          "The wanted pair has Q first, P second: that is `h.2` then `h.1`.",
+          "`fun h => ⟨h.2, h.1⟩`."
         ]
       }
     },
@@ -1293,19 +1293,19 @@
       ],
       "folder": "chapters/03-conjunction/03-and-assoc",
       "statement": {
-        "ja": "`P ∧ (Q ∧ R)` と `(P ∧ Q) ∧ R` は入れ子構造が違います。成分を1つずつ取り出して組み直します。\n\n`h.2.1` は「2つ目の成分の1つ目」、つまり Q の証明です。",
-        "en": "`P ∧ (Q ∧ R)` and `(P ∧ Q) ∧ R` nest differently. Take the components out and regroup them.\n\n`h.2.1` is \"the first component of the second component\": a proof of Q."
+        "ja": "`P ∧ (Q ∧ R)` と `(P ∧ Q) ∧ R` は、かっこの付け方が違うだけで意味は同じ「P かつ Q かつ R」です。証明の組み方も入れ子の形が変わるだけ。\n\n`h : P ∧ (Q ∧ R)` からは、`h.1 : P`、`h.2.1 : Q`、`h.2.2 : R` の3つが取り出せます。",
+        "en": "`P ∧ (Q ∧ R)` and `(P ∧ Q) ∧ R` bracket the same “P and Q and R” differently; the proof differs only in nesting.\n\nFrom `h : P ∧ (Q ∧ R)` you get `h.1 : P`, `h.2.1 : Q` and `h.2.2 : R`."
       },
       "hints": {
         "ja": [
-          "3つの証明を取り出します: P、Q、R。",
-          "新しい入れ子は外側に (P ∧ Q)、内側に R です。",
-          "`fun h => And.intro (And.intro h.1 h.2.1) h.2.2` です。"
+          "3つの成分を全部取り出します: P、Q、R。",
+          "外側の組は `(P ∧ Q)` と `R`。内側の組は `h.1` と `h.2.1`。",
+          "`fun h => ⟨⟨h.1, h.2.1⟩, h.2.2⟩` です。"
         ],
         "en": [
-          "Extract three proofs: P, Q and R.",
-          "The new nesting is (P ∧ Q) outside, R inside.",
-          "`fun h => And.intro (And.intro h.1 h.2.1) h.2.2`."
+          "Take all three components: P, Q, R.",
+          "The outer pair is `(P ∧ Q)` and `R`; the inner one is `h.1` and `h.2.1`.",
+          "`fun h => ⟨⟨h.1, h.2.1⟩, h.2.2⟩`."
         ]
       }
     },
@@ -1335,19 +1335,19 @@
       ],
       "folder": "chapters/03-conjunction/04-and-idem",
       "statement": {
-        "ja": "P の証明ひとつから `P ∧ P` の証明を作ります。\n\n`P ∧ P` の左も右も同じ命題 P なので、手元の証明を2回書くだけで足ります。",
-        "en": "From one proof of P, build a proof of `P ∧ P`.\n\nBoth components are the same proposition P, so the one proof at hand can be written twice."
+        "ja": "P の証明が1つあれば、それを2回使って `P ∧ P` を作れます。同じ証明を何度使ってもかまいません（使うたびに写しが取られるイメージです）。\n\n「P かつ P」は P と同じことなので、材料は1つで足ります。",
+        "en": "One proof of P can be used twice to build `P ∧ P`; a proof may be used as often as you like (think of taking a copy each time).\n\n“P and P” says nothing beyond P, so a single piece of material is enough."
       },
       "hints": {
         "ja": [
-          "ペアの両方の成分に `h` を使います。",
-          "コンストラクタは `And.intro` です。",
-          "`fun h => And.intro h h` です。"
+          "`P ∧ P` の左も右も P です。手元の証明は1つだけですが足ります。",
+          "同じ `h` を2回並べます。",
+          "`fun h => ⟨h, h⟩` です。"
         ],
         "en": [
-          "Use `h` for both components.",
-          "The constructor is `And.intro`.",
-          "`fun h => And.intro h h`."
+          "Both components of `P ∧ P` are P, and there is one proof at hand — which suffices.",
+          "Write `h` twice.",
+          "`fun h => ⟨h, h⟩`."
         ]
       }
     },
@@ -1377,18 +1377,18 @@
       ],
       "folder": "chapters/03-conjunction/05-and-elim-right",
       "statement": {
-        "ja": "`True ∧ P` の右側から P の証明を取り出します。射影 `.2` を使います。\n\n左の `True` 側は使わないので、取り出しません。求める型は P だけです。",
-        "en": "Take the proof of P from the right side of `True ∧ P`, with the projection `.2`.\n\nThe left component is `True` and is not needed: the goal is P alone."
+        "ja": "`True ∧ P` から P の証明を取り出します。`True` は中身のない命題なので、左の成分には用がありません。\n\n組から2つ目を取り出すには `.2` を使います。関数を作らず、1つの式で書けます。",
+        "en": "Take a proof of P out of `True ∧ P`. `True` carries no information, so the left component is of no use.\n\nThe second component of a pair is `.2`, and a single expression does the job — no function needed."
       },
       "hints": {
         "ja": [
-          "答えは関数です。",
-          "`h.2` の型は P です。",
+          "ゴールは P。組のどちらの成分が P でしょう。",
+          "2つ目の成分は `h.2` です。",
           "`fun h => h.2` です。"
         ],
         "en": [
-          "The answer is a function.",
-          "`h.2` has type P.",
+          "The goal is P: which component of the pair is P?",
+          "The second component is `h.2`.",
           "`fun h => h.2`."
         ]
       }
@@ -1419,19 +1419,19 @@
       ],
       "folder": "chapters/03-conjunction/06-and-reuse",
       "statement": {
-        "ja": "連言の仮定 `h : P ∧ Q` は、左の成分も右の成分も取り出せます。今回は右側の Q が必要です。\n\n射影を使えば、関数も `match` も書かずに1つの項で済みます。",
-        "en": "From the hypothesis `h : P ∧ Q` both components can be taken; this time Q is needed.\n\nWith a projection the whole proof is one term: no lambda, no `match`."
+        "ja": "仮定 `h : P ∧ Q` から Q の証明を取り出します。今回は関数を受け取らないので、`fun` を書く必要はありません（ゴールが関数ではないからです）。\n\n取り出した成分がそのままゴールになります。",
+        "en": "From the hypothesis `h : P ∧ Q`, take a proof of Q. The goal is not a function, so no `fun` is needed.\n\nThe component you take out is the goal itself."
       },
       "hints": {
         "ja": [
-          "必要なのは右の成分です。",
-          "射影 `.2` を使います。",
-          "`h.2` です。"
+          "ゴールは Q で、仮定は `h : P ∧ Q` ひとつ。",
+          "2つ目の成分が Q です。",
+          "`h.2` と書くだけです。"
         ],
         "en": [
-          "You need the right component.",
-          "Use the projection `.2`.",
-          "`h.2`."
+          "The goal is Q and the only hypothesis is `h : P ∧ Q`.",
+          "The second component is Q.",
+          "Just `h.2`."
         ]
       }
     },
@@ -1462,19 +1462,19 @@
       ],
       "folder": "chapters/03-conjunction/07-and-triple",
       "statement": {
-        "ja": "`P ∧ Q ∧ R` は `P ∧ (Q ∧ R)` と右結合で読めます。2つの `And.intro` を入れ子にします。",
-        "en": "`P ∧ Q ∧ R` reads right-associatively as `P ∧ (Q ∧ R)`. Nest two `And.intro`s."
+        "ja": "`P ∧ Q ∧ R` は右結合、つまり `P ∧ (Q ∧ R)` と読みます。3つの証明から「P かつ Q かつ R」を作ります。\n\n`⟨hp, hq, hr⟩` と3つ並べる書き方も用意されています。内側で何が起きているか知りたいときは、`And.intro` を入れ子に書いてみてください。",
+        "en": "`P ∧ Q ∧ R` is right-associative: it reads `P ∧ (Q ∧ R)`. Build “P and Q and R” from three proofs.\n\nThe shorthand `⟨hp, hq, hr⟩` exists. To see what happens inside, write `And.intro` nested instead."
       },
       "hints": {
         "ja": [
-          "外側のペアは `hp` と (Q ∧ R の証明) です。",
-          "内側のペアは `hq` と `hr` です。",
-          "`And.intro hp (And.intro hq hr)` です。"
+          "外側の組は `hp` と「Q ∧ R の証明」です。",
+          "内側の組は `hq` と `hr`。",
+          "`⟨hp, hq, hr⟩` です（`And.intro hp (And.intro hq hr)` と同じ）。"
         ],
         "en": [
-          "The outer pair is `hp` and a proof of Q ∧ R.",
+          "The outer pair is `hp` and a proof of `Q ∧ R`.",
           "The inner pair is `hq` and `hr`.",
-          "`And.intro hp (And.intro hq hr)`."
+          "`⟨hp, hq, hr⟩` (same as `And.intro hp (And.intro hq hr)`)."
         ]
       }
     },
@@ -1504,19 +1504,19 @@
       ],
       "folder": "chapters/03-conjunction/08-and-swap-middle",
       "statement": {
-        "ja": "`P ∧ (Q ∧ R)` から `P ∧ (R ∧ Q)` を作ります。外側の左はそのまま、内側だけ順序を入れ替えます。",
-        "en": "From `P ∧ (Q ∧ R)` build `P ∧ (R ∧ Q)`: keep the outer left, swap only inside."
+        "ja": "`P ∧ (Q ∧ R)` から `P ∧ (R ∧ Q)` を作ります。外側の左（P）はそのままで、内側の組だけ順序を入れ替えます。\n\n「大きい組の中の小さい組を入れ替える」と考えると、どの成分をどこに置くかが見えます。",
+        "en": "From `P ∧ (Q ∧ R)` build `P ∧ (R ∧ Q)`: the outer left (P) stays, only the inner pair is swapped.\n\nThinking “swap the small pair inside the big pair” shows which component goes where."
       },
       "hints": {
         "ja": [
-          "外側のペアの1つ目は `h.1` です。",
-          "2つ目は、内側を入替えた `And.intro h.2.2 h.2.1` です。",
-          "`fun h => And.intro h.1 (And.intro h.2.2 h.2.1)` です。"
+          "外側の1つ目はそのまま `h.1` です。",
+          "内側は `h.2` の成分を入れ替えた `⟨h.2.2, h.2.1⟩`。",
+          "`fun h => ⟨h.1, ⟨h.2.2, h.2.1⟩⟩` です。"
         ],
         "en": [
-          "The outer first component is `h.1`.",
-          "The second is the swapped inner pair, `And.intro h.2.2 h.2.1`.",
-          "`fun h => And.intro h.1 (And.intro h.2.2 h.2.1)`."
+          "The first outer component stays `h.1`.",
+          "The inner one is `⟨h.2.2, h.2.1⟩`.",
+          "`fun h => ⟨h.1, ⟨h.2.2, h.2.1⟩⟩`."
         ]
       }
     },
@@ -1546,19 +1546,19 @@
       ],
       "folder": "chapters/03-conjunction/09-and-with-true",
       "statement": {
-        "ja": "P の証明から `P ∧ True` の証明を作ります。右側の成分は `True.intro` です。\n\nペアの左は手元の証明、右は `True` の証明です。",
-        "en": "Build a proof of `P ∧ True` from a proof of P. The right component is `True.intro`.\n\nThe pair's left side is the proof at hand; the right is a proof of `True`."
+        "ja": "P の証明から `P ∧ True` を作ります。`True` は常に成り立ち、その証明は `True.intro` だけです（第1章で見たとおり）。\n\n「P かつ真」は P と同じ内容ですが、証明としては2つの成分を持つ組になります。",
+        "en": "From a proof of P build `P ∧ True`. `True` always holds and has the single proof `True.intro` (chapter 1).\n\n“P and true” says no more than P, but as a proof it is still a pair of two components."
       },
       "hints": {
         "ja": [
-          "答えは関数で、ペアを返します。",
-          "左の成分は入力 `hp`、右は `True.intro` です。",
-          "`fun hp => And.intro hp True.intro` です。"
+          "組の左は手元の `hp`、右は `True` の証明。",
+          "`True` の証明は `True.intro` でした。",
+          "`fun hp => ⟨hp, True.intro⟩` です。"
         ],
         "en": [
-          "The answer is a function returning a pair.",
-          "The left component is the input `hp`; the right is `True.intro`.",
-          "`fun hp => And.intro hp True.intro`."
+          "The left component is `hp`; the right is the proof of `True`.",
+          "The proof of `True` is `True.intro`.",
+          "`fun hp => ⟨hp, True.intro⟩`."
         ]
       }
     },
@@ -1588,19 +1588,19 @@
       ],
       "folder": "chapters/03-conjunction/10-and-assoc-back",
       "statement": {
-        "ja": "第3章の結合律は `P ∧ (Q ∧ R) → (P ∧ Q) ∧ R` でした。今度は逆向きに組み直します。\n\n成分の取り出しは同じで、組み直す順序が違います。",
-        "en": "Chapter 3's associativity was `P ∧ (Q ∧ R) → (P ∧ Q) ∧ R`. Now regroup the other way.\n\nExtract the same components; only the regrouping differs."
+        "ja": "第3問と逆向きです。`(P ∧ Q) ∧ R` から `P ∧ (Q ∧ R)` を作ります。取り出す成分は同じで、組み直す形が違います。\n\n今度は「外側の組の1つ目」がさらに組になっているので、`h.1.1` と `h.1.2` と書きます。",
+        "en": "The reverse of problem 3: from `(P ∧ Q) ∧ R` build `P ∧ (Q ∧ R)`. Same components, different rebuilding.\n\nNow the first outer component is itself a pair, hence `h.1.1` and `h.1.2`."
       },
       "hints": {
         "ja": [
-          "3つの証明を取り出します: P、Q、R。",
-          "新しい外側のペアは P と (Q ∧ R の証明) です。",
-          "`fun h => And.intro h.1.1 (And.intro h.1.2 h.2)` です。"
+          "`h.1` は `P ∧ Q`、`h.2` は R です。",
+          "欲しいのは P、Q、R をこの順に入れ子にした組。",
+          "`fun h => ⟨h.1.1, ⟨h.1.2, h.2⟩⟩` です。"
         ],
         "en": [
-          "Extract three proofs: P, Q and R.",
-          "The new outer pair is P and a proof of Q ∧ R.",
-          "`fun h => And.intro h.1.1 (And.intro h.1.2 h.2)`."
+          "`h.1` is `P ∧ Q`, `h.2` is R.",
+          "The target nests P, Q, R in that order.",
+          "`fun h => ⟨h.1.1, ⟨h.1.2, h.2⟩⟩`."
         ]
       }
     },
@@ -1630,19 +1630,19 @@
       ],
       "folder": "chapters/03-conjunction/11-and-strengthen",
       "statement": {
-        "ja": "仮定 `h : P ∧ Q` と、`Q → R` の関数 `hq` があります。右の成分を R に強めた `P ∧ R` を作ります。\n\n左の成分はそのまま、右だけ変換します。",
-        "en": "With `h : P ∧ Q` and a function `hq : Q → R`, build `P ∧ R`, strengthening the right component.\n\nKeep the left component; convert only the right."
+        "ja": "仮定 `h : P ∧ Q` と、`Q → R` の関数 `hq` があります。「P かつ Q」の右側だけを R に強い直します。\n\n左の成分はそのまま使い、右の成分は関数に渡して変換します。",
+        "en": "With `h : P ∧ Q` and a function `hq : Q → R`, strengthen only the right half of the pair.\n\nKeep the left component and convert the right one with the function."
       },
       "hints": {
         "ja": [
-          "欲しいペアの左は `h.1` です。",
-          "右は `h.2` を `hq` に渡した結果です。",
-          "答えは `And.intro h.1 (hq h.2)` です。"
+          "組の左は `h.1` をそのまま。",
+          "右は `h.2` を `hq` に渡した `hq h.2`。",
+          "`⟨h.1, hq h.2⟩` です。"
         ],
         "en": [
-          "The left side of the pair you need is `h.1`.",
-          "The right side is `h.2` passed through `hq`.",
-          "`And.intro h.1 (hq h.2)`."
+          "The left component is `h.1` unchanged.",
+          "The right one is `hq h.2`.",
+          "`⟨h.1, hq h.2⟩`."
         ]
       }
     },
@@ -1673,19 +1673,19 @@
       ],
       "folder": "chapters/03-conjunction/12-and-four",
       "statement": {
-        "ja": "`P ∧ Q ∧ R ∧ S` は右結合で `P ∧ (Q ∧ (R ∧ S))` と読めます。`And.intro` を3段入れ子にします。\n\n外側から順にペアを組んでいきます。",
-        "en": "`P ∧ Q ∧ R ∧ S` reads right-associatively as `P ∧ (Q ∧ (R ∧ S))`. Nest `And.intro` three deep.\n\nBuild the pairs from the outside in."
+        "ja": "`P ∧ Q ∧ R ∧ S` を4つの証明から作ります。右結合なので `P ∧ (Q ∧ (R ∧ S))` です。\n\n`⟨hp, hq, hr, hs⟩` とまとめて書けます。入れ子を意識したいときは `And.intro` を3段に。",
+        "en": "Build `P ∧ Q ∧ R ∧ S` from four proofs. It is right-associative: `P ∧ (Q ∧ (R ∧ S))`.\n\nThe shorthand `⟨hp, hq, hr, hs⟩` works; write `And.intro` three deep to see the nesting."
       },
       "hints": {
         "ja": [
-          "一番外側は `hp` と (Q ∧ R ∧ S の証明) のペアです。",
-          "内側は `hq` と (R ∧ S の証明) のペアです。",
-          "`And.intro hp (And.intro hq (And.intro hr hs))` です。"
+          "一番外側は `hp` と「Q ∧ R ∧ S」。",
+          "その内側は `hq` と「R ∧ S」、最後が `hr` と `hs`。",
+          "`⟨hp, hq, hr, hs⟩` です。"
         ],
         "en": [
-          "The outermost pair is `hp` and a proof of Q ∧ R ∧ S.",
-          "The next is `hq` and a proof of R ∧ S.",
-          "`And.intro hp (And.intro hq (And.intro hr hs))`."
+          "The outermost pair is `hp` and `Q ∧ R ∧ S`.",
+          "Inside that, `hq` and `R ∧ S`; at the bottom, `hr` and `hs`.",
+          "`⟨hp, hq, hr, hs⟩`."
         ]
       }
     },
@@ -1715,18 +1715,18 @@
       ],
       "folder": "chapters/03-conjunction/13-iff-intro",
       "statement": {
-        "ja": "`P ↔ Q` は「P なら Q」と「Q なら P」の2つの含意のペアです。2つの関数から同値を作ります。\n\nペアの作り方は連言と同じです。",
-        "en": "`P ↔ Q` is a pair of implications: `P` gives `Q`, and `Q` gives `P`. Build the equivalence from the two functions.\n\nPairing works just like conjunction."
+        "ja": "`P ↔ Q` は「P と Q は同値」、つまり「P ならば Q」と「Q ならば P」の両方が成り立つことです。高校数学の同値と同じで、証明は2つの含意の組になります。\n\n`f : P → Q` が前向き、`g : Q → P` が後向き。この2つを組にします。",
+        "en": "`P ↔ Q` says P and Q are equivalent: “P implies Q” **and** “Q implies P”. As in school mathematics, the proof is a pair of implications.\n\n`f : P → Q` is the forward direction and `g : Q → P` the backward one; pair them."
       },
       "hints": {
         "ja": [
-          "`P ↔ Q` の中身を考えます。",
-          "前方向と後方向の2つの関数を並べます。",
+          "`↔` は2つの `→` の組でした。前向きと後向きを並べます。",
+          "前向きが `f`、後向きが `g` です。",
           "`⟨f, g⟩` です。"
         ],
         "en": [
-          "Look inside `P ↔ Q`.",
-          "Line up the forward and backward functions.",
+          "`↔` is a pair of `→`. Put the forward and backward ones together.",
+          "Forward is `f`, backward is `g`.",
           "`⟨f, g⟩`."
         ]
       }
@@ -1757,18 +1757,18 @@
       ],
       "folder": "chapters/03-conjunction/14-iff-elim",
       "statement": {
-        "ja": "同値 `h : P ↔ Q` と `P` の証明から `Q` を得ます。\n\n前方向の射影 `.mp` を使います。",
-        "en": "From an equivalence `h : P ↔ Q` and a proof of `P`, get a proof of `Q`.\n\nUse the forward projection `.mp`."
+        "ja": "同値 `h : P ↔ Q` と P の証明から、Q の証明を得ます。「P と Q は同値で、P が成り立つ。だから Q」という推論です。\n\n同値の前向きの成分は `.mp`、後向きは `.mpr` で取り出します。",
+        "en": "From an equivalence `h : P ↔ Q` and a proof of P, get a proof of Q: P and Q are equivalent, P holds, therefore Q.\n\nThe forward component is `.mp`, the backward one `.mpr`."
       },
       "hints": {
         "ja": [
-          "`h : P ↔ Q` は2つの含意をまとめたものです。どちら向きに進めるか、ゴールの型で決まります。",
-          "`h.mp` は `P` を受け取ります。",
+          "ゴールは Q。前向き（P → Q）を使います。",
+          "`h.mp` の型は `P → Q` です。",
           "`h.mp hp` です。"
         ],
         "en": [
-          "`h : P ↔ Q` bundles one implication each way. The goal's type decides which way you need.",
-          "`h.mp` takes a `P`.",
+          "The goal is Q, so use the forward direction.",
+          "`h.mp` has type `P → Q`.",
           "`h.mp hp`."
         ]
       }
@@ -1799,18 +1799,18 @@
       ],
       "folder": "chapters/03-conjunction/15-iff-comm",
       "statement": {
-        "ja": "`P ↔ Q` から `Q ↔ P` を作ります。2つの射影を入れ替えるだけです。\n\n後方向の射影 `.mpr` が新しい前方向になります。",
-        "en": "Build `Q ↔ P` from `P ↔ Q` by swapping the two projections.\n\nThe backward projection `.mpr` becomes the new forward one."
+        "ja": "`P ↔ Q` から `Q ↔ P` を作ります。同値の向きを入れ替えるだけです。\n\n前向きと後向きを入れ替えるので、`⟨h.mpr, h.mp⟩` の順になります。",
+        "en": "From `P ↔ Q` build `Q ↔ P`: just swap the two directions.\n\nThe new forward direction is the old backward one, so the pair is `⟨h.mpr, h.mp⟩`."
       },
       "hints": {
         "ja": [
-          "ペアを作り直します。",
-          "順序は `mpr`、`mp` です。",
+          "組を作り直します。新しい前向きはどちらでしょう。",
+          "新しい前向きは元の後向き、つまり `h.mpr`。",
           "`⟨h.mpr, h.mp⟩` です。"
         ],
         "en": [
-          "Rebuild the pair.",
-          "The order is `mpr`, then `mp`.",
+          "Rebuild the pair: which direction becomes forward?",
+          "The new forward direction is the old backward one, `h.mpr`.",
           "`⟨h.mpr, h.mp⟩`."
         ]
       }
@@ -1847,18 +1847,18 @@
       ],
       "folder": "chapters/04-disjunction/01-or-inl",
       "statement": {
-        "ja": "`P ∨ Q` は「P または Q」です。証明は、どちらが成り立つかを示す必要があります。\n\n`Or.inl` は左側の証明を `P ∨ Q` の証明に変えるコンストラクタです。",
-        "en": "`P ∨ Q` means P or Q. A proof must say which side holds.\n\n`Or.inl` turns a proof of the left side into a proof of `P ∨ Q`."
+        "ja": "`P ∨ Q` は「P または Q」。証明には「どちらが成り立つか」を自分で選んで示します。両方示す必要はありません。\n\n左を選ぶときは `Or.inl`（in left）を使います。`Or.inl hp` は「P の証明を、『P または Q』の証明として包む」関数です。",
+        "en": "`P ∨ Q` means “P or Q”. A proof picks one side and proves it; both are never needed.\n\nTo pick the left side, use `Or.inl` (“in left”): `Or.inl hp` wraps a proof of P into a proof of “P or Q”."
       },
       "hints": {
         "ja": [
-          "証明したいのは `P ∨ Q` で、手元にあるのは P の証明です。",
-          "左を選ぶコンストラクタは `Or.inl` です。",
+          "手元にあるのは P の証明 `hp`。どちら側が示せるでしょう。",
+          "左を選ぶ関数は `Or.inl` です。",
           "`Or.inl hp` です。"
         ],
         "en": [
-          "You must prove `P ∨ Q` and hold a proof of P.",
-          "The constructor choosing the left is `Or.inl`.",
+          "You have a proof of P (`hp`): which side can you show?",
+          "The left-side constructor is `Or.inl`.",
           "`Or.inl hp`."
         ]
       }
@@ -1889,18 +1889,18 @@
       ],
       "folder": "chapters/04-disjunction/02-or-inr",
       "statement": {
-        "ja": "`Or.inr` は右側の証明を `P ∨ Q` の証明に変えます。左を選ぶ `Or.inl` と対になっています。\n\n`P ∨ Q` は「どちらか」なので、右だけで十分です。左の P は証明しなくてかまいません。",
-        "en": "`Or.inr` turns a proof of the right side into a proof of `P ∨ Q`. It pairs with `Or.inl`, which chooses the left.\n\nA disjunction needs one side only: nothing has to be proved about P here."
+        "ja": "今度は Q の証明だけが手元にあります。右を選べば「P または Q」になります。\n\n`Or.inr`（in right）は右側の証明を包む関数です。`Or.inl` と対になっています。左の P は示せませんが、それでかまいません。",
+        "en": "This time only a proof of Q is at hand. Picking the right side gives “P or Q”.\n\n`Or.inr` (“in right”) wraps the right-hand proof; it mirrors `Or.inl`. Nothing needs to be proved about P."
       },
       "hints": {
         "ja": [
-          "手元にあるのは Q の証明です。",
-          "右を選ぶコンストラクタは `Or.inr` です。",
+          "手元にあるのは Q の証明。どちら側を選びますか。",
+          "右を選ぶ関数は `Or.inr` です。",
           "`Or.inr hq` です。"
         ],
         "en": [
-          "You hold a proof of Q.",
-          "The constructor choosing the right is `Or.inr`.",
+          "You have a proof of Q: which side do you pick?",
+          "The right-side constructor is `Or.inr`.",
           "`Or.inr hq`."
         ]
       }
@@ -1931,18 +1931,18 @@
       ],
       "folder": "chapters/04-disjunction/03-into-or-left",
       "statement": {
-        "ja": "P の証明から `P ∨ Q` の証明を作る関数です。左を選ぶだけです。\n\n関数の形なので `fun` で受け取ってから選びます。",
-        "en": "A function turning a proof of P into a proof of `P ∨ Q`. Just choose the left side.\n\nAs a function, take the argument first, then choose."
+        "ja": "P の証明から `P ∨ Q` の証明を作る関数を書きます。中身は第1問と同じで、入力を函数として受け取るだけの違いです。\n\n`fun hp => …` で受け取り、左を選んで包みます。",
+        "en": "Write a function from a proof of P to a proof of `P ∨ Q`: problem 1, with the input taken as an argument.\n\nReceive with `fun hp => …` and wrap the left side."
       },
       "hints": {
         "ja": [
-          "答えは関数です。`fun hp => ...` で始めます。",
-          "選ぶのは左です。",
+          "ゴールは `P → P ∨ Q` という関数です。",
+          "受け取った `hp` を `Or.inl` で包みます。",
           "`fun hp => Or.inl hp` です。"
         ],
         "en": [
-          "The answer is a function: start with `fun hp => ...`.",
-          "Choose the left side.",
+          "The goal is the function `P → P ∨ Q`.",
+          "Wrap the received `hp` with `Or.inl`.",
           "`fun hp => Or.inl hp`."
         ]
       }
@@ -1974,19 +1974,19 @@
       ],
       "folder": "chapters/04-disjunction/04-or-comm",
       "statement": {
-        "ja": "`P ∨ Q` から `Q ∨ P` を作ります。どちらが成り立つかで場合分けして、選ぶ側を入れ替えます。\n\n`match` で場合分けすると、選んだ側の名前が分かります。",
-        "en": "Build `Q ∨ P` from `P ∨ Q`. Split on which side holds, and choose the other side.\n\n`match` tells you which side was chosen, and names its proof."
+        "ja": "`P ∨ Q` から `Q ∨ P` を作ります。「P か Q のどちらか」が分かっているので、どちらなのかで場合分けし、それぞれで反対側を選び直します。\n\n場合分けは `match h with | .inl hp => … | .inr hq => …` と書きます。`.inl` / `.inr` は「左だった場合／右だった場合」の印です。",
+        "en": "From `P ∨ Q` build `Q ∨ P`. Since one of the two holds, split on which, and pick the opposite side in each case.\n\nA case split is written `match h with | .inl hp => … | .inr hq => …`, where `.inl` / `.inr` mark the two cases."
       },
       "hints": {
         "ja": [
-          "答えは関数です。`h` を受け取って場合分けします。",
-          "左だったら右を選び、右だったら左を選びます。",
-          "`fun h => match h with | .inl hp => .inr hp | .inr hq => .inl hq` です。`Or.elim` でも書けます。"
+          "`h` が左（P）の場合と右（Q）の場合に分けます。",
+          "左なら右を選ぶ（`Or.inr`）、右なら左を選ぶ（`Or.inl`）。",
+          "`fun h => match h with | .inl hp => .inr hp | .inr hq => .inl hq` です。"
         ],
         "en": [
-          "The answer is a function of `h`; split on it.",
-          "If it was the left, choose the right; if the right, choose the left.",
-          "`fun h => match h with | .inl hp => .inr hp | .inr hq => .inl hq`; `Or.elim` also works."
+          "Split into the case where `h` is left (P) and where it is right (Q).",
+          "If left, pick the right side (`Or.inr`); if right, pick the left (`Or.inl`).",
+          "`fun h => match h with | .inl hp => .inr hp | .inr hq => .inl hq`."
         ]
       }
     },
@@ -2016,18 +2016,18 @@
       ],
       "folder": "chapters/04-disjunction/05-false-elim",
       "statement": {
-        "ja": "`False` の証明があれば、どんな命題 P も証明できます。これを「矛盾からはなんでも出る」といいます。\n\n橋渡しをするのが `False.elim` です。入力は `False` の証明、出力は求める型です。",
-        "en": "Given a proof of `False`, any proposition P can be proved. This is \"from a contradiction, anything follows\".\n\n`False.elim` is the bridge: input a proof of `False`, output the goal type."
+        "ja": "`False` は矛盾、絶対に成り立たない命題です。矛盾の証明を受け取ったら、どんな命題でも証明できます（「矛盾からは何でも導ける」）。\n\n`False.elim` がその橋渡しで、求める型が何であっても返せます。数学で「仮定が矛盾しているので、この命題は真」と結論するのと同じ立場です。",
+        "en": "`False` is contradiction, the proposition that never holds. From a proof of it, any proposition follows: “from a contradiction, anything”.\n\n`False.elim` is the bridge, and it can return a value of whatever type is wanted — the same stance as concluding a statement from inconsistent assumptions in mathematics."
       },
       "hints": {
         "ja": [
-          "求める型は P、手元にあるのは `False` の証明です。",
-          "`False.elim` はどんな型でも返せます。",
+          "ゴールは P、手元には `False` の証明。",
+          "`False.elim` はどんな型の値でも作り出せます。",
           "`False.elim h` です。"
         ],
         "en": [
-          "The goal is P; you hold a proof of `False`.",
-          "`False.elim` can return any type.",
+          "The goal is P and there is a proof of `False`.",
+          "`False.elim` produces a value of any type.",
           "`False.elim h`."
         ]
       }
@@ -2058,18 +2058,18 @@
       ],
       "folder": "chapters/04-disjunction/06-not-and-not",
       "statement": {
-        "ja": "`¬(P ∧ ¬P)` は「P と ¬P の両方は成り立たない」という主張です。\n\n`¬X` は `X → False` なので、連言を受け取って矛盾を返す関数を作ります。",
-        "en": "`¬(P ∧ ¬P)` says P and ¬P cannot both hold.\n\nSince `¬X` is `X → False`, build a function taking the conjunction and returning a contradiction."
+        "ja": "`¬(P ∧ ¬P)` は「P と『P でない』が同時に成り立つことはない」。矛盾を含む主張の否定です。\n\n`¬X` は `X → False` なので、`P ∧ ¬P` の証明を受け取って矛盾を返す関数を書きます。`h.2 : ¬P` は P の証明を受け取って矛盾を返すので、`h.2 h.1` で矛盾になります。",
+        "en": "`¬(P ∧ ¬P)` says P and “not P” cannot both hold: a negation of a contradictory claim.\n\nSince `¬X` is `X → False`, write a function taking a proof of `P ∧ ¬P` to a contradiction. `h.2 : ¬P` turns a proof of P into contradiction, so `h.2 h.1` is that contradiction."
       },
       "hints": {
         "ja": [
-          "答えは関数です。`h : P ∧ ¬P` を受け取ります。",
-          "`h.2` は ¬P、`h.1` は P です。",
+          "`h : P ∧ ¬P` を受け取ったら、矛盾を作ります。",
+          "`h.1` は P、`h.2` は「P なら矛盾」。",
           "`fun h => h.2 h.1` です。"
         ],
         "en": [
-          "The answer is a function of `h : P ∧ ¬P`.",
-          "`h.2` is ¬P and `h.1` is P.",
+          "Given `h : P ∧ ¬P`, build a contradiction.",
+          "`h.1` is P and `h.2` is “P implies contradiction”.",
           "`fun h => h.2 h.1`."
         ]
       }
@@ -2100,18 +2100,18 @@
       ],
       "folder": "chapters/04-disjunction/07-double-neg-intro",
       "statement": {
-        "ja": "`P → ¬¬P` を証明します。¬¬P は「¬P ではない」という意味です。\n\nP の証明 `hp` と ¬P の証明 `hnp` が揃えば、`hnp hp` で `False` が得られます。",
-        "en": "Prove `P → ¬¬P`. ¬¬P means \"not not-P\".\n\nWith a proof `hp` of P and a proof `hnp` of ¬P, `hnp hp` gives `False`."
+        "ja": "`¬¬P` は「『P でない』ことはない」。二重否定です。`P` から `¬¬P` は構成的にも示せます（逆向き、`¬¬P` から `P` は第9章で古典論理が必要になります）。\n\n`¬¬P` は `(P → False) → False`。P の証明と「P でない」の証明を受け取り、矛盾を作ります。",
+        "en": "`¬¬P` says “it is not the case that not P”. From `P`, `¬¬P` is provable constructively; the converse needs classical logic (chapter 9).\n\n`¬¬P` is `(P → False) → False`, so take a proof of P and a proof of “not P” and build a contradiction."
       },
       "hints": {
         "ja": [
-          "2つの引数を受け取る関数です。",
-          "2つ目で1つ目を否定すると `False` です。",
+          "引数を2つ受け取る関数になります: `hp` と `hnp`。",
+          "`hnp` は P を受け取って矛盾を返します。`hp` を渡せば矛盾。",
           "`fun hp hnp => hnp hp` です。"
         ],
         "en": [
-          "A function of two arguments.",
-          "Apply the second to the first to get `False`.",
+          "A function of two arguments: `hp` and `hnp`.",
+          "`hnp` takes a P and returns a contradiction; give it `hp`.",
           "`fun hp hnp => hnp hp`."
         ]
       }
@@ -2143,19 +2143,19 @@
       ],
       "folder": "chapters/04-disjunction/08-or-elim-both",
       "statement": {
-        "ja": "`h : P ∨ Q` と、両側から R を作る関数 `f`、`g` があります。R の証明が得られます。\n\n場合分けは `Or.elim` が担当します。",
-        "en": "Given `h : P ∨ Q` and functions `f`, `g` building R from each side, produce a proof of R.\n\n`Or.elim` does the case split."
+        "ja": "`h : P ∨ Q` と、P から R を作る `f`、Q から R を作る `g` があります。どちらでも R になるので、R が結論できます。\n\nこれが「場合分けによる証明」です。`Or.elim h f g` は「`h` で場合分けし、左なら `f`、右なら `g`」と読みます。",
+        "en": "With `h : P ∨ Q`, a function `f` from P to R, and a function `g` from Q to R, R follows: either case gives R.\n\nThis is proof by cases. `Or.elim h f g` reads “split on `h`: `f` if left, `g` if right”."
       },
       "hints": {
         "ja": [
-          "`Or.elim` は3つの引数を取ります。",
-          "まず `h`、次に左用の `f`、右用の `g` です。",
-          "`Or.elim h f g` です。"
+          "`h` で場合分けします。左のときは `f`、右のときは `g`。",
+          "その3つを並べる関数が `Or.elim` です。",
+          "`Or.elim h f g` です（`match` でも書けます）。"
         ],
         "en": [
-          "`Or.elim` takes three arguments.",
-          "First `h`, then `f` for the left, then `g` for the right.",
-          "`Or.elim h f g`."
+          "Split on `h`: use `f` on the left and `g` on the right.",
+          "`Or.elim` takes exactly those three things.",
+          "`Or.elim h f g` (`match` works too)."
         ]
       }
     },
@@ -2185,18 +2185,18 @@
       ],
       "folder": "chapters/04-disjunction/09-not-of-or",
       "statement": {
-        "ja": "`¬(P ∨ Q)` から `¬P` を作ります。P の証明があれば `Or.inl` で左側を作れます。\n\n¬P は「P の証明を受け取って `False` を返す関数」です。",
-        "en": "Build `¬P` from `¬(P ∨ Q)`. Given a proof of P, `Or.inl` builds the left disjunct.\n\n¬P is a function from a proof of P to `False`."
+        "ja": "`¬(P ∨ Q)` から `¬P` を作ります。P ∨ Q が成り立たない、という強い否定から、P の否定という弱い主張を導きます。\n\n`¬P` は「P の証明を受け取って矛盾を返す関数」。P の証明 `hp` があれば `Or.inl hp` で `P ∨ Q` を作れてしまい、`h` とぶつかります。",
+        "en": "From `¬(P ∨ Q)` get `¬P`: a strong negation implies the weaker statement.\n\n`¬P` is a function taking a proof of P to a contradiction. Given `hp : P`, `Or.inl hp` is a proof of `P ∨ Q`, which clashes with `h`."
       },
       "hints": {
         "ja": [
-          "答えは2段の関数です。",
-          "内側では `Or.inl hp` を外側の否定に渡します。",
+          "`hp : P` を受け取って矛盾を作る関数を書きます。",
+          "`Or.inl hp` は `P ∨ Q` の証明。それを `h` に渡します。",
           "`fun h hp => h (Or.inl hp)` です。"
         ],
         "en": [
-          "The answer is a two-stage function.",
-          "Inside, pass `Or.inl hp` to the outer negation.",
+          "Write a function taking `hp : P` to a contradiction.",
+          "`Or.inl hp` is a proof of `P ∨ Q`; give it to `h`.",
           "`fun h hp => h (Or.inl hp)`."
         ]
       }
@@ -2227,18 +2227,18 @@
       ],
       "folder": "chapters/04-disjunction/10-contrapositive",
       "statement": {
-        "ja": "`(P → Q) → ¬Q → ¬P` は構成的にも証明できます。これが対偶です。\n\n逆向きの `(¬Q → ¬P) → (P → Q)` は構成的には証明できません。排中律が要るので、第9章の古典論理で扱います。",
-        "en": "`(P → Q) → ¬Q → ¬P` is provable constructively. This is contraposition.\n\nThe converse, `(¬Q → ¬P) → (P → Q)`, is not constructively provable: it needs the excluded middle, which chapter 9 covers."
+        "ja": "対偶です。「P なら Q」から「Q でないなら P でない」を導きます。高校数学でおなじみの `P ⇒ Q` と `¬Q ⇒ ¬P` が同値、という関係です。\n\n逆向き（`¬Q ⇒ ¬P` から `P ⇒ Q`）は、ここまでの構成的な論理では示せません。排中律が必要で、第9章で扱います。",
+        "en": "Contraposition: from “P implies Q” derive “not Q implies not P”. This is the familiar `P ⇒ Q` ⟺ `¬Q ⇒ ¬P`.\n\nThe converse is not constructive and needs the excluded middle, which chapter 9 covers."
       },
       "hints": {
         "ja": [
-          "3つの引数を受け取る関数です。",
-          "`hpq hp` で Q の証明が得られ、それを `hnq` が否定します。",
+          "3つ受け取ります: 含意 `hpq`、`¬Q` の証明 `hnq`、P の証明 `hp`。",
+          "`hpq hp` で Q が得られるので、それを `hnq` に渡すと矛盾。",
           "`fun hpq hnq hp => hnq (hpq hp)` です。"
         ],
         "en": [
-          "A function of three arguments.",
-          "`hpq hp` gives a proof of Q, which `hnq` refutes.",
+          "Take three arguments: the implication `hpq`, a proof `hnq` of `¬Q`, and a proof `hp` of P.",
+          "`hpq hp` gives Q; hand it to `hnq` for a contradiction.",
           "`fun hpq hnq hp => hnq (hpq hp)`."
         ]
       }
@@ -2269,18 +2269,18 @@
       ],
       "folder": "chapters/04-disjunction/11-or-assoc",
       "statement": {
-        "ja": "`(P ∨ Q) ∨ R` から `P ∨ (Q ∨ R)` を作ります。場合分けは3通りあります。\n\n入れ子になった `match` で処理します。",
-        "en": "Build `P ∨ (Q ∨ R)` from `(P ∨ Q) ∨ R`. There are three cases.\n\nNested `match` handles them."
+        "ja": "`(P ∨ Q) ∨ R` から `P ∨ (Q ∨ R)` を作ります。どれが成り立つかで3通りに分かれ、それぞれで行き先の入れ子を合わせます。\n\n`match h with | .inl (.inl hp) => …` は「外が左で、その中も左」という2段の場合分けです。",
+        "en": "From `(P ∨ Q) ∨ R` build `P ∨ (Q ∨ R)`. Split on which one holds — three cases — and match the nesting of the target.\n\n`match h with | .inl (.inl hp) => …` is a two-level split: outer left, and then left again."
       },
       "hints": {
         "ja": [
-          "外側の左・右でまず分かれます。",
-          "左の中も左・右に分かれます。",
+          "まず外側で分け、左の場合をもう一度分けます。合計3通り。",
+          "P なら左の左、Q なら右の左、R なら右の右。",
           "`fun h => match h with | .inl (.inl hp) => .inl hp | .inl (.inr hq) => .inr (.inl hq) | .inr hr => .inr (.inr hr)` です。"
         ],
         "en": [
-          "Split the outer left and right first.",
-          "The inner left splits again into left and right.",
+          "Split on the outside first, then split the left case: three cases in total.",
+          "P goes left-left, Q right-left, R right-right.",
           "`fun h => match h with | .inl (.inl hp) => .inl hp | .inl (.inr hq) => .inr (.inl hq) | .inr hr => .inr (.inr hr)`."
         ]
       }
@@ -2311,18 +2311,18 @@
       ],
       "folder": "chapters/04-disjunction/12-distrib-or-and",
       "statement": {
-        "ja": "`(P ∨ Q) ∧ R` から `(P ∧ R) ∨ (Q ∧ R)` を作ります。\n\n左の成分で場合分けし、R は両方に付け直します。",
-        "en": "Build `(P ∧ R) ∨ (Q ∧ R)` from `(P ∨ Q) ∧ R`.\n\nSplit on the left component, and attach R on both sides."
+        "ja": "`(P ∨ Q) ∧ R` から `(P ∧ R) ∨ (Q ∧ R)` を作ります。分配法則です。高校数学で `(P または Q) かつ R` を展開するのと同じ動きです。\n\n左の成分で場合分けし、`R` はどちらの場合にも付け直します。",
+        "en": "From `(P ∨ Q) ∧ R` build `(P ∧ R) ∨ (Q ∧ R)`: distributivity, the same move as expanding “(P or Q) and R” at school.\n\nSplit on the left component and re-attach R in both cases."
       },
       "hints": {
         "ja": [
-          "`h.1` で場合分けし、`h.2` は両側で使います。",
-          "左だったら `.inl`、右だったら `.inr` です。",
+          "`h.1` で場合分けします。`h.2` は R の証明で、両方の場合で使えます。",
+          "左なら `⟨hp, h.2⟩` を左に、右なら `⟨hq, h.2⟩` を右に。",
           "`fun h => match h.1 with | .inl hp => .inl ⟨hp, h.2⟩ | .inr hq => .inr ⟨hq, h.2⟩` です。"
         ],
         "en": [
-          "Split on `h.1`; use `h.2` on both sides.",
-          "Left becomes `.inl`, right becomes `.inr`.",
+          "Split on `h.1`; `h.2` is the proof of R and is usable in both cases.",
+          "Left: `⟨hp, h.2⟩` on the left; right: `⟨hq, h.2⟩` on the right.",
           "`fun h => match h.1 with | .inl hp => .inl ⟨hp, h.2⟩ | .inr hq => .inr ⟨hq, h.2⟩`."
         ]
       }
@@ -2353,18 +2353,18 @@
       ],
       "folder": "chapters/04-disjunction/13-knights-pair",
       "statement": {
-        "ja": "騎士は真実だけを言い、ナーヴは嘘だけを言います。`A` を「A は騎士である」、 `B` を「B は騎士である」と置きます。\n\nA は「B はナーヴ」と言い（`hA : A ↔ ¬B`）、B は「A は騎士」と言います（`hB : B ↔ A`）。2人ともナーヴであること、つまり `¬A ∧ ¬B` を示します。",
-        "en": "Knights always tell the truth and knaves always lie. Let `A` mean “A is a knight” and `B` mean “B is a knight”.\n\nA says “B is a knave” (`hA : A ↔ ¬B`) and B says “A is a knight” (`hB : B ↔ A`). Show both are knaves: `¬A ∧ ¬B`."
+        "ja": "論理パズルです。この島の住人は2種類: **騎士**は必ず本当のことを言い、**ナーヴ**は必ず嘘をつきます。\n\nA は「B はナーヴだ」と言い、B は「A は騎士だ」と言っています。この状況を命題で書くと、`A ↔ ¬B`（A が騎士なら B はナーヴ）と `B ↔ A`（B が騎士なら A も騎士）になります。2人ともナーヴであること、`¬A ∧ ¬B` を示してください。\n\n`let 名前 : 型 := 式; 続き` と書くと、途中の結果に名前を付けて先で使えます。",
+        "en": "A logic puzzle. The island has two kinds of inhabitants: **knights**, who always tell the truth, and **knaves**, who always lie.\n\nA says “B is a knave” and B says “A is a knight”. As propositions: `A ↔ ¬B` and `B ↔ A`. Show that both are knaves, `¬A ∧ ¬B`.\n\nWriting `let name : type := expr; rest` names an intermediate result for later use."
       },
       "hints": {
         "ja": [
-          "まず `¬A` を示します。`A` と仮定すると `hA` から `¬B` が得られます。",
-          "`hB` から `B` も得られるので矛盾します。`¬B` は `¬A` から従います。",
+          "まず `¬A` を示します。A を仮定すると `hA.mp ha : ¬B`、`hB.mpr ha : B`。",
+          "`¬B` に `B` を渡すと矛盾。つまり「A を仮定すると矛盾」= `¬A`。",
           "`let hna : ¬A := fun ha => (hA.mp ha) (hB.mpr ha); ⟨hna, fun hb => hna (hB.mp hb)⟩` です。"
         ],
         "en": [
-          "First show `¬A`. Assume `A`; then `hA` gives `¬B`.",
-          "`hB` also gives `B`, a contradiction. Then `¬B` follows from `¬A`.",
+          "Show `¬A` first. Assume A: then `hA.mp ha : ¬B` and `hB.mpr ha : B`.",
+          "Apply `¬B` to `B` for a contradiction, so assuming A fails: `¬A`.",
           "`let hna : ¬A := fun ha => (hA.mp ha) (hB.mpr ha); ⟨hna, fun hb => hna (hB.mp hb)⟩`."
         ]
       }
@@ -2395,18 +2395,18 @@
       ],
       "folder": "chapters/04-disjunction/14-knights-says-and",
       "statement": {
-        "ja": "A は「B は騎士で、私はナーヴ」と言います（`hA : A ↔ B ∧ ¬A`）。\n\nA が騎士なら、その発言の後半「私はナーヴ」と矛盾します。まず `¬A` を示し、そこから `¬B` を導きます。",
-        "en": "A says “B is a knight and I am a knave” (`hA : A ↔ B ∧ ¬A`).\n\nIf A were a knight, the second half of the claim would contradict it. First show `¬A`, then derive `¬B` from it."
+        "ja": "A は「B は騎士で、私はナーヴだ」と言っています。命題では `hA : A ↔ (B ∧ ¬A)` です。\n\n「私はナーヴ」という自己言及が入っているので、A が騎士だと仮定すると発言の後半とすぐぶつかります。まず `¬A` を示し、そこから `¬B` を出します。",
+        "en": "A says “B is a knight and I am a knave”, i.e. `hA : A ↔ (B ∧ ¬A)`.\n\nThe self-reference does the work: assuming A is a knight immediately clashes with the second half. Show `¬A`, then derive `¬B`."
       },
       "hints": {
         "ja": [
-          "`hA.mp ha` の後半を使います。",
-          "`¬A` が分かれば、`B` なら発言が真になって A が騎士になるはずです。",
+          "A を仮定すると `hA.mp ha` から `B ∧ ¬A` が出ます。その後半が `ha` と矛盾。",
+          "`¬A` が分かったので、B が騎士なら `hA.mpr` で A も騎士になってしまいます。",
           "`let hna : ¬A := fun ha => (hA.mp ha).2 ha; ⟨hna, fun hb => hna (hA.mpr ⟨hb, hna⟩)⟩` です。"
         ],
         "en": [
-          "Use the second half of `hA.mp ha`.",
-          "Once `¬A` is known, `B` would make the claim true and A a knight — contradiction.",
+          "Assume A: `hA.mp ha` gives `B ∧ ¬A`, whose second half contradicts `ha`.",
+          "With `¬A`, a knight B would make A a knight via `hA.mpr`.",
           "`let hna : ¬A := fun ha => (hA.mp ha).2 ha; ⟨hna, fun hb => hna (hA.mpr ⟨hb, hna⟩)⟩`."
         ]
       }
@@ -2437,19 +2437,19 @@
       ],
       "folder": "chapters/04-disjunction/15-knights-cycle",
       "statement": {
-        "ja": "3人が次のように言います。A は「B はナーヴ」（`hA : A ↔ ¬B`）、B は「C はナーヴ」（`hB : B ↔ ¬C`）、C は「A はナーヴ」（`hC : C ↔ ¬A`）。\n\nこの3つの発言は両立しません。`False` を導きます。発言をたどると否定が3回重なり、三重否定 `¬¬¬A` は `¬A` と同格に扱えることを使うと、`A ↔ ¬A` の形に帰着できます。",
-        "en": "Three people speak. A says “B is a knave” (`hA : A ↔ ¬B`), B says “C is a knave” (`hB : B ↔ ¬C`), and C says “A is a knave” (`hC : C ↔ ¬A`).\n\nThe three claims cannot all hold; derive `False`. Following the cycle piles up three negations, and triple negation reduces to a single one, giving the shape `A ↔ ¬A`."
+        "ja": "3人の循環です。A は「B はナーヴ」、B は「C はナーヴ」、C は「A はナーヴ」と言っています。\n\n`hA : A ↔ ¬B`、`hB : B ↔ ¬C`、`hC : C ↔ ¬A`。この3つを同時に満たす配置はなく、ゴールは `False`（矛盾）です。1人ずつ仮定して矛盾を積み上げます。\n\n長い証明になるので、`let` で途中結果に名前を付けながら進めてください。",
+        "en": "A cycle of three. A says “B is a knave”, B says “C is a knave”, C says “A is a knave”.\n\n`hA : A ↔ ¬B`, `hB : B ↔ ¬C`, `hC : C ↔ ¬A`. No assignment satisfies all three, so the goal is `False`. Assume one person at a time and pile up contradictions.\n\nThe proof is long; name intermediate results with `let` as you go."
       },
       "hints": {
         "ja": [
-          "まず `¬A` を示します。`A` と仮定すると `hA` から `¬B` が得られます。",
-          "`¬B` から `¬¬C` が、`¬¬C` から `¬¬¬A` が得られます。三重否定をほどくと `¬A` に戻ります。",
-          "解答は `let` を重ねた項です。ヒントの流れどおりに組み立ててください。"
+          "まず A を仮定します。`hA.mp ha : ¬B`。",
+          "B でないので `hB.mpr` から `¬¬C`、つまり C が従います（`hB.mpr hnc` の形で使います）。",
+          "C から `hC.mp` で `¬A`。A を仮定していたので矛盾。この筋道を `let` で順に名前付けします（解答例はその1つ）。"
         ],
         "en": [
-          "First show `¬A`. Assuming `A`, `hA` gives `¬B`.",
-          "From `¬B` get `¬¬C`, and from that `¬¬¬A`; unwrapping triple negation returns `¬A`.",
-          "The answer is a term built from nested `let`s; assemble it following the hints."
+          "Assume A first: `hA.mp ha : ¬B`.",
+          "From `¬B`, `hB.mpr` gives `¬¬C`, i.e. C (used in the shape `hB.mpr hnc`).",
+          "From C, `hC.mp` gives `¬A`, contradicting the assumption on A. Chain these with `let`; the sample solution is one such chain."
         ]
       }
     },

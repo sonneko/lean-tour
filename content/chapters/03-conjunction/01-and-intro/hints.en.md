@@ -1,9 +1,9 @@
-The answer is a pair.
+The material is a proof of P (`hp`) and a proof of Q (`hq`); both are at hand.
 
 ---
 
-`And.intro` takes two proofs.
+A pair is written with `⟨…, …⟩`.
 
 ---
 
-`And.intro hp hq`.
+`⟨hp, hq⟩` (`And.intro hp hq` is the same).

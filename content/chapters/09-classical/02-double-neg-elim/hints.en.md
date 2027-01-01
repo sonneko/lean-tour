@@ -1,8 +1,8 @@
-The answer is a function of `h`; split with `Classical.em P`.
+Split with `Classical.em P` into P and ¬P.
 
 ---
 
-In the ¬P case, `False.elim (h hnp)`.
+P case: return `hp`. ¬P case: give `hnp` to `h : ¬¬P` for `False`, then anything follows.
 
 ---
 

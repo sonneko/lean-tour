@@ -1,8 +1,8 @@
-The answer has the shape `fun f hp hq => ...`.
+Receive with `fun f hp hq => …`.
 
 ---
 
-The body is `f ⟨hp, hq⟩`.
+What `f` needs is `⟨hp, hq⟩`.
 
 ---
 

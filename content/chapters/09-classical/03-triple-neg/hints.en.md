@@ -1,9 +1,9 @@
-The answer is a function of two arguments.
+What can you hand to `h : ¬¬¬P` to get `False`?
 
 ---
 
-Inside, build ¬¬P as `fun hnp => hnp hp`.
+`fun hnp => hnp hp` is a proof of `¬P`.
 
 ---
 
-`fun h hp => h (fun hnp => hnp hp)` — with no axioms.
+`fun h hp => h (fun hnp => hnp hp)`.

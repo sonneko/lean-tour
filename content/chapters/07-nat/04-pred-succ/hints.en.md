@@ -1,4 +1,4 @@
-Compute the left side by definition.
+Unfold the left side once.
 
 ---
 

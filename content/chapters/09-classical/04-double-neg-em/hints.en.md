@@ -1,8 +1,8 @@
-The answer is a function of `h`; hand `h` a proof of the right side.
+Take `h : ¬(P ∨ ¬P)` and build a contradiction.
 
 ---
 
-That proof is: given P, hand `h` the left side.
+Build `¬P` as `fun hp => h (Or.inl hp)`, then feed it to `h` as `Or.inr`.
 
 ---
 

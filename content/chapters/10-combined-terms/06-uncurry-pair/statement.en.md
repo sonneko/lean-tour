@@ -1,3 +1,1 @@
-Prove `(P ∧ Q → R) → P → Q → R` — the previous problem reversed.
-
-Pair the two components and pass them on.
+The reverse of the previous problem: `(P ∧ Q → R) → P → Q → R`. The function wants a pair, so pair the two pieces up and pass it.

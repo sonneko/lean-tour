@@ -1,9 +1,9 @@
-Build a pair for the equivalence.
+Left to right: `⟨fun hp => h (Or.inl hp), fun hq => h (Or.inr hq)⟩`.
 
 ---
 
-Forward: wrap each component and feed it in.
+Right to left: `match hor with | .inl hp => h.1 hp | .inr hq => h.2 hq`.
 
 ---
 
-Backward: take the disjunction apart with `match`.
+`⟨fun h => ⟨fun hp => h (Or.inl hp), fun hq => h (Or.inr hq)⟩, fun h hor => match hor with | .inl hp => h.1 hp | .inr hq => h.2 hq⟩`.

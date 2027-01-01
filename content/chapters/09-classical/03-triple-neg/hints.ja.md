@@ -1,9 +1,9 @@
-答えは2つの引数の関数です。
+`h : ¬¬¬P` に何を渡せば `False` になりますか。
 
 ---
 
-内側は `fun hnp => hnp hp` で ¬¬P を作ります。
+`fun hnp => hnp hp` は `¬P` の証明です。
 
 ---
 
-`fun h hp => h (fun hnp => hnp hp)` です。公理なしで証明できます。
+`fun h hp => h (fun hnp => hnp hp)` です。

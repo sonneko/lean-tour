@@ -1,3 +1,3 @@
-Prove `(0 : Nat) = 1 → P`. The premise is false, and from falsehood anything follows.
+Prove `(0 : Nat) = 1 → P`. The premise is impossible, so the implication is true (“false implies anything”).
 
-`Nat.noConfusion h` takes the impossible equation `0 = 1` and produces a value of any type; here, of type `P`.
+The proof is a function: given a proof of `0 = 1`, produce P. `Nat.noConfusion h` extracts a value of any type from an impossible equation.

@@ -1,4 +1,4 @@
-Compute the left side one step by definition.
+Step the left side once with the definition of `*`.
 
 ---
 

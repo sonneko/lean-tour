@@ -1,8 +1,8 @@
-The answer is a pair.
+From `h : ¬¬(P ∧ Q)` build `¬¬P`: `fun hnP => h (fun hpq => hnP hpq.1)`.
 
 ---
 
-The first component takes ¬P, builds a refutation of the conjunction, and hands it to `h`.
+`¬¬Q` has the same shape with `hpq.2`.
 
 ---
 

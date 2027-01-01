@@ -1,9 +1,9 @@
-排中律 `Classical.em P` で場合分けします。
+左から右: `Classical.em P` で分け、P なら `Or.inr (h hp)`、P でないなら `Or.inl hnp`。
 
 ---
 
-`P` が真なら右の枝、`¬P` なら左の枝です。
+右から左: `¬P` なら前提が偽、`Q` ならそのまま。
 
 ---
 
-逆向きは論理和の分解です。解答は同値を表すペアです。
+`⟨fun h => match Classical.em P with | .inl hp => Or.inr (h hp) | .inr hnp => Or.inl hnp, fun h => match h with | .inl hnp => fun hp => False.elim (hnp hp) | .inr hq => fun _ => hq⟩` です。

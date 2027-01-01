@@ -1,9 +1,9 @@
-`propext` is the axiom `(a ↔ b) → a = b`.
+Give `propext` a proof of `P ↔ True`.
 
 ---
 
-Build the equivalence `(P ↔ P) ↔ True`.
+`⟨fun _ => True.intro, fun _ => ⟨id, id⟩⟩` proves `P ↔ True`.
 
 ---
 
-`propext ⟨fun _ => True.intro, fun _ => ⟨id, id⟩⟩` です。
+`propext ⟨fun _ => True.intro, fun _ => ⟨id, id⟩⟩`.

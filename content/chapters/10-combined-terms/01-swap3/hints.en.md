@@ -1,8 +1,8 @@
-The answer has the shape `fun h z y x => ...`.
+Receive as `fun h z y x => …`.
 
 ---
 
-The body is `h x y z`.
+`h` wants x, y, z in that order.
 
 ---
 

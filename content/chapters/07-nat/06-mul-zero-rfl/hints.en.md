@@ -1,4 +1,4 @@
-Compute the left side by definition.
+Apply the definition of `*` to the left side.
 
 ---
 

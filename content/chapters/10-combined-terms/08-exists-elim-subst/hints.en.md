@@ -1,8 +1,8 @@
-Unpack with `match` into `⟨x, hx, hxa⟩`.
+From `h` take `x`, `hx : P x` and `hxa : x = a`.
 
 ---
 
-Transport with `hxa ▸ hx`.
+`hxa` rewrites the type of `hx` to `P a`.
 
 ---
 

@@ -1,8 +1,8 @@
-The answer has the shape `fun h y => ...`.
+Take the witness `x` and “R x y for all y” out of `h`.
 
 ---
 
-Unpack `h` and build `⟨x, hx y⟩`.
+For the received `y`, the same `x` is the witness.
 
 ---
 

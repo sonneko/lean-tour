@@ -1,9 +1,9 @@
-`h.2` で場合分けします。
+`h.1 : P` は共通、`h.2 : Q ∨ R` で場合分けします。
 
 ---
 
-`h.1` は両側で使えます。
+`Q` なら `Or.inl ⟨h.1, hq⟩`、`R` なら `Or.inr ⟨h.1, hr⟩`。
 
 ---
 
-`match h.2 with | .inl hb => Or.inl ⟨h.1, hb⟩ | .inr hc => Or.inr ⟨h.1, hc⟩` です。
+`match h.2 with | .inl hq => Or.inl ⟨h.1, hq⟩ | .inr hr => Or.inr ⟨h.1, hr⟩` です。

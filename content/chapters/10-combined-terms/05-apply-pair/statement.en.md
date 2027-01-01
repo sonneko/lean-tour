@@ -1,3 +1,3 @@
-Prove `(P → Q → R) → P ∧ Q → R` — chapter 2's currying with chapter 3's projections.
+Prove `(P → Q → R) → P ∧ Q → R`: the function wants P and Q separately, but the material is a pair.
 
-Take both components out of the pair and pass them on.
+Open the pair and pass the parts in order.

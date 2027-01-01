@@ -1,8 +1,8 @@
-The answer has the shape `fun hnR hp => ...` (`hpq` and `hqr` are hypotheses).
+Receive with `fun hnR hp => …`.
 
 ---
 
-The body is `hnR (hqr (hpq hp))`.
+`hqr (hpq hp)` is a proof of R; give it to `hnR`.
 
 ---
 

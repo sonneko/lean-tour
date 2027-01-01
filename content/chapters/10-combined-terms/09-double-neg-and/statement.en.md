@@ -1,3 +1,3 @@
-Prove `¬¬(P ∧ Q) → ¬¬P ∧ ¬¬Q`, inside constructive logic.
+Prove `¬¬(P ∧ Q) → ¬¬P ∧ ¬¬Q`, constructively — no excluded middle needed.
 
-Refuting one side refutes the whole conjunction.
+To show `¬¬P`, assume `¬P` and derive a contradiction: `¬P` blocks `P ∧ Q`, clashing with `¬¬(P ∧ Q)`.

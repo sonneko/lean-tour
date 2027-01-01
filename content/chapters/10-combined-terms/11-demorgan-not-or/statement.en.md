@@ -1,3 +1,3 @@
-`¬(P ∨ Q)` and `¬P ∧ ¬Q` are equivalent: pushing a negation inside turns the disjunction into a conjunction.
+`¬(P ∨ Q)` and `¬P ∧ ¬Q` are equivalent: De Morgan's law, familiar from school algebra of logic.
 
-Left to right, feed `Or.inl` / `Or.inr` to the hypothesis and get a contradiction; right to left, take the disjunction apart with `match`.
+Left to right: build `P ∨ Q` with `Or.inl` / `Or.inr` and contradict. Right to left: split the disjunction with `match` and apply the matching negation.

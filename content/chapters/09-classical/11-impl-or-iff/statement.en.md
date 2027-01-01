@@ -1,3 +1,3 @@
-Classically, implication can be written as a disjunction: `(P → Q) ↔ (¬P ∨ Q)`.
+`(P → Q) ↔ (¬P ∨ Q)`: the school equivalence “P ⇒ Q is the same as (not P) or Q”.
 
-Left to right, case-split with the excluded middle `Classical.em P`; right to left, take the disjunction apart. The proof depends on classical axioms.
+Left to right needs the excluded middle; right to left is constructive.

@@ -1,3 +1,3 @@
-Prove `¬¬P → P`. Constructively this is impossible, but the excluded middle allows it.
+`¬¬P → P` is what **proof by contradiction** really is: “assuming not P leads to a contradiction, so P”. Using it makes some statements provable that otherwise are not.
 
-Split with `Classical.em P`: if P holds, return it; if ¬P holds, derive a contradiction with `h`.
+Extracting `P` from `¬¬P` needs the excluded middle. Split with `Classical.em P`: if P, done; if not P, clash with `¬¬P`.

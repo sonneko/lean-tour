@@ -7,7 +7,7 @@ leanEnvironment: "core-init-v1"
 title:
   ja: "連言の分配（逆向き）"
   en: "Distributing conjunction over disjunction"
-trustedDeclaration: "theorem goal_distrib_and_or (A B C : Prop) (h : A ∧ (B ∨ C)) : (A ∧ B) ∨ (A ∧ C)"
+trustedDeclaration: "theorem goal_distrib_and_or (P Q R : Prop) (h : P ∧ (Q ∨ R)) : (P ∧ Q) ∨ (P ∧ R)"
 starter: "?_"
 policy:
   forbiddenConstants: []
@@ -15,4 +15,4 @@ policy:
   allowTactics: false
   maxHeartbeats: 200000
 solutions:
-  - "match h.2 with | .inl hb => Or.inl ⟨h.1, hb⟩ | .inr hc => Or.inr ⟨h.1, hc⟩"
+  - "match h.2 with | .inl hq => Or.inl ⟨h.1, hq⟩ | .inr hr => Or.inr ⟨h.1, hr⟩"

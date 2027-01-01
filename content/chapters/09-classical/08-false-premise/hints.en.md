@@ -1,8 +1,8 @@
-The answer is a function of `h : 0 = 1`.
+Take `h : 0 = 1` and produce P.
 
 ---
 
-`Nat.noConfusion h` returns any type.
+`Nat.noConfusion h` produces a value of any type.
 
 ---
 

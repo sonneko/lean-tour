@@ -1,8 +1,8 @@
-The answer has the shape `fun h x => ...`.
+Receive with `fun h x => …`: the disjunction and the element.
 
 ---
 
-Left case: `.inl (hf x)`; right case: `.inr (hg x)`.
+Left gives `Or.inl (hf x)`, right gives `Or.inr (hg x)`.
 
 ---
 

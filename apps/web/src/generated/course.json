@@ -4959,18 +4959,18 @@
       ],
       "folder": "chapters/09-classical/01-em-forall",
       "statement": {
-        "ja": "`∀ P : Prop, P ∨ ¬P` は「すべての命題は、成り立つか、成り立たないかのどちらか」という主張です。第1章から第8章までの構成的な論理では証明できません。\n\nこの命題は古典論理の公理として Lean に組み込まれています。証明は `Classical.em` です。この問題では3つの古典公理が許可されています。",
-        "en": "`∀ P : Prop, P ∨ ¬P` says every proposition either holds or does not. Constructive logic, as used through chapter 8, cannot prove it.\n\nIn Lean it is available as the axiom `Classical.em`. This exercise permits the three classical axioms."
+        "ja": "ここまでの章では、証明は「実際に構成する」ものでした。この章では、構成せずに**認めてしまう**公理を扱います。\n\n排中律は「どんな命題 P についても、P か P でないかのどちらかが成り立つ」という主張 `∀ P : Prop, P ∨ ¬P` です。高校数学で当たり前に使う「場合分け」の根拠ですが、証明を構成しようとすると行き詰まります。\n\nLean では `Classical.em` という公理として用意されています。この章の問題では古典論理の公理（`Classical.choice` など）を使うことが許可されています。判定結果に「依存した公理」として表示されるので、何を認めたかが分かります。",
+        "en": "So far every proof was something we **constructed**. This chapter is about axioms: statements accepted without construction.\n\nThe excluded middle says that for every proposition P, either P or not P holds: `∀ P : Prop, P ∨ ¬P`. It is the justification for the case splits used freely at school, yet no construction of it exists.\n\nLean provides it as the axiom `Classical.em`. The problems in this chapter permit the classical axioms (such as `Classical.choice`), and the verdict lists the axioms a proof depends on."
       },
       "hints": {
         "ja": [
-          "証明は公理そのものです。",
-          "`Classical.em` の型を確認します。",
+          "`Classical.em` がそのまま `∀ P, P ∨ ¬P` の型を持っています。",
+          "証明を組み立てるのではなく、公理をそのまま差し出します。",
           "`Classical.em` です。"
         ],
         "en": [
-          "The proof is the axiom itself.",
-          "Check the type of `Classical.em`.",
+          "`Classical.em` has exactly the type `∀ P, P ∨ ¬P`.",
+          "No construction: hand over the axiom itself.",
           "`Classical.em`."
         ]
       }
@@ -5011,18 +5011,18 @@
       ],
       "folder": "chapters/09-classical/02-double-neg-elim",
       "statement": {
-        "ja": "`¬¬P → P` を証明します。構成的には証明できませんが、排中律があればできます。\n\n`Classical.em P` で場合分けします。P が成り立つ場合はそれを返し、¬P の場合は `h` と矛盾します。",
-        "en": "Prove `¬¬P → P`. Constructively this is impossible, but the excluded middle allows it.\n\nSplit with `Classical.em P`: if P holds, return it; if ¬P holds, derive a contradiction with `h`."
+        "ja": "`¬¬P → P` は、高校数学の**背理法**の正体です。「P でないと仮定すると矛盾する。だから P」という推論で、これを使うと証明できない命題が出てきます。\n\n実際、`¬¬P` から `P` を取り出すには排中律が要ります。`Classical.em P` で「P か P でないか」に場合分けし、P ならそのまま、P でないなら `¬¬P` とぶつけて矛盾にします。",
+        "en": "`¬¬P → P` is what **proof by contradiction** really is: “assuming not P leads to a contradiction, so P”. Using it makes some statements provable that otherwise are not.\n\nExtracting `P` from `¬¬P` needs the excluded middle. Split with `Classical.em P`: if P, done; if not P, clash with `¬¬P`."
       },
       "hints": {
         "ja": [
-          "答えは `h` の関数です。`Classical.em P` で場合分けします。",
-          "¬P の場合は `False.elim (h hnp)` です。",
+          "`Classical.em P` で P と ¬P に場合分けします。",
+          "P の場合: そのまま `hp`。¬P の場合: `h : ¬¬P` に `hnp` を渡すと `False`、そこから何でも出せます。",
           "`fun h => match Classical.em P with | .inl hp => hp | .inr hnp => False.elim (h hnp)` です。"
         ],
         "en": [
-          "The answer is a function of `h`; split with `Classical.em P`.",
-          "In the ¬P case, `False.elim (h hnp)`.",
+          "Split with `Classical.em P` into P and ¬P.",
+          "P case: return `hp`. ¬P case: give `hnp` to `h : ¬¬P` for `False`, then anything follows.",
           "`fun h => match Classical.em P with | .inl hp => hp | .inr hnp => False.elim (h hnp)`."
         ]
       }
@@ -5053,19 +5053,19 @@
       ],
       "folder": "chapters/09-classical/03-triple-neg",
       "statement": {
-        "ja": "`¬¬¬P → ¬P` を証明します。これは古典論理ではなく、構成的な論理でも証明できます。\n\n¬P を示すには、P の証明を受け取って `False` を返せばよいだけです。",
-        "en": "Prove `¬¬¬P → ¬P`. This needs no classical axioms; constructive logic suffices.\n\nTo prove ¬P, take a proof of P and return `False`."
+        "ja": "`¬¬¬P → ¬P` は、実は**古典論理なしで**証明できます。二重否定を2つ重ねると元に戻る（`¬¬P → P`）のは古典的ですが、否定が3つだと構成的にも示せるのです。\n\n`¬P` を示すには P の証明 `hp` を受け取って矛盾を作ります。`h : ¬¬¬P` に「`¬P` の証明」を渡せば矛盾になるので、`fun hnp => hnp hp` が使えます。",
+        "en": "`¬¬¬P → ¬P` is provable **without** classical logic. Stripping a double negation (`¬¬P → P`) is classical, but with three negations a constructive proof exists.\n\nTo prove `¬P`, take a proof `hp` of P and build a contradiction: `h : ¬¬¬P` applied to a proof of `¬P` gives one."
       },
       "hints": {
         "ja": [
-          "答えは2つの引数の関数です。",
-          "内側は `fun hnp => hnp hp` で ¬¬P を作ります。",
-          "`fun h hp => h (fun hnp => hnp hp)` です。公理なしで証明できます。"
+          "`h : ¬¬¬P` に何を渡せば `False` になりますか。",
+          "`fun hnp => hnp hp` は `¬P` の証明です。",
+          "`fun h hp => h (fun hnp => hnp hp)` です。"
         ],
         "en": [
-          "The answer is a function of two arguments.",
-          "Inside, build ¬¬P as `fun hnp => hnp hp`.",
-          "`fun h hp => h (fun hnp => hnp hp)` — with no axioms."
+          "What can you hand to `h : ¬¬¬P` to get `False`?",
+          "`fun hnp => hnp hp` is a proof of `¬P`.",
+          "`fun h hp => h (fun hnp => hnp hp)`."
         ]
       }
     },
@@ -5095,18 +5095,18 @@
       ],
       "folder": "chapters/09-classical/04-double-neg-em",
       "statement": {
-        "ja": "`¬¬(P ∨ ¬P)` を証明します。形式的には排中律の二重否定ですが、これも構成的に証明できます。\n\n二重否定で包むと、証明に公理は要らなくなります。",
-        "en": "Prove `¬¬(P ∨ ¬P)`. Formally this is the excluded middle under a double negation, yet it is constructively provable.\n\nUnder double negation, no axiom is needed."
+        "ja": "意外な事実です。排中律 `P ∨ ¬P` そのものは構成的に示せませんが、「排中律ではないことはない」なら構成的に示せます。\n\nつまり `¬¬(P ∨ ¬P)` を、公理なしで証明できます。排中律の「二重否定」だけが構成的に手に入る、という面白い境目です。",
+        "en": "A surprise: the excluded middle `P ∨ ¬P` is not constructively provable, but its **double negation** is.\n\n`¬¬(P ∨ ¬P)` has a proof with no axioms at all: only a double-negated excluded middle is constructive."
       },
       "hints": {
         "ja": [
-          "答えは `h` の関数です。`h` に右側の証明を渡します。",
-          "右側の証明は「P を受け取ったら `h` に左側を渡す」関数です。",
+          "`h : ¬(P ∨ ¬P)` を受け取って矛盾を作ります。",
+          "`¬P`（つまり `fun hp => h (Or.inl hp)`）を作ると、`h` に `Or.inr` として渡せます。",
           "`fun h => h (Or.inr (fun hp => h (Or.inl hp)))` です。"
         ],
         "en": [
-          "The answer is a function of `h`; hand `h` a proof of the right side.",
-          "That proof is: given P, hand `h` the left side.",
+          "Take `h : ¬(P ∨ ¬P)` and build a contradiction.",
+          "Build `¬P` as `fun hp => h (Or.inl hp)`, then feed it to `h` as `Or.inr`.",
           "`fun h => h (Or.inr (fun hp => h (Or.inl hp)))`."
         ]
       }
@@ -5141,19 +5141,19 @@
       ],
       "folder": "chapters/09-classical/05-peirce",
       "statement": {
-        "ja": "`((P → Q) → P) → P` をピアースの法則といいます。構成的には証明できません。\n\n`Classical.em P` で場合分けします。¬P の場合は `P → Q` が作れるので、仮定 `h` に渡します。",
-        "en": "`((P → Q) → P) → P` is Peirce's law. It is not constructively provable.\n\nSplit with `Classical.em P`. Under ¬P, a proof of `P → Q` can be built and fed to `h`."
+        "ja": "ピアースの法則 `((P → Q) → P) → P` は一見変わった形ですが、「P か P でないか」で場合分けすると古典論理で証明できます。実はこれも排中律と同値なほど強い原理です。\n\nP ならそのまま。P でないなら、`(P → Q) → P` に「P から矛盾を作る関数」を渡すと P が出て、矛盾します。",
+        "en": "Peirce's law `((P → Q) → P) → P` looks odd, but a case split on “P or not P” proves it classically; it is in fact as strong as the excluded middle.\n\nIf P, done. If not P, hand `(P → Q) → P` the function “from P to contradiction”, get P, and clash."
       },
       "hints": {
         "ja": [
-          "答えは `h` の関数です。`Classical.em P` で場合分けします。",
-          "¬P の場合は `fun hp => False.elim (hnp hp)` で `P → Q` を作ります。",
-          "`fun h => match Classical.em P with | .inl hp => hp | .inr hnp => h (fun hp => False.elim (hnp hp))` です。"
+          "`Classical.em P` で場合分けします。",
+          "P の場合: `hp`。P でない場合: `h` に `fun hp => False.elim (hnp hp)` を渡すと P が得られ、`hnp` と矛盾。",
+          "`fun h => match Classical.em P with | .inl hp => hp | .inr hnp => False.elim (hnp (h (fun hp => False.elim (hnp hp))))` です。"
         ],
         "en": [
-          "The answer is a function of `h`; split with `Classical.em P`.",
-          "Under ¬P, build `P → Q` as `fun hp => False.elim (hnp hp)`.",
-          "`fun h => match Classical.em P with | .inl hp => hp | .inr hnp => h (fun hp => False.elim (hnp hp))`."
+          "Split with `Classical.em P`.",
+          "P case: `hp`. Not-P case: give `h` the function `fun hp => False.elim (hnp hp)`, obtain P, contradict `hnp`.",
+          "`fun h => match Classical.em P with | .inl hp => hp | .inr hnp => False.elim (hnp (h (fun hp => False.elim (hnp hp))))`."
         ]
       }
     },
@@ -5187,18 +5187,18 @@
       ],
       "folder": "chapters/09-classical/06-impl-or",
       "statement": {
-        "ja": "`(P → Q) ∨ (Q → P)` を証明します。古典論理では成り立ちますが、どちらが成り立つかは場合分けなしには決められません。\n\n`Classical.em P` と `Classical.em Q` で場合分けします。",
-        "en": "Prove `(P → Q) ∨ (Q → P)`. Classically true, but undecidable without a case split.\n\nSplit with `Classical.em P` and `Classical.em Q`."
+        "ja": "`(P → Q) ∨ (Q → P)` は「P なら Q」か「Q なら P」のどちらかが必ず成り立つ、という主張です。日常感覚ではどちらも成り立たない例がありそうですが、古典論理では真になります（排中律から）。\n\nP か P でないかで場合分けし、P でないなら `P → Q` が作れます（前提が偽なので何でも真）。P なら、次に Q か Q でないかで分けます。",
+        "en": "`(P → Q) ∨ (Q → P)`: one of the two implications always holds. Everyday intuition suggests a counterexample, but classically it is true, thanks to the excluded middle.\n\nSplit on P. If not P, `P → Q` holds (false premise). If P, split on Q."
       },
       "hints": {
         "ja": [
-          "P と Q の両方で場合分けします（4通り）。",
-          "P が成り立てば、Q の成否で左か右かを選びます。¬P なら左は空虚に証明できます。",
+          "まず `Classical.em P`。P でない側は `Or.inl (fun hp => …)` で `P → Q` を作れます。",
+          "P の側は `Classical.em Q` で分けます。Q なら `P → Q`、Q でないなら `Q → P`。",
           "`match Classical.em P with | .inr hnp => Or.inl (fun hp => False.elim (hnp hp)) | .inl hp => match Classical.em Q with | .inl hq => Or.inl (fun _ => hq) | .inr _ => Or.inr (fun _ => hp)` です。"
         ],
         "en": [
-          "Split on both P and Q (four cases).",
-          "If P holds, Q's truth decides left or right. If ¬P, the left implication is vacuous.",
+          "Start with `Classical.em P`. The not-P branch builds `P → Q` as `Or.inl (fun hp => …)`.",
+          "The P branch splits with `Classical.em Q`: Q gives `P → Q`, not Q gives `Q → P`.",
           "`match Classical.em P with | .inr hnp => Or.inl (fun hp => False.elim (hnp hp)) | .inl hp => match Classical.em Q with | .inl hq => Or.inl (fun _ => hq) | .inr _ => Or.inr (fun _ => hp)`."
         ]
       }
@@ -5231,19 +5231,19 @@
       ],
       "folder": "chapters/09-classical/07-propext-eq",
       "statement": {
-        "ja": "`(P ↔ P) = True` を証明します。命題の等号は `propext` 公理で得られます。\n\nこの問題で許可される公理は `propext` だけです。証明は `propext` に同値の証明を渡す形になります。",
-        "en": "Prove `(P ↔ P) = True`. Equality of propositions comes from the `propext` axiom.\n\nOnly `propext` is permitted here; the proof hands an equivalence proof to `propext`."
+        "ja": "命題どうしの等号 `(P ↔ P) = True` を示します。同値な命題は等しい、という原理（命題外延性）を使います。\n\n`propext` は「`P ↔ Q` なら `P = Q`」という公理です。ここでは `P ↔ P` と `True` の同値を渡します。判定結果に `propext` が依存公理として出ます。",
+        "en": "Show `(P ↔ P) = True`: equivalent propositions are equal, the principle called propositional extensionality.\n\n`propext` is the axiom “`P ↔ Q` implies `P = Q`”; give it the equivalence between `P` and `True`. The verdict will list `propext` as a dependency."
       },
       "hints": {
         "ja": [
-          "`propext` は `(a ↔ b) → a = b` という公理です。",
-          "同値 `(P ↔ P) ↔ True` を作ります。",
+          "`propext` に `P ↔ True` の証明を渡します。",
+          "`⟨fun _ => True.intro, fun _ => ⟨id, id⟩⟩` が `P ↔ True` の証明です。",
           "`propext ⟨fun _ => True.intro, fun _ => ⟨id, id⟩⟩` です。"
         ],
         "en": [
-          "`propext` is the axiom `(a ↔ b) → a = b`.",
-          "Build the equivalence `(P ↔ P) ↔ True`.",
-          "`propext ⟨fun _ => True.intro, fun _ => ⟨id, id⟩⟩` です。"
+          "Give `propext` a proof of `P ↔ True`.",
+          "`⟨fun _ => True.intro, fun _ => ⟨id, id⟩⟩` proves `P ↔ True`.",
+          "`propext ⟨fun _ => True.intro, fun _ => ⟨id, id⟩⟩`."
         ]
       }
     },
@@ -5273,18 +5273,18 @@
       ],
       "folder": "chapters/09-classical/08-false-premise",
       "statement": {
-        "ja": "`(0 : Nat) = 1 → P` を証明します。前提は偽ですが、偽からは任意の命題が導けます。\n\n`Nat.noConfusion h` は、成り立ちえない等式 `0 = 1` から任意の型の値を取り出します。ここでは求める型 `P` の値になります。",
-        "en": "Prove `(0 : Nat) = 1 → P`. The premise is false, and from falsehood anything follows.\n\n`Nat.noConfusion h` takes the impossible equation `0 = 1` and produces a value of any type; here, of type `P`."
+        "ja": "`(0 : Nat) = 1 → P` を証明します。前提が成り立ちえないので、この含意は真です（高校数学の「偽 ⇒ 何でも」）。\n\n証明は「`0 = 1` の証明を受け取ったら P を作る関数」です。`Nat.noConfusion h` は、成り立ちえない等式から任意の型の値を取り出します。",
+        "en": "Prove `(0 : Nat) = 1 → P`. The premise is impossible, so the implication is true (“false implies anything”).\n\nThe proof is a function: given a proof of `0 = 1`, produce P. `Nat.noConfusion h` extracts a value of any type from an impossible equation."
       },
       "hints": {
         "ja": [
-          "答えは関数です。`h : 0 = 1` を受け取ります。",
-          "`Nat.noConfusion h` はどんな型でも返せます。",
+          "`h : 0 = 1` を受け取って P を作ります。",
+          "`Nat.noConfusion h` はどんな型の値でも作れます。",
           "`fun h => Nat.noConfusion h` です。"
         ],
         "en": [
-          "The answer is a function of `h : 0 = 1`.",
-          "`Nat.noConfusion h` returns any type.",
+          "Take `h : 0 = 1` and produce P.",
+          "`Nat.noConfusion h` produces a value of any type.",
           "`fun h => Nat.noConfusion h`."
         ]
       }
@@ -5319,19 +5319,19 @@
       ],
       "folder": "chapters/09-classical/10-exists-or-not",
       "statement": {
-        "ja": "`(∃ x, P x) ∨ ¬(∃ x, P x)` を証明します。存在についての排中律です。\n\n`Classical.em` をそのまま適用します。",
-        "en": "Prove `(∃ x, P x) ∨ ¬(∃ x, P x)` — excluded middle for existence.\n\nApply `Classical.em` directly."
+        "ja": "`(∃ x, P x) ∨ ¬(∃ x, P x)` は「条件 P を満たす x があるか、ないか」の排中律です。自然数の範囲で「あるかどうか」を判定するのは一般には計算で決まらないので、これも公理が要ります。\n\n`Classical.em` はどんな命題にも使えるので、ここでもそのまま使えます。",
+        "en": "`(∃ x, P x) ∨ ¬(∃ x, P x)`: excluded middle for “does some x satisfy P?”. Deciding that by computation is not possible in general, so an axiom is needed.\n\n`Classical.em` applies to any proposition, including this one."
       },
       "hints": {
         "ja": [
-          "証明は公理の適用です。",
-          "`Classical.em _` の型を確認します。",
-          "`Classical.em _` です。"
+          "`∃ x, P x` も命題なので、排中律の対象になります。",
+          "`Classical.em` をその命題に適用します。",
+          "`Classical.em _` で足ります。"
         ],
         "en": [
-          "The proof is an application of the axiom.",
-          "Check the type of `Classical.em _`.",
-          "`Classical.em _`."
+          "`∃ x, P x` is a proposition, so the excluded middle applies.",
+          "Apply `Classical.em` to it.",
+          "`Classical.em _` is enough."
         ]
       }
     },
@@ -5365,19 +5365,19 @@
       ],
       "folder": "chapters/09-classical/11-impl-or-iff",
       "statement": {
-        "ja": "古典論理では、含意は論理和で表せます：`(P → Q) ↔ (¬P ∨ Q)`。\n\n左から右へは排中律 `Classical.em P` で場合分けし、右から左へは論理和を分解します。証明は古典公理に依存します。",
-        "en": "Classically, implication can be written as a disjunction: `(P → Q) ↔ (¬P ∨ Q)`.\n\nLeft to right, case-split with the excluded middle `Classical.em P`; right to left, take the disjunction apart. The proof depends on classical axioms."
+        "ja": "`(P → Q) ↔ (¬P ∨ Q)` は、高校数学で「P ⇒ Q は『P でない、または Q』と同じ」と習うあの同値です。\n\n左から右へは排中律が要ります（P か P でないかで分ける）。右から左へは構成的に示せます。",
+        "en": "`(P → Q) ↔ (¬P ∨ Q)`: the school equivalence “P ⇒ Q is the same as (not P) or Q”.\n\nLeft to right needs the excluded middle; right to left is constructive."
       },
       "hints": {
         "ja": [
-          "排中律 `Classical.em P` で場合分けします。",
-          "`P` が真なら右の枝、`¬P` なら左の枝です。",
-          "逆向きは論理和の分解です。解答は同値を表すペアです。"
+          "左から右: `Classical.em P` で分け、P なら `Or.inr (h hp)`、P でないなら `Or.inl hnp`。",
+          "右から左: `¬P` なら前提が偽、`Q` ならそのまま。",
+          "`⟨fun h => match Classical.em P with | .inl hp => Or.inr (h hp) | .inr hnp => Or.inl hnp, fun h => match h with | .inl hnp => fun hp => False.elim (hnp hp) | .inr hq => fun _ => hq⟩` です。"
         ],
         "en": [
-          "Case-split with `Classical.em P`.",
-          "If `P` holds take the right branch; if `¬P`, the left.",
-          "The backward direction takes the disjunction apart; the answer is one pair."
+          "Left to right: split with `Classical.em P`; P gives `Or.inr (h hp)`, not-P gives `Or.inl hnp`.",
+          "Right to left: `¬P` makes the premise false, `Q` gives it directly.",
+          "`⟨fun h => match Classical.em P with | .inl hp => Or.inr (h hp) | .inr hnp => Or.inl hnp, fun h => match h with | .inl hnp => fun hp => False.elim (hnp hp) | .inr hq => fun _ => hq⟩`."
         ]
       }
     },
@@ -5407,18 +5407,18 @@
       ],
       "folder": "chapters/10-combined-terms/01-swap3",
       "statement": {
-        "ja": "`∀ x y z, R x y z` から `∀ z y x, R x y z` を作ります。第5章の2変数版の組合せです。\n\n受け取る順序を変えて、渡すときは元の順序に戻します。",
-        "en": "Build `∀ z y x, R x y z` from `∀ x y z, R x y z` — chapter 5's swap, with three variables.\n\nRetake the arguments in the new order; pass them on in the original order."
+        "ja": "2変数の順序の入れ替え（第5章）を3変数にします。`∀ x y z, R x y z` から `∀ z y x, R x y z` を作ります。\n\n受け取る順序は z、y、x。渡すときは元の x、y、z に戻します。変数の名前と順序を混同しないのがこの問題の山場です。",
+        "en": "Chapter 5's swapping of two variables, now with three: from `∀ x y z, R x y z` build `∀ z y x, R x y z`.\n\nArguments arrive as z, y, x; pass them back in the original order x, y, z. Keeping names and order apart is the point."
       },
       "hints": {
         "ja": [
-          "答えは `fun h z y x => ...` の形です。",
-          "内側は `h x y z` です。",
+          "`fun h z y x => …` の形で受け取ります。",
+          "`h` は x、y、z の順で欲しがります。",
           "`fun h z y x => h x y z` です。"
         ],
         "en": [
-          "The answer has the shape `fun h z y x => ...`.",
-          "The body is `h x y z`.",
+          "Receive as `fun h z y x => …`.",
+          "`h` wants x, y, z in that order.",
           "`fun h z y x => h x y z`."
         ]
       }
@@ -5449,18 +5449,18 @@
       ],
       "folder": "chapters/10-combined-terms/02-forall-exists-move",
       "statement": {
-        "ja": "`(∃ x, ∀ y, R x y) → ∀ y, ∃ x, R x y` を証明します。証拠はそのまま使えます。\n\nこの向きは成り立ちます。逆向きは成り立ちません（証拠が y ごとに変わってしまうため）。",
-        "en": "Prove `(∃ x, ∀ y, R x y) → ∀ y, ∃ x, R x y`. The same witness works for every y.\n\nThis direction holds; the converse does not, because the witness may depend on y."
+        "ja": "`(∃ x, ∀ y, R x y) → ∀ y, ∃ x, R x y` を証明します。「すべての y について成り立つ x が存在する」から「各 y について、その y で成り立つ x が存在する」を導きます。\n\n逆向きは成り立ちません（x が y ごとに変わってよいのに対し、元の主張は1つの x がすべての y を担当する）。この向きだけが正しいことを確認してください。",
+        "en": "Prove `(∃ x, ∀ y, R x y) → ∀ y, ∃ x, R x y`: from “some x works for every y” to “for each y some x works”.\n\nThe converse fails — the x may depend on y in the conclusion, while the hypothesis needs one x for all y. Only this direction is valid."
       },
       "hints": {
         "ja": [
-          "答えは `fun h y => ...` の形です。",
-          "`h` を分解して `⟨x, hx y⟩` とします。",
+          "`h` から証拠 `x` と「すべての y で R x y」を取り出します。",
+          "受け取った `y` に対して、同じ `x` を証拠に使えます。",
           "`fun h y => match h with | ⟨x, hx⟩ => ⟨x, hx y⟩` です。"
         ],
         "en": [
-          "The answer has the shape `fun h y => ...`.",
-          "Unpack `h` and build `⟨x, hx y⟩`.",
+          "Take the witness `x` and “R x y for all y” out of `h`.",
+          "For the received `y`, the same `x` is the witness.",
           "`fun h y => match h with | ⟨x, hx⟩ => ⟨x, hx y⟩`."
         ]
       }
@@ -5491,18 +5491,18 @@
       ],
       "folder": "chapters/10-combined-terms/03-exists-and-split",
       "statement": {
-        "ja": "`(∃ x, P x ∧ Q x) → (∃ x, P x) ∧ (∃ x, Q x)` を証明します。証拠は両方で同じです。\n\n1つの証拠を2つの存在に包み直します。",
-        "en": "Prove `(∃ x, P x ∧ Q x) → (∃ x, P x) ∧ (∃ x, Q x)`. The witness is the same on both sides.\n\nRewrap one witness into two existentials."
+        "ja": "`∃ x, P x ∧ Q x` から `(∃ x, P x) ∧ (∃ x, Q x)` を作ります。「両方を満たす x がある」なら「P を満たす x がある」し「Q を満たす x がある」。\n\n逆向きは成り立ちません（P を満たす x と Q を満たす x が別々でもよいため）。証拠は同じ x を使い回せます。",
+        "en": "From `∃ x, P x ∧ Q x` build `(∃ x, P x) ∧ (∃ x, Q x)`: one x satisfying both gives an x for P and an x for Q.\n\nThe converse fails (the two witnesses may differ). Here the same x is reused."
       },
       "hints": {
         "ja": [
-          "答えは関数で、`match` を使います。",
-          "`⟨x, hpx, hqx⟩` から両方を作ります。",
+          "`h` から証拠 `x` と、`P x` と `Q x` の証明を取り出します。",
+          "同じ `x` を使って2つの存在を別々に作ります。",
           "`fun h => match h with | ⟨x, hpx, hqx⟩ => ⟨⟨x, hpx⟩, ⟨x, hqx⟩⟩` です。"
         ],
         "en": [
-          "The answer is a function using `match`.",
-          "Build both from `⟨x, hpx, hqx⟩`.",
+          "Take the witness `x` and the proofs of `P x`, `Q x` out of `h`.",
+          "Reuse the same `x` for both existentials.",
           "`fun h => match h with | ⟨x, hpx, hqx⟩ => ⟨⟨x, hpx⟩, ⟨x, hqx⟩⟩`."
         ]
       }
@@ -5534,18 +5534,18 @@
       ],
       "folder": "chapters/10-combined-terms/04-use-the-lemma",
       "statement": {
-        "ja": "仮定 `key : P → Q`（補題）と `h : P ∧ R` から `Q ∧ R` を作ります。\n\n補題は命題の間に橋を架けます。左の成分だけ変換します。",
-        "en": "From the hypothesis `key : P → Q` (the lemma) and `h : P ∧ R`, build `Q ∧ R`.\n\nThe lemma bridges between propositions; convert only the left component."
+        "ja": "`key : P → Q`（補題）と `h : P ∧ R` から `Q ∧ R` を作ります。左の成分だけ補題で変換し、右はそのまま使います。\n\n第3章の「かつ」の扱いと、第2章の関数適用の合わせ技です。",
+        "en": "With a lemma `key : P → Q` and `h : P ∧ R`, build `Q ∧ R`: convert the left component, keep the right.\n\nChapter 3's pairs combined with chapter 2's application."
       },
       "hints": {
         "ja": [
-          "欲しいペアの右は `h.2` です。",
-          "左は `key h.1` です。",
+          "`h.1 : P` と `h.2 : R` を取り出します。",
+          "左は `key h.1` で Q に。右はそのまま。",
           "`⟨key h.1, h.2⟩` です。"
         ],
         "en": [
-          "The right side of the pair is `h.2`.",
-          "The left is `key h.1`.",
+          "Take out `h.1 : P` and `h.2 : R`.",
+          "The left becomes `key h.1`; the right stays.",
           "`⟨key h.1, h.2⟩`."
         ]
       }
@@ -5576,18 +5576,18 @@
       ],
       "folder": "chapters/10-combined-terms/05-apply-pair",
       "statement": {
-        "ja": "`(P → Q → R) → P ∧ Q → R` を証明します。第2章のカリー化と第3章の射影の組合せです。\n\nペアから2つの成分を取り出して渡します。",
-        "en": "Prove `(P → Q → R) → P ∧ Q → R` — chapter 2's currying with chapter 3's projections.\n\nTake both components out of the pair and pass them on."
+        "ja": "`(P → Q → R) → P ∧ Q → R` を証明します。関数は P と Q を別々に欲しがりますが、手元には「P かつ Q」という組があります。\n\n組をほどいて、順番に渡します。第2章の関数適用と第3章の成分取り出しの合わせ技です。",
+        "en": "Prove `(P → Q → R) → P ∧ Q → R`: the function wants P and Q separately, but the material is a pair.\n\nOpen the pair and pass the parts in order."
       },
       "hints": {
         "ja": [
-          "答えは `fun f h => ...` の形です。",
-          "内側は `f h.1 h.2` です。",
+          "`fun f h => …` で関数 `f` と組 `h` を受け取ります。",
+          "`f` は2つ引数を取るので、`h.1` と `h.2` を順に渡します。",
           "`fun f h => f h.1 h.2` です。"
         ],
         "en": [
-          "The answer has the shape `fun f h => ...`.",
-          "The body is `f h.1 h.2`.",
+          "Receive with `fun f h => …`.",
+          "`f` takes two arguments: pass `h.1` then `h.2`.",
           "`fun f h => f h.1 h.2`."
         ]
       }
@@ -5618,18 +5618,18 @@
       ],
       "folder": "chapters/10-combined-terms/06-uncurry-pair",
       "statement": {
-        "ja": "`(P ∧ Q → R) → P → Q → R` を証明します。前の問題の逆向きです。\n\n2つの成分をペアにして渡します。",
-        "en": "Prove `(P ∧ Q → R) → P → Q → R` — the previous problem reversed.\n\nPair the two components and pass them on."
+        "ja": "前の問題の逆向きです。`(P ∧ Q → R) → P → Q → R` を証明します。関数は組を欲しがるので、2つの材料を組にして渡します。",
+        "en": "The reverse of the previous problem: `(P ∧ Q → R) → P → Q → R`. The function wants a pair, so pair the two pieces up and pass it."
       },
       "hints": {
         "ja": [
-          "答えは `fun f hp hq => ...` の形です。",
-          "内側は `f ⟨hp, hq⟩` です。",
+          "`fun f hp hq => …` で関数と2つの材料を受け取ります。",
+          "`f` に渡すべきは `P ∧ Q` の組です。`⟨hp, hq⟩` を作ります。",
           "`fun f hp hq => f ⟨hp, hq⟩` です。"
         ],
         "en": [
-          "The answer has the shape `fun f hp hq => ...`.",
-          "The body is `f ⟨hp, hq⟩`.",
+          "Receive with `fun f hp hq => …`.",
+          "What `f` needs is `⟨hp, hq⟩`.",
           "`fun f hp hq => f ⟨hp, hq⟩`."
         ]
       }
@@ -5660,18 +5660,18 @@
       ],
       "folder": "chapters/10-combined-terms/07-or-forall-apply",
       "statement": {
-        "ja": "`((∀ x, P x) ∨ (∀ x, Q x)) → ∀ x, P x ∨ Q x` を証明します。\n\nどちらの全称を選んだかで場合分けし、選んだ側をそのまま使います。",
-        "en": "Prove `((∀ x, P x) ∨ (∀ x, Q x)) → ∀ x, P x ∨ Q x`.\n\nSplit on which universal was chosen, and use that side as is."
+        "ja": "`((∀ x, P x) ∨ (∀ x, Q x)) → ∀ x, P x ∨ Q x` を証明します。「すべての x で P」か「すべての x で Q」のどちらかが成り立つなら、各 x で「P か Q」が成り立ちます。\n\nどちらの全称が来たかで場合分けし、その側をそのまま使います。逆向きは成り立ちません（x ごとに違う側が成り立ってもよいため）。",
+        "en": "Prove `((∀ x, P x) ∨ (∀ x, Q x)) → ∀ x, P x ∨ Q x`: if one of the two universal statements holds, then at each x one of the two holds.\n\nSplit on which universal arrived and use that side. The converse fails (different x may need different sides)."
       },
       "hints": {
         "ja": [
-          "答えは `fun h x => ...` の形です。",
-          "左の場合は `.inl (hf x)`、右の場合は `.inr (hg x)` です。",
+          "`fun h x => …` で場合分けの材料 `h` と、対象の `x` を受け取ります。",
+          "左なら `hf x` を `Or.inl`、右なら `hg x` を `Or.inr`。",
           "`fun h x => match h with | .inl hf => .inl (hf x) | .inr hg => .inr (hg x)` です。"
         ],
         "en": [
-          "The answer has the shape `fun h x => ...`.",
-          "Left case: `.inl (hf x)`; right case: `.inr (hg x)`.",
+          "Receive with `fun h x => …`: the disjunction and the element.",
+          "Left gives `Or.inl (hf x)`, right gives `Or.inr (hg x)`.",
           "`fun h x => match h with | .inl hf => .inl (hf x) | .inr hg => .inr (hg x)`."
         ]
       }
@@ -5702,18 +5702,18 @@
       ],
       "folder": "chapters/10-combined-terms/08-exists-elim-subst",
       "statement": {
-        "ja": "`(∃ x, P x ∧ x = a) → P a` を証明します。証拠 `x` は `a` と等しいことが分かっています。\n\n第6章の置換を使います。`hxa ▸ hx` で `hx : P x` を `P a` に運びます。",
-        "en": "Prove `(∃ x, P x ∧ x = a) → P a`. The witness `x` is known to equal `a`.\n\nUse chapter 6's substitution: `hxa ▸ hx` transports `hx : P x` to `P a`."
+        "ja": "`(∃ x, P x ∧ x = a) → P a` を証明します。「a と等しい x が条件 P を満たす」なら「a は P を満たす」。\n\n第5章の存在の分解と、第6章の置換 `▸` の合わせ技です。等式 `x = a` を使って `P x` を `P a` に運びます。",
+        "en": "Prove `(∃ x, P x ∧ x = a) → P a`: if an x equal to a satisfies P, then a satisfies P.\n\nChapter 5's unpacking of existence combined with chapter 6's rewrite `▸`: carry `P x` to `P a` along `x = a`."
       },
       "hints": {
         "ja": [
-          "`match` で `⟨x, hx, hxa⟩` に分解します。",
-          "`hxa ▸ hx` と運べます。",
+          "`h` から `x`、`hx : P x`、`hxa : x = a` を取り出します。",
+          "`hxa` で `hx` の型を `P a` に変えます。",
           "`fun h => match h with | ⟨x, hx, hxa⟩ => hxa ▸ hx` です。"
         ],
         "en": [
-          "Unpack with `match` into `⟨x, hx, hxa⟩`.",
-          "Transport with `hxa ▸ hx`.",
+          "From `h` take `x`, `hx : P x` and `hxa : x = a`.",
+          "`hxa` rewrites the type of `hx` to `P a`.",
           "`fun h => match h with | ⟨x, hx, hxa⟩ => hxa ▸ hx`."
         ]
       }
@@ -5744,18 +5744,18 @@
       ],
       "folder": "chapters/10-combined-terms/09-double-neg-and",
       "statement": {
-        "ja": "`¬¬(P ∧ Q) → ¬¬P ∧ ¬¬Q` を証明します。構成的な論理の範囲で証明できます。\n\n片方を否定すると、連言全体を否定することになります。",
-        "en": "Prove `¬¬(P ∧ Q) → ¬¬P ∧ ¬¬Q`, inside constructive logic.\n\nRefuting one side refutes the whole conjunction."
+        "ja": "`¬¬(P ∧ Q) → ¬¬P ∧ ¬¬Q` を証明します。構成的な論理の範囲で示せます（排中律は不要）。\n\n`¬¬P` を示すには「`¬P` を仮定して矛盾」を作ります。`¬P` があると `P ∧ Q` が作れないので、`¬¬(P ∧ Q)` とぶつかります。",
+        "en": "Prove `¬¬(P ∧ Q) → ¬¬P ∧ ¬¬Q`, constructively — no excluded middle needed.\n\nTo show `¬¬P`, assume `¬P` and derive a contradiction: `¬P` blocks `P ∧ Q`, clashing with `¬¬(P ∧ Q)`."
       },
       "hints": {
         "ja": [
-          "答えはペアです。",
-          "1つ目は「¬P を受け取ったら、連言の否定を作って `h` に渡す」関数です。",
+          "`h : ¬¬(P ∧ Q)` から `¬¬P` を作ります: `fun hnP => h (fun hpq => hnP hpq.1)`。",
+          "`¬¬Q` も同じ形で、`hpq.2` を使います。",
           "`fun h => ⟨fun hnP => h (fun hpq => hnP hpq.1), fun hnQ => h (fun hpq => hnQ hpq.2)⟩` です。"
         ],
         "en": [
-          "The answer is a pair.",
-          "The first component takes ¬P, builds a refutation of the conjunction, and hands it to `h`.",
+          "From `h : ¬¬(P ∧ Q)` build `¬¬P`: `fun hnP => h (fun hpq => hnP hpq.1)`.",
+          "`¬¬Q` has the same shape with `hpq.2`.",
           "`fun h => ⟨fun hnP => h (fun hpq => hnP hpq.1), fun hnQ => h (fun hpq => hnQ hpq.2)⟩`."
         ]
       }
@@ -5786,18 +5786,18 @@
       ],
       "folder": "chapters/10-combined-terms/10-contrapositive-chain",
       "statement": {
-        "ja": "`(P → Q)` と `(Q → R)` から `¬R → ¬P` を作ります。第4章の対偶の組合せです。\n\n¬P を示すには、P を前進させて R に到達し、矛盾させます。",
-        "en": "Build `¬R → ¬P` from `(P → Q)` and `(Q → R)` — chapter 4's contraposition, composed.\n\nTo refute P, push it forward to R and refute that."
+        "ja": "`P → Q` と `Q → R` から `¬R → ¬P` を作ります。対偶（第4章）を2段つなげた形です。\n\n`¬R` と `P` を仮定すると、`P → Q → R` で R が出てしまい、`¬R` と矛盾します。",
+        "en": "From `P → Q` and `Q → R` build `¬R → ¬P`: contraposition (chapter 4) chained twice.\n\nAssume `¬R` and P: the chain P → Q → R produces R, contradicting `¬R`."
       },
       "hints": {
         "ja": [
-          "答えは `fun hnR hp => ...` の形です（`hpq` と `hqr` は仮定）。",
-          "内側は `hnR (hqr (hpq hp))` です。",
+          "`fun hnR hp => …` で `¬R` と `P` を受け取ります。",
+          "`hqr (hpq hp)` が R の証明。それを `hnR` に渡します。",
           "`fun hnR hp => hnR (hqr (hpq hp))` です。"
         ],
         "en": [
-          "The answer has the shape `fun hnR hp => ...` (`hpq` and `hqr` are hypotheses).",
-          "The body is `hnR (hqr (hpq hp))`.",
+          "Receive with `fun hnR hp => …`.",
+          "`hqr (hpq hp)` is a proof of R; give it to `hnR`.",
           "`fun hnR hp => hnR (hqr (hpq hp))`."
         ]
       }
@@ -5828,19 +5828,19 @@
       ],
       "folder": "chapters/10-combined-terms/11-demorgan-not-or",
       "statement": {
-        "ja": "`¬(P ∨ Q)` と `¬P ∧ ¬Q` は同値です。否定が中へ入ると、論理和が連言に入れ替わります。\n\n左から右へは `Or.inl` / `Or.inr` で場合を作って矛盾させ、右から左へは論理和を `match` で分解します。",
-        "en": "`¬(P ∨ Q)` and `¬P ∧ ¬Q` are equivalent: pushing a negation inside turns the disjunction into a conjunction.\n\nLeft to right, feed `Or.inl` / `Or.inr` to the hypothesis and get a contradiction; right to left, take the disjunction apart with `match`."
+        "ja": "`¬(P ∨ Q)` と `¬P ∧ ¬Q` は同値です。ド・モルガンの法則で、高校数学でもおなじみの変形です。\n\n左から右へは、`Or.inl` / `Or.inr` で「P または Q」を作って矛盾させます。右から左へは、論理和を `match` で分解して、それぞれの否定を当てます。",
+        "en": "`¬(P ∨ Q)` and `¬P ∧ ¬Q` are equivalent: De Morgan's law, familiar from school algebra of logic.\n\nLeft to right: build `P ∨ Q` with `Or.inl` / `Or.inr` and contradict. Right to left: split the disjunction with `match` and apply the matching negation."
       },
       "hints": {
         "ja": [
-          "同値のペアを作ります。",
-          "左向きは各成分を包んで当てはめます。",
-          "右向きは `match` で論理和を分解します。"
+          "左から右: `⟨fun hp => h (Or.inl hp), fun hq => h (Or.inr hq)⟩`。",
+          "右から左: `match hor with | .inl hp => h.1 hp | .inr hq => h.2 hq`。",
+          "`⟨fun h => ⟨fun hp => h (Or.inl hp), fun hq => h (Or.inr hq)⟩, fun h hor => match hor with | .inl hp => h.1 hp | .inr hq => h.2 hq⟩` です。"
         ],
         "en": [
-          "Build a pair for the equivalence.",
-          "Forward: wrap each component and feed it in.",
-          "Backward: take the disjunction apart with `match`."
+          "Left to right: `⟨fun hp => h (Or.inl hp), fun hq => h (Or.inr hq)⟩`.",
+          "Right to left: `match hor with | .inl hp => h.1 hp | .inr hq => h.2 hq`.",
+          "`⟨fun h => ⟨fun hp => h (Or.inl hp), fun hq => h (Or.inr hq)⟩, fun h hor => match hor with | .inl hp => h.1 hp | .inr hq => h.2 hq⟩`."
         ]
       }
     },
@@ -5857,7 +5857,7 @@
         "ja": "連言の分配（逆向き）",
         "en": "Distributing conjunction over disjunction"
       },
-      "trustedDeclaration": "theorem goal_distrib_and_or (A B C : Prop) (h : A ∧ (B ∨ C)) : (A ∧ B) ∨ (A ∧ C)",
+      "trustedDeclaration": "theorem goal_distrib_and_or (P Q R : Prop) (h : P ∧ (Q ∨ R)) : (P ∧ Q) ∨ (P ∧ R)",
       "starter": "?_",
       "policy": {
         "forbiddenConstants": [],
@@ -5866,23 +5866,23 @@
         "maxHeartbeats": 200000
       },
       "solutions": [
-        "match h.2 with | .inl hb => Or.inl ⟨h.1, hb⟩ | .inr hc => Or.inr ⟨h.1, hc⟩"
+        "match h.2 with | .inl hq => Or.inl ⟨h.1, hq⟩ | .inr hr => Or.inr ⟨h.1, hr⟩"
       ],
       "folder": "chapters/10-combined-terms/12-distrib-and-or",
       "statement": {
-        "ja": "`A ∧ (B ∨ C)` から `(A ∧ B) ∨ (A ∧ C)` を作ります。\n\n右の成分で場合分けし、`A` を両側に付け直します。",
-        "en": "Build `(A ∧ B) ∨ (A ∧ C)` from `A ∧ (B ∨ C)`.\n\nCase-split on the right component and attach `A` on each side."
+        "ja": "`P ∧ (Q ∨ R)` から `(P ∧ Q) ∨ (P ∧ R)` を作ります。分配法則で、高校数学の展開と同じ形です。\n\n右の成分（`Q ∨ R`）で場合分けし、`P` はどちらの場合にも付け直します。",
+        "en": "From `P ∧ (Q ∨ R)` build `(P ∧ Q) ∨ (P ∧ R)`: distributivity, the expansion seen at school.\n\nSplit on the right component `Q ∨ R` and re-attach `P` in both cases."
       },
       "hints": {
         "ja": [
-          "`h.2` で場合分けします。",
-          "`h.1` は両側で使えます。",
-          "`match h.2 with | .inl hb => Or.inl ⟨h.1, hb⟩ | .inr hc => Or.inr ⟨h.1, hc⟩` です。"
+          "`h.1 : P` は共通、`h.2 : Q ∨ R` で場合分けします。",
+          "`Q` なら `Or.inl ⟨h.1, hq⟩`、`R` なら `Or.inr ⟨h.1, hr⟩`。",
+          "`match h.2 with | .inl hq => Or.inl ⟨h.1, hq⟩ | .inr hr => Or.inr ⟨h.1, hr⟩` です。"
         ],
         "en": [
-          "Case-split on `h.2`.",
-          "`h.1` works on both sides.",
-          "`match h.2 with | .inl hb => Or.inl ⟨h.1, hb⟩ | .inr hc => Or.inr ⟨h.1, hc⟩`."
+          "`h.1 : P` is shared; split on `h.2 : Q ∨ R`.",
+          "`Q` gives `Or.inl ⟨h.1, hq⟩`; `R` gives `Or.inr ⟨h.1, hr⟩`.",
+          "`match h.2 with | .inl hq => Or.inl ⟨h.1, hq⟩ | .inr hr => Or.inr ⟨h.1, hr⟩`."
         ]
       }
     }

@@ -1,19 +1,32 @@
-# Proof from Terms (lean-tour)
+# lean-tour — proving with Lean in the browser
 
-A static web app for learning formal proof: learners write **proof terms** (and, in
-chapters 7–8 only, tactic blocks), and real Lean 4
+A static web app for learning to prove mathematical statements: learners write proofs
+(as expressions, and from chapter 7 also as steps in a `by` block), and real Lean 4
 (parser, elaborator and kernel, compiled to WebAssembly) checks them **in a Web Worker on
 their own device**. No proof server, proxy or checking API exists, and proof text never
 leaves the browser. Available in Japanese and English.
 
-Current content: 10 chapters, 136 problems. Chapters 1–6 build the term view of logic and
-equality (including Bool case analysis, injectivity/surjectivity, `↔`, dependent pairs,
-heterogeneous equality and proof irrelevance, and knight/knave-style logic puzzles);
-chapter 7 (Nat and induction) introduces tactics where `Nat.rec` terms become
-unreadable (`induction`, `simp`, `omega`, `decide`) and deepens them (commutativity,
-distributivity, powers, cancellation); chapter 8 then writes the same theorems
-as terms and as tactics side by side; chapters 9–10 return to terms (classical logic and
-trust, then combined exercises).
+The course assumes **school mathematics and no programming at all**: every symbol is
+introduced where it first appears, and each problem says what the mathematical statement
+is before saying how Lean writes it.
+
+Current content: 10 chapters, 133 problems.
+
+1. propositions and proofs (what the screen shows, holes, checking);
+2. “if … then” as a function;
+3. “and” as a pair;
+4. “or”, negation and contradiction;
+5. “for all” and “there exists”;
+6. equality, rewriting and computation;
+7. the naturals and mathematical induction (`induction`, `simp`, `omega`), with one problem
+   writing the same proof as a `Nat.rec` expression for comparison;
+8. the same five theorems written as an expression and with `by`, side by side;
+9. proof by contradiction and classical axioms, and how axiom use shows up in the verdict;
+10. combined exercises pointing back at the chapter each idea came from.
+
+The path is deliberately expression-first — you can see the object a proof *is* — but no
+problem insists on it beyond the one comparison in chapter 7, and the hints always show the
+shortest route we know.
 
 ## How checking works
 
@@ -68,7 +81,7 @@ npm run dev                # the web app (Lean runtime downloads will fail until
 Native judging needs the pinned toolchain (`lean-toolchain`, Lean v4.36.0), e.g. via elan:
 
 ```sh
-npm run test:solutions     # 840 cases: every solution accepted, every negative refused
+npm run test:solutions     # 822 cases: every solution accepted, every negative refused
 ```
 
 The browser package (`apps/web/public/lean/`) is built by `lean/wasm/build.py`.

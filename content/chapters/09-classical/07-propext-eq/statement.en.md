@@ -1,3 +1,3 @@
-Prove `(P ↔ P) = True`. Equality of propositions comes from the `propext` axiom.
+Show `(P ↔ P) = True`: equivalent propositions are equal, the principle called propositional extensionality.
 
-Only `propext` is permitted here; the proof hands an equivalence proof to `propext`.
+`propext` is the axiom “`P ↔ Q` implies `P = Q`”; give it the equivalence between `P` and `True`. The verdict will list `propext` as a dependency.

@@ -1,9 +1,9 @@
-The proof is an application of the axiom.
+`∃ x, P x` is a proposition, so the excluded middle applies.
 
 ---
 
-Check the type of `Classical.em _`.
+Apply `Classical.em` to it.
 
 ---
 
-`Classical.em _`.
+`Classical.em _` is enough.

@@ -1,8 +1,8 @@
-答えは `fun hnR hp => ...` の形です（`hpq` と `hqr` は仮定）。
+`fun hnR hp => …` で `¬R` と `P` を受け取ります。
 
 ---
 
-内側は `hnR (hqr (hpq hp))` です。
+`hqr (hpq hp)` が R の証明。それを `hnR` に渡します。
 
 ---
 

@@ -1,9 +1,9 @@
-同値のペアを作ります。
+左から右: `⟨fun hp => h (Or.inl hp), fun hq => h (Or.inr hq)⟩`。
 
 ---
 
-左向きは各成分を包んで当てはめます。
+右から左: `match hor with | .inl hp => h.1 hp | .inr hq => h.2 hq`。
 
 ---
 
-右向きは `match` で論理和を分解します。
+`⟨fun h => ⟨fun hp => h (Or.inl hp), fun hq => h (Or.inr hq)⟩, fun h hor => match hor with | .inl hp => h.1 hp | .inr hq => h.2 hq⟩` です。

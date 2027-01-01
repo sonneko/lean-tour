@@ -1,3 +1,3 @@
-Prove `(∃ x, P x) ∨ ¬(∃ x, P x)` — excluded middle for existence.
+`(∃ x, P x) ∨ ¬(∃ x, P x)`: excluded middle for “does some x satisfy P?”. Deciding that by computation is not possible in general, so an axiom is needed.
 
-Apply `Classical.em` directly.
+`Classical.em` applies to any proposition, including this one.

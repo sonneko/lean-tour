@@ -1,8 +1,8 @@
-The answer has the shape `fun f h => ...`.
+Receive with `fun f h => …`.
 
 ---
 
-The body is `f h.1 h.2`.
+`f` takes two arguments: pass `h.1` then `h.2`.
 
 ---
 

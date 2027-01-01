@@ -1,9 +1,9 @@
-証明は公理の適用です。
+`∃ x, P x` も命題なので、排中律の対象になります。
 
 ---
 
-`Classical.em _` の型を確認します。
+`Classical.em` をその命題に適用します。
 
 ---
 
-`Classical.em _` です。
+`Classical.em _` で足ります。

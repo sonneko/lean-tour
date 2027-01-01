@@ -1,3 +1,3 @@
-Prove `(∃ x, ∀ y, R x y) → ∀ y, ∃ x, R x y`. The same witness works for every y.
+Prove `(∃ x, ∀ y, R x y) → ∀ y, ∃ x, R x y`: from “some x works for every y” to “for each y some x works”.
 
-This direction holds; the converse does not, because the witness may depend on y.
+The converse fails — the x may depend on y in the conclusion, while the hypothesis needs one x for all y. Only this direction is valid.

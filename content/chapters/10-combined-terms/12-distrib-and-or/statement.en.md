@@ -1,3 +1,3 @@
-Build `(A ∧ B) ∨ (A ∧ C)` from `A ∧ (B ∨ C)`.
+From `P ∧ (Q ∨ R)` build `(P ∧ Q) ∨ (P ∧ R)`: distributivity, the expansion seen at school.
 
-Case-split on the right component and attach `A` on each side.
+Split on the right component `Q ∨ R` and re-attach `P` in both cases.

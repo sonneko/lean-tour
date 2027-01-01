@@ -1,8 +1,8 @@
-Split on both P and Q (four cases).
+Start with `Classical.em P`. The not-P branch builds `P → Q` as `Or.inl (fun hp => …)`.
 
 ---
 
-If P holds, Q's truth decides left or right. If ¬P, the left implication is vacuous.
+The P branch splits with `Classical.em Q`: Q gives `P → Q`, not Q gives `Q → P`.
 
 ---
 

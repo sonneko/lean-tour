@@ -1,3 +1,3 @@
-Prove `(∃ x, P x ∧ Q x) → (∃ x, P x) ∧ (∃ x, Q x)`. The witness is the same on both sides.
+From `∃ x, P x ∧ Q x` build `(∃ x, P x) ∧ (∃ x, Q x)`: one x satisfying both gives an x for P and an x for Q.
 
-Rewrap one witness into two existentials.
+The converse fails (the two witnesses may differ). Here the same x is reused.

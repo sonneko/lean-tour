@@ -1,4 +1,4 @@
-Compute the left side one step by definition.
+Unfold the left side one step.
 
 ---
 

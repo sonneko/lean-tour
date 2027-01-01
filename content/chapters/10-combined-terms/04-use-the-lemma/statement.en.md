@@ -1,3 +1,3 @@
-From the hypothesis `key : P → Q` (the lemma) and `h : P ∧ R`, build `Q ∧ R`.
+With a lemma `key : P → Q` and `h : P ∧ R`, build `Q ∧ R`: convert the left component, keep the right.
 
-The lemma bridges between propositions; convert only the left component.
+Chapter 3's pairs combined with chapter 2's application.

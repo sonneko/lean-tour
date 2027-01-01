@@ -1,8 +1,8 @@
-The answer is a function using `match`.
+Take the witness `x` and the proofs of `P x`, `Q x` out of `h`.
 
 ---
 
-Build both from `⟨x, hpx, hqx⟩`.
+Reuse the same `x` for both existentials.
 
 ---
 

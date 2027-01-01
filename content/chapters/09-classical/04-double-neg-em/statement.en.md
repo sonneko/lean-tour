@@ -1,3 +1,3 @@
-Prove `¬¬(P ∨ ¬P)`. Formally this is the excluded middle under a double negation, yet it is constructively provable.
+A surprise: the excluded middle `P ∨ ¬P` is not constructively provable, but its **double negation** is.
 
-Under double negation, no axiom is needed.
+`¬¬(P ∨ ¬P)` has a proof with no axioms at all: only a double-negated excluded middle is constructive.

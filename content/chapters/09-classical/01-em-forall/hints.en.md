@@ -1,8 +1,8 @@
-The proof is the axiom itself.
+`Classical.em` has exactly the type `∀ P, P ∨ ¬P`.
 
 ---
 
-Check the type of `Classical.em`.
+No construction: hand over the axiom itself.
 
 ---
 

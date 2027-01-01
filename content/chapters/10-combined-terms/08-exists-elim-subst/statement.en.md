@@ -1,3 +1,3 @@
-Prove `(∃ x, P x ∧ x = a) → P a`. The witness `x` is known to equal `a`.
+Prove `(∃ x, P x ∧ x = a) → P a`: if an x equal to a satisfies P, then a satisfies P.
 
-Use chapter 6's substitution: `hxa ▸ hx` transports `hx : P x` to `P a`.
+Chapter 5's unpacking of existence combined with chapter 6's rewrite `▸`: carry `P x` to `P a` along `x = a`.

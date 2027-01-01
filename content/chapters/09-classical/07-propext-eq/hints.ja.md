@@ -1,8 +1,8 @@
-`propext` は `(a ↔ b) → a = b` という公理です。
+`propext` に `P ↔ True` の証明を渡します。
 
 ---
 
-同値 `(P ↔ P) ↔ True` を作ります。
+`⟨fun _ => True.intro, fun _ => ⟨id, id⟩⟩` が `P ↔ True` の証明です。
 
 ---
 

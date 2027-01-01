@@ -1,3 +1,5 @@
-`∀ P : Prop, P ∨ ¬P` says every proposition either holds or does not. Constructive logic, as used through chapter 8, cannot prove it.
+So far every proof was something we **constructed**. This chapter is about axioms: statements accepted without construction.
 
-In Lean it is available as the axiom `Classical.em`. This exercise permits the three classical axioms.
+The excluded middle says that for every proposition P, either P or not P holds: `∀ P : Prop, P ∨ ¬P`. It is the justification for the case splits used freely at school, yet no construction of it exists.
+
+Lean provides it as the axiom `Classical.em`. The problems in this chapter permit the classical axioms (such as `Classical.choice`), and the verdict lists the axioms a proof depends on.

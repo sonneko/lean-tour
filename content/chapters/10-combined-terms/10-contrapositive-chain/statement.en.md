@@ -1,3 +1,3 @@
-Build `¬R → ¬P` from `(P → Q)` and `(Q → R)` — chapter 4's contraposition, composed.
+From `P → Q` and `Q → R` build `¬R → ¬P`: contraposition (chapter 4) chained twice.
 
-To refute P, push it forward to R and refute that.
+Assume `¬R` and P: the chain P → Q → R produces R, contradicting `¬R`.

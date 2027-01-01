@@ -1,13 +1,9 @@
-Use `by induction n with` to place a zero case and a successor case.
+`induction n with | zero => … | succ k ih => …`.
 
 ---
 
-In the successor case `0 * succ k` is definitionally `0 * k`, so the hypothesis applies directly.
+Zero case: `0 * 0 = 0` by definition, so `rfl`.
 
 ---
 
-```lean
-by induction n with
-  | zero => rfl
-  | succ k ih => exact ih
-```
+Successor case: `0 * succ k` is `0 * k + 0`, then `0 + 0` by `ih`, then `0` by definition: `exact ih`.

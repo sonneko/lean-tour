@@ -5,8 +5,8 @@ chapter: 8
 prerequisites: ["subst-forward-term"]
 leanEnvironment: "core-init-v1"
 title:
-  ja: "等号で証明を運ぶ（タクティク）"
-  en: "Transporting a proof (tactics)"
+  ja: "等号で置き換える（`by` で書く）"
+  en: "Rewriting with an equation, with `by`"
 trustedDeclaration: "theorem goal_subst_forward_by (P : Nat → Prop) (n m : Nat) (h : n = m) (hn : P n) : P m"
 starter: "by\n  ?_"
 policy:

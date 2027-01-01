@@ -1,3 +1,3 @@
-The same theorem as the previous problem. After `intro h`, decompose the existential evidence with `cases h`.
+The same theorem with `by`. `cases h with | intro x hx => …` corresponds to the expression's `match h with | ⟨x, hx⟩ => …`.
 
-The `match` of the term version corresponds to `cases` here.
+`cases` splits on a value: it breaks pairs and existence proofs apart.

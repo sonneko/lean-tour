@@ -1,3 +1,7 @@
-The same theorem as the previous problem. Now `intro` takes the hypothesis, `cases` takes the pair apart, and `exact ⟨hq, hp⟩` builds the goal.
+The same theorem with `by`. After `by` come **steps**, called tactics.
 
-`intro` corresponds to a lambda in the term version, `cases` to `match`, and the pair in `exact` to a constructor.
+- `intro h` … when the goal is `A → B`, receive `h : A` and continue proving B (the expression's `fun h => …`)
+- `cases h with | intro hp hq => …` … split the pair `h` into its components (the expression's `match`)
+- `exact ⟨hq, hp⟩` … declare that this expression is the goal
+
+The one-line expression appears here as separate steps.

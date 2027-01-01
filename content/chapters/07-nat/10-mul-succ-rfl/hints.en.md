@@ -1,8 +1,8 @@
-Compute the left side one step.
+Compute the left side one step by definition.
 
 ---
 
-The definition is `n * succ m = n * m + n`.
+`n * succ m` is `n * m + n` by definition.
 
 ---
 

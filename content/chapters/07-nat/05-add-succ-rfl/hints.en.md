@@ -1,8 +1,8 @@
-Compute the left side one step.
+Compute the left side one step by definition.
 
 ---
 
-`Nat.add` with right argument `Nat.succ m` becomes `Nat.succ (n + m)`.
+`n + succ m` is `succ (n + m)` by definition.
 
 ---
 

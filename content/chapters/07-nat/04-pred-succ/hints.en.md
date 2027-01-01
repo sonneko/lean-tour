@@ -1,9 +1,9 @@
-Compute the left side one step.
+Compute the left side by definition.
 
 ---
 
-`Nat.pred` applied to a `Nat.succ` returns the inside.
+`pred (succ n)` is `n` by definition.
 
 ---
 
-`by rfl` (the term `rfl` works too).
+`by rfl`.

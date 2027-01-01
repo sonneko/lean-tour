@@ -1,3 +1,3 @@
-`0 ≤ n`, proved with `omega`: zero is the least natural number.
+`0 ≤ n` says 0 is not larger than any natural: 0 is the least number.
 
-The axioms are the same as in the previous problem, and the term `Nat.zero_le n` closes it too.
+`omega` handles it. Nothing is assumed about n, so a hand-written proof would induct on n; `omega` hides that.

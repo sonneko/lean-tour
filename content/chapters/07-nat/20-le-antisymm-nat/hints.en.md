@@ -1,8 +1,8 @@
-The hypotheses are linear inequalities.
+Two inequalities are at hand.
 
 ---
 
-`omega` can do it.
+`omega` handles systems of inequalities.
 
 ---
 

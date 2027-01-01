@@ -1,9 +1,9 @@
-Ask whether it closes definitionally.
+Compute the left side by definition.
 
 ---
 
-The rule `Nat.add_zero` applies directly.
+`n + 0` is `n` by definition.
 
 ---
 
-`by simp` — `rfl` is accepted too.
+`by simp` (`rfl` also works).

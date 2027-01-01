@@ -1,13 +1,9 @@
-`by induction m with` で始めます。
+`induction m with`。0 の場合: `(Nat.add_zero n).trans (Nat.zero_add n).symm`。
 
 ---
 
-後者では両辺に `Nat.succ` を付けて帰納仮定を使います。
+succ の場合: `rw [Nat.add_succ, Nat.succ_add, ih]` で書き換えます。
 
 ---
 
-```lean
-by induction m with
-  | zero => exact (Nat.add_zero n).trans (Nat.zero_add n).symm
-  | succ k ih => rw [Nat.add_succ, Nat.succ_add, ih]
-```
+この2行で閉じます（完成形はヒント3の形）。

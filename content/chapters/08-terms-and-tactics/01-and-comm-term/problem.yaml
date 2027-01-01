@@ -5,8 +5,8 @@ chapter: 8
 prerequisites: ["le-antisymm-nat"]
 leanEnvironment: "core-init-v1"
 title:
-  ja: "連言の交換律（項）"
-  en: "Commutativity of conjunction (term)"
+  ja: "連言の交換律（式で書く）"
+  en: "Commuting a conjunction, as an expression"
 trustedDeclaration: "theorem goal_and_comm (P Q : Prop) : P ∧ Q → Q ∧ P"
 starter: "fun h => ?_"
 policy:

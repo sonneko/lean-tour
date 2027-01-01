@@ -1,13 +1,9 @@
-Start with `by induction k with`.
+`induction k with`; zero case: both sides are `n * m`, so `rfl`.
 
 ---
 
-In the successor case use `Nat.add_succ`, `Nat.mul_succ` twice, the hypothesis, and associativity.
+Successor case: open both sides with `Nat.add_succ` and `Nat.mul_succ`.
 
 ---
 
-```lean
-by induction k with
-  | zero => rfl
-  | succ k ih => rw [Nat.add_succ, Nat.mul_succ, Nat.mul_succ, ih, Nat.add_assoc]
-```
+`rw [Nat.add_succ, Nat.mul_succ, Nat.mul_succ, ih, Nat.add_assoc]`.

@@ -1,8 +1,8 @@
-A linear equation in `n`, `m`, `k`, which is inside `omega`'s range.
+`omega` applies here.
 
 ---
 
-`omega` can do it.
+Cancelling `m` by hand is not needed.
 
 ---
 

@@ -1,3 +1,3 @@
-The same theorem as the previous problem. `intro` three times matches the term version `fun h y x => ...`.
+The same theorem with `by`. An expression used a function; with `by` it is just a row of `intro`s.
 
-Finish with `exact h x y`.
+`by intro h y x; exact h x y` reads “receive h, y, x, then present `h x y` as the goal”. `;` separates steps.

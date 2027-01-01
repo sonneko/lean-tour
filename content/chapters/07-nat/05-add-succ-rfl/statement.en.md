@@ -1,3 +1,3 @@
-Prove `n + Nat.succ m = Nat.succ (n + m)`. Addition steps when the second argument is a successor, so this is the definition itself.
+`n + (m+1) = (n+m) + 1` is the second equation of the definition of addition: adding “the next number” adds one more at the end.
 
-Close it with `by rfl`.
+It matches the definition, so computation closes it; the shape is used repeatedly in induction proofs.

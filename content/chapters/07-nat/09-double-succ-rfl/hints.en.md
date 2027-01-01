@@ -1,9 +1,9 @@
-Compute the right side.
+Compute both sides by definition.
 
 ---
 
-`n + 2` is `n + succ (succ 0)` and steps twice.
+`n + 2` reduces to `succ (succ n)`.
 
 ---
 
-`by rfl`.
+They agree, so `by rfl`.

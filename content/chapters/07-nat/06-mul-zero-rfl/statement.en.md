@@ -1,3 +1,3 @@
-Prove `n * 0 = 0`. Multiplication also recurses on the second argument, so here the definition is the answer.
+`n * 0 = 0` is the first equation of multiplication (`*` also recurses on its second argument, giving 0 when that is 0).
 
-Close it with `by rfl`.
+It mirrors `n + 0 = n`; computation closes it.

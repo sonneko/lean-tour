@@ -1,3 +1,3 @@
-`0 * n = 0` is not `rfl` — `n` is a variable. Split with `induction n`.
+`0 * n = 0` is in the same position as `0 + n = n`: multiplication recurses on its second argument, so an unknown n blocks computation.
 
-In the successor case `0 * succ k` is definitionally `0 * k`, so the induction hypothesis `ih` applies directly.
+Prove it by induction. In the successor case `0 * (k+1)` becomes `0 * k + 0`, and the induction hypothesis `0 * k = 0` plus `0 + 0 = 0` brings back 0.

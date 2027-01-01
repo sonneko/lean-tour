@@ -1,13 +1,9 @@
-Start with `by induction k with` (`n` and `m` stay fixed).
+Induct on k with `induction k with`.
 
 ---
 
-The successor case is `congrArg Nat.succ ih`.
+Zero case: both sides are `n + m`, so `rfl`.
 
 ---
 
-```lean
-by induction k with
-  | zero => rfl
-  | succ k ih => exact congrArg Nat.succ ih
-```
+Successor case: `congrArg Nat.succ ih` matches the “add one” on both sides.

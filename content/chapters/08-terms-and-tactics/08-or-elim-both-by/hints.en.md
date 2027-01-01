@@ -1,13 +1,9 @@
-Start with `by cases h with`.
+`cases h with` splits into left and right.
 
 ---
 
-Write the two cases as `| inl hp => ...` and `| inr hq => ...`.
+Left: `exact f hp`; right: `exact g hq`.
 
 ---
 
-```lean
-by cases h with
-  | inl hp => exact f hp
-  | inr hq => exact g hq
-```
+`by cases h with | inl hp => exact f hp | inr hq => exact g hq`.

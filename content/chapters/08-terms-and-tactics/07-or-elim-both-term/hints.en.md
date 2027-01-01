@@ -1,9 +1,9 @@
-`Or.elim` takes three arguments.
+One function expresses the case split.
 
 ---
 
-First `h`, then `f` for the left, then `g` for the right.
+Give `h`, `f`, `g` to `Or.elim`.
 
 ---
 
-`Or.elim h f g`.
+`Or.elim h f g` (`match` also works).

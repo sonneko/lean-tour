@@ -1,5 +1,3 @@
-The next problem states the same theorem; here it is written as a term. Put side by side, the two show where a term and a tactic correspond.
+Derive Q from `∃ x, P x` (as in chapter 5), written as an expression.
 
-Given `h : ∃ x, P x` and a function `f` building Q from a proof of P x, get Q.
-
-With `match`, unpack the witness and use `x` and its proof.
+An existence proof is a pair of witness and proof, so destructure it with `match` and pass the parts to `f`.

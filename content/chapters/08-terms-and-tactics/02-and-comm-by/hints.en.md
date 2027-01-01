@@ -1,14 +1,9 @@
-Start with `by intro h`.
+`intro h` receives the hypothesis.
 
 ---
 
-Decompose with `cases h with | intro hp hq => ...`.
+`cases h with | intro hp hq => …` splits it into P and Q.
 
 ---
 
-```lean
-by
-  intro h
-  cases h with
-  | intro hp hq => exact ⟨hq, hp⟩
-```
+`exact ⟨hq, hp⟩` builds the goal.

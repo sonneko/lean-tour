@@ -1,3 +1,3 @@
-The same theorem as the previous problem. `rw [← h]` rewrites the `m` in the goal back to `n`.
+The same theorem with `by`. `rw [← h]` rewrites using the equation `h` in the reverse direction, turning the goal `P m` into `P n`.
 
-Then `exact hn` finishes. The term `h ▸ hn` corresponds to rewriting here.
+`←` reverses an equation: `h : n = m` used backwards rewrites `m` to `n`.

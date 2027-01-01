@@ -1,5 +1,3 @@
-The next problem states the same theorem; here it is written as a term. Put side by side, the two show where a term and a tactic correspond.
+`∀ x y, R x y` to `∀ y x, R x y`: the theorem from chapter 5, written as an expression.
 
-Build `∀ y x, R x y` from `∀ x y, R x y`. Only the order of taking arguments differs.
-
-Retake the arguments in the new order and pass them on swapped.
+A proof of a universal statement is a function, so receive `fun h y x => …` and pass `h x y` in the original order.

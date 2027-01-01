@@ -1,3 +1,3 @@
-The same theorem as the previous problem. `cases h` splits into a left and a right case.
+The same theorem with `by`. `cases h with | inl hp => … | inr hq => …` is the case split corresponding to `match h with | .inl hp => … | .inr hq => …`.
 
-In each case `exact` the matching function `f` / `g`.
+`inl` / `inr` name the left and right cases.

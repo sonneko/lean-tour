@@ -1,8 +1,8 @@
-The answer has the shape `fun h y x => ...`.
+Arguments arrive as y, x; `h` wants x, y.
 
 ---
 
-The body is `h x y`: swap the order you pass them.
+`h` takes x first.
 
 ---
 

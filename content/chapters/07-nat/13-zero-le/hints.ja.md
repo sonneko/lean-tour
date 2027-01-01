@@ -1,9 +1,9 @@
-`omega` に任せられますか。
+`omega` に任せます。
 
 ---
 
-0 はどんな自然数以下でもあります。
+n についての仮定は要りません。
 
 ---
 
-`by omega` です。項版は `Nat.zero_le n` です。
+`by omega` です（`Nat.zero_le n` でも可）。

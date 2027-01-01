@@ -1,8 +1,8 @@
-Compute the left side one step.
+Compute the left side by definition.
 
 ---
 
-With 0 on the right, the result is 0.
+`n * 0` is `0` by definition.
 
 ---
 

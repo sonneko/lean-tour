@@ -1,13 +1,9 @@
-Start with `by induction m with`.
+`induction m with`; zero case: `(Nat.mul_zero n).trans (Nat.zero_mul n).symm`.
 
 ---
 
-In the successor case use `Nat.mul_succ`, `Nat.succ_mul`, the hypothesis, and commutativity of addition.
+Successor case: rewrite with `Nat.mul_succ`, `Nat.succ_mul`, `ih`, then `Nat.add_comm`.
 
 ---
 
-```lean
-by induction m with
-  | zero => exact (Nat.mul_zero n).trans (Nat.zero_mul n).symm
-  | succ k ih => rw [Nat.mul_succ, Nat.succ_mul, ih, Nat.add_comm]
-```
+`rw [Nat.mul_succ, Nat.succ_mul, ih, Nat.add_comm]`.

@@ -1,13 +1,9 @@
-`by cases h with` で始めます。
+`cases h with` で左右に分かれます。
 
 ---
 
-2つの場合を `| inl hp => ...`、`| inr hq => ...` と書きます。
+左なら `exact f hp`、右なら `exact g hq`。
 
 ---
 
-```lean
-by cases h with
-  | inl hp => exact f hp
-  | inr hq => exact g hq
-```
+`by cases h with | inl hp => exact f hp | inr hq => exact g hq` です。

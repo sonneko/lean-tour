@@ -1,14 +1,9 @@
-`by intro h` で始めます。
+`intro h` で仮定を取り出します。
 
 ---
 
-`cases h with | intro hp hq => ...` で分解します。
+`cases h with | intro hp hq => …` で P と Q に分けます。
 
 ---
 
-```lean
-by
-  intro h
-  cases h with
-  | intro hp hq => exact ⟨hq, hp⟩
-```
+`exact ⟨hq, hp⟩` でゴールを作ります。

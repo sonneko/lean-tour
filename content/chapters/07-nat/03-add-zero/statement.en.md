@@ -1,3 +1,3 @@
-`n + 0 = n` closes definitionally by `rfl`. Here we also meet automation: `simp` closes it using the rule `Nat.add_zero`.
+`n + 0 = n` is the definition of addition itself (`+` recurses on its second argument and returns n when it is 0), so computation decides it.
 
-Note that the proof produced by `simp` depends on the `propext` axiom (see the axioms in the verdict). The term `rfl` is accepted too.
+`by simp` is the tactic that simplifies automatically using definitions and known lemmas: the standard tool for such computations.

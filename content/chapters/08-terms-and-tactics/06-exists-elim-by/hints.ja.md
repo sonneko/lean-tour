@@ -1,14 +1,9 @@
-`by intro h` で始めます。
+`intro h` で受け取ります。
 
 ---
 
-`cases h with | intro x hx => ...` で分解します。
+`cases h with | intro x hx => …` で証拠と証明に分けます。
 
 ---
 
-```lean
-by
-  intro h
-  cases h with
-  | intro x hx => exact f x hx
-```
+`exact f x hx` です。

@@ -1,8 +1,8 @@
-`by intro h y x` takes all three at once.
+`intro h y x` receives all three at once.
 
 ---
 
-The remaining goal is `R x y`, exactly what `h` gives.
+Then `exact h x y` fills the goal.
 
 ---
 

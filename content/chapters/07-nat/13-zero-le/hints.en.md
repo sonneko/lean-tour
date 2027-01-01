@@ -1,9 +1,9 @@
-Can `omega` do it?
+Let `omega` do it.
 
 ---
 
-0 is below every natural.
+No assumption about n is needed.
 
 ---
 
-`by omega` — the term version is `Nat.zero_le n`.
+`by omega` (`Nat.zero_le n` also works).

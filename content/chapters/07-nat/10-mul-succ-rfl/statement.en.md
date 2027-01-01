@@ -1,3 +1,3 @@
-Prove `n * Nat.succ m = n * m + n`. Multiplication steps when the second argument is a successor.
+`n * (m+1) = n*m + n` is the second equation of multiplication: multiplying by “the next number” adds one more copy of n.
 
-This is the definition itself, so close it with `by rfl`.
+It matches the definition, so computation closes it; the shape recurs in induction proofs.

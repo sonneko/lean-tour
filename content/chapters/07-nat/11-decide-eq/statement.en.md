@@ -1,3 +1,3 @@
-`decide` settles decidable propositions by kernel computation. `2 + 2 = 4` is typical.
+A concrete computation like `2 + 2 = 4` can be finished by the `decide` tactic: when a goal can be decided by computation, `decide` computes and closes it.
 
-Note that `native_decide`, which compiles native code, is unavailable in the browser; it never passes.
+`rfl` also works: both use “computing gives the same value”.

@@ -1,3 +1,3 @@
-Prove `n + m + k = n + (m + k)` by induction on `k`, now written `induction k` with the goals in view.
+`n + m + k = n + (m + k)` is associativity, used freely in school algebra but needing induction from the definition.
 
-Zero case: both sides compute to `n + m`. Successor case: both sides gain one `Nat.succ`, so wrap the hypothesis in `Nat.succ`.
+Induct on `k`. For `k = 0` both sides are `n + m` by definition; in the successor case both sides gain one, so `congrArg Nat.succ ih` suffices.

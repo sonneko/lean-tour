@@ -1,9 +1,9 @@
-Can `omega` do it?
+Let `omega` do it.
 
 ---
 
-`n` is at most `n + 1`.
+No need to transform the inequality by hand.
 
 ---
 
-`by omega` — the term version is `Nat.le_succ n`.
+`by omega` (the term `Nat.le_succ n` also works).

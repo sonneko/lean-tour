@@ -1,13 +1,9 @@
-`by induction n with` で始めます。
+`induction n with` で2つの場合に。
 
 ---
 
-後者の場合は `congrArg (· + 1) ih` です。
+0 の場合: `1 * 0 = 0` は定義から。`rfl`。
 
 ---
 
-```lean
-by induction n with
-  | zero => rfl
-  | succ k ih => exact congrArg (· + 1) ih
-```
+succ の場合: `1 * succ k` は `1 * k + 1`、`ih` で `k + 1`。つまり `congrArg (· + 1) ih`。

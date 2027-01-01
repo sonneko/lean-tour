@@ -1,13 +1,9 @@
-`by induction n with` で0の場合と後者の場合を置きます。
+`induction n with | zero => … | succ k ih => …`。
 
 ---
 
-後者の場合、`0 * succ k` は `0 * k` と定義的に等しいので帰納仮定がそのまま使えます。
+0 の場合: `0 * 0 = 0` は定義から。`rfl`。
 
 ---
 
-```lean
-by induction n with
-  | zero => rfl
-  | succ k ih => exact ih
-```
+succ の場合: `0 * succ k` は `0 * k + 0`、`ih` で `0 + 0`、定義から `0`。`exact ih` で通ります。

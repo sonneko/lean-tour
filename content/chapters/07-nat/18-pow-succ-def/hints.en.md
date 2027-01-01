@@ -1,8 +1,8 @@
-Compute both sides.
+Compute the left side one step by definition.
 
 ---
 
-The definition steps once.
+`n ^ (m+1)` is `n ^ m * n` by definition.
 
 ---
 

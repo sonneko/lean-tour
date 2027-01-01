@@ -1,3 +1,3 @@
-Prove `n * m = m * n` by induction on `m`.
+`n * m = m * n`: commutativity of multiplication. Same shape as for addition, but the successor case needs distributivity (`n * (k+1) = n*k + n`) and commutativity of addition.
 
-In the successor case, unfold one step with `Nat.mul_succ` and `Nat.succ_mul`, then align the sides with the hypothesis and commutativity of addition.
+List the lemmas in `rw` so the goal approaches the target step by step.

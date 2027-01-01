@@ -1,9 +1,9 @@
-Write `by decide`.
+Both sides compute to the same number.
 
 ---
 
-The kernel computes both sides and checks equality.
+`decide` closes goals decidable by computation.
 
 ---
 
-`by decide`.
+`by decide` (`rfl` also works).

@@ -1,8 +1,8 @@
-Check the type of `congrArg P h`.
+Replace the n in `P n` by m.
 
 ---
 
-`h ▸ hn` transports a proof along the equality `h`.
+The rewrite symbol is `▸`.
 
 ---
 

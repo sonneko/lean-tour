@@ -1,3 +1,5 @@
-`n ≤ Nat.succ n`, proved with `omega`. `omega` solves goals of linear arithmetic over the naturals.
+`n ≤ Nat.succ n` says n is at most n+1: the simplest inequality.
 
-The proof `omega` builds depends on two axioms, `propext` and `Quot.sound`. The `omega` problems in this chapter permit exactly those two (they also show up in the verdict as dependencies). If you would rather add no axiom, the term `Nat.le_succ n` is also available.
+`omega` solves linear arithmetic goals (conditions built from addition and subtraction) automatically, without writing case splits or induction.
+
+Its proof uses the axioms `propext` and `Quot.sound`, which show up in the verdict as dependencies (permitted for this problem).

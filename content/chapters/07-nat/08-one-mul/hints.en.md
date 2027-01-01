@@ -1,13 +1,9 @@
-Start with `by induction n with`.
+Split with `induction n with`.
 
 ---
 
-The successor case is `congrArg (· + 1) ih`.
+Zero case: `1 * 0 = 0` by definition, so `rfl`.
 
 ---
 
-```lean
-by induction n with
-  | zero => rfl
-  | succ k ih => exact congrArg (· + 1) ih
-```
+Successor case: `1 * succ k` is `1 * k + 1`, then `k + 1` by `ih`: `congrArg (· + 1) ih`.

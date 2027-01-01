@@ -1,13 +1,9 @@
-`by induction k with` で始めます（`n` と `m` は固定）。
+`induction k with` で k について帰納法。
 
 ---
 
-後者の場合は `congrArg Nat.succ ih` です。
+0 の場合: 両辺が `n + m` になり `rfl`。
 
 ---
 
-```lean
-by induction k with
-  | zero => rfl
-  | succ k ih => exact congrArg Nat.succ ih
-```
+succ の場合: `congrArg Nat.succ ih` で、両辺の「1を足す」を揃えます。

@@ -1,3 +1,3 @@
-Prove `Nat.succ (Nat.succ n) = n + 2`. The right side computes to the left.
+`Nat.succ (Nat.succ n)` is two steps after n, and `n + 2` adds two: the same thing.
 
-Close it with `by rfl`.
+Computing both sides by definition gives the same form; `n + 2` is `n + (1+1)`, hence `(n+1)+1`.

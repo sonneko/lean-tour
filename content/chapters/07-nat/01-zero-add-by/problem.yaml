@@ -2,10 +2,10 @@ schemaVersion: 1
 id: "zero-add-by"
 contentVersion: 1
 chapter: 7
-prerequisites: ["zero-add"]
+prerequisites: []
 leanEnvironment: "core-init-v1"
 title:
-  ja: "0 を左に足す（タクティク）"
+  ja: "0 を左に足す（数学的帰納法）"
   en: "Adding zero on the left (tactics)"
 trustedDeclaration: "theorem goal_zero_add_by (n : Nat) : 0 + n = n"
 starter: "by\n  induction n with\n  | zero => ?_\n  | succ k ih => ?_"

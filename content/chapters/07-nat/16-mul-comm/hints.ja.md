@@ -1,13 +1,9 @@
-`by induction m with` で始めます。
+`induction m with`。0 の場合: `(Nat.mul_zero n).trans (Nat.zero_mul n).symm`。
 
 ---
 
-後者では `Nat.mul_succ`、`Nat.succ_mul`、帰納仮定、加算の交換律を使います。
+succ の場合: `Nat.mul_succ`、`Nat.succ_mul`、`ih`、`Nat.add_comm` の順に書き換えます。
 
 ---
 
-```lean
-by induction m with
-  | zero => exact (Nat.mul_zero n).trans (Nat.zero_mul n).symm
-  | succ k ih => rw [Nat.mul_succ, Nat.succ_mul, ih, Nat.add_comm]
-```
+`rw [Nat.mul_succ, Nat.succ_mul, ih, Nat.add_comm]` です。

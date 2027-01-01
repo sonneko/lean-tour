@@ -3614,63 +3614,13 @@
     },
     {
       "schemaVersion": 1,
-      "id": "zero-add",
-      "contentVersion": 1,
-      "chapter": 7,
-      "prerequisites": [
-        "proof-irrel"
-      ],
-      "leanEnvironment": "core-init-v1",
-      "title": {
-        "ja": "0 を左に足す（項）",
-        "en": "Adding zero on the left (term)"
-      },
-      "trustedDeclaration": "theorem goal_zero_add (n : Nat) : 0 + n = n",
-      "starter": "Nat.rec (motive := fun n => 0 + n = n) ?_ ?_ n",
-      "policy": {
-        "forbiddenConstants": [],
-        "permittedAxioms": [],
-        "allowTactics": false,
-        "maxHeartbeats": 200000
-      },
-      "solutions": [
-        "Nat.rec (motive := fun n => 0 + n = n) rfl (fun k ih => congrArg Nat.succ ih) n"
-      ],
-      "negatives": [
-        {
-          "answer": "rfl",
-          "expect": "rejected"
-        }
-      ],
-      "folder": "chapters/07-nat/01-zero-add",
-      "statement": {
-        "ja": "この章で `Nat.rec` を項のまま書くのは、この1問だけです。次の問題で同じ定理を `induction` タクティクで書き直し、2つを見比べます。\n\n`0 + n = n` はすべての自然数について成り立ちます。`n` が変数なので `rfl` では済みません。\n\n`Nat.rec` を使います。0 の場合と、後者の場合を書きます。動機（motive）は `fun n => 0 + n = n` です。",
-        "en": "This is the only problem in the chapter that writes `Nat.rec` out as a term. The next one rewrites the same theorem with `induction`, and the two are meant to be compared.\n\n`0 + n = n` holds for every natural. With `n` a variable, `rfl` will not do.\n\nUse `Nat.rec`: give the zero case and the successor case. The motive is `fun n => 0 + n = n`."
-      },
-      "hints": {
-        "ja": [
-          "`Nat.rec` は動機・0の場合・後者の場合を取ります。",
-          "後者の場合、仮定 `ih : 0 + k = k` から `congrArg Nat.succ ih` で進めます。",
-          "`Nat.rec (motive := fun n => 0 + n = n) rfl (fun k ih => congrArg Nat.succ ih) n` です。"
-        ],
-        "en": [
-          "`Nat.rec` takes a motive, a zero case, and a successor case.",
-          "In the successor case, `congrArg Nat.succ ih` extends `ih : 0 + k = k`.",
-          "`Nat.rec (motive := fun n => 0 + n = n) rfl (fun k ih => congrArg Nat.succ ih) n`."
-        ]
-      }
-    },
-    {
-      "schemaVersion": 1,
       "id": "zero-add-by",
       "contentVersion": 1,
       "chapter": 7,
-      "prerequisites": [
-        "zero-add"
-      ],
+      "prerequisites": [],
       "leanEnvironment": "core-init-v1",
       "title": {
-        "ja": "0 を左に足す（タクティク）",
+        "ja": "0 を左に足す（数学的帰納法）",
         "en": "Adding zero on the left (tactics)"
       },
       "trustedDeclaration": "theorem goal_zero_add_by (n : Nat) : 0 + n = n",
@@ -3691,21 +3641,69 @@
           "expect": "rejected"
         }
       ],
-      "folder": "chapters/07-nat/02-zero-add-by",
+      "folder": "chapters/07-nat/01-zero-add-by",
       "statement": {
-        "ja": "前の問題と同じ `0 + n = n` です。今度は `by` ブロックで書きます。`induction n` は `Nat.rec` のタクティク版で、0の場合と後者の場合がゴールとして順に現れます。\n\n後者の場合の帰納仮定は `ih : 0 + k = k` です。これを `Nat.succ` で包むと `0 + succ k = succ k` になります。項版も受理されますが、まずはゴールを見ながら書いてみてください。",
-        "en": "The same `0 + n = n` as the previous problem, now in a `by` block. `induction n` is the tactic form of `Nat.rec`: the zero case and the successor case appear as goals in turn.\n\nIn the successor case the induction hypothesis is `ih : 0 + k = k`. Wrapping it in `Nat.succ` gives `0 + succ k = succ k`. The term version is accepted too, but first write it by watching the goals."
+        "ja": "自然数は `0`、`Nat.succ 0`（0 の次）、`Nat.succ (Nat.succ 0)`（その次）…と並んでいます。`Nat.succ n` は「n の次の数」、つまり n + 1 です。\n\n足し算の定義は2つの式で決まっています: `n + 0 = n` と `n + (m+1) = (n + m) + 1`（第2引数について再帰）。この定義では `0 + n` はすぐには計算できません。n が何か分からないからです。\n\nそこで数学的帰納法です。`by` で書き始め、`induction n with` で「n = 0 の場合」と「n の次（succ k）の場合」に分けます。2つ目の場合、`k` について成り立つことが仮定されます（帰納法の仮定、名前は `ih`）。",
+        "en": "The naturals run `0`, `Nat.succ 0`, `Nat.succ (Nat.succ 0)`, … where `Nat.succ n` is “the next number after n”, i.e. n + 1.\n\nAddition is defined by two equations: `n + 0 = n` and `n + (m+1) = (n + m) + 1` (recursion on the second argument). With that definition `0 + n` does not compute by itself: n is unknown.\n\nSo: induction. Start with `by` and split with `induction n with` into the case n = 0 and the case n is a successor `succ k`. In the second case, the statement is assumed for `k` (the induction hypothesis, named `ih`)."
       },
       "hints": {
         "ja": [
-          "`by induction n with` で始めます。0の場合と後者の場合が分かれます。",
-          "0の場合は `rfl`、後者は `ih` を `Nat.succ` で包みます。",
-          "```lean\nby induction n with\n  | zero => rfl\n  | succ k ih => exact congrArg Nat.succ ih\n```"
+          "`induction n with | zero => … | succ k ih => …` と書きます。",
+          "0 の場合: `0 + 0 = 0` は定義からすぐ。`rfl` で閉じます。",
+          "succ の場合: `ih : 0 + k = k` を使って `0 + (k+1) = k+1` を示します。`exact congrArg Nat.succ ih` です。"
         ],
         "en": [
-          "Start with `by induction n with`. The zero case and the successor case split apart.",
-          "Zero case: `rfl`; successor case: wrap `ih` in `Nat.succ`.",
-          "```lean\nby induction n with\n  | zero => rfl\n  | succ k ih => exact congrArg Nat.succ ih\n```"
+          "Write `induction n with | zero => … | succ k ih => …`.",
+          "Zero case: `0 + 0 = 0` holds by definition, closed by `rfl`.",
+          "Successor case: use `ih : 0 + k = k` to show `0 + (k+1) = k+1`, i.e. `exact congrArg Nat.succ ih`."
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "zero-add",
+      "contentVersion": 1,
+      "chapter": 7,
+      "prerequisites": [
+        "zero-add-by"
+      ],
+      "leanEnvironment": "core-init-v1",
+      "title": {
+        "ja": "0 を左に足す（式で書くと）",
+        "en": "Adding zero on the left (term)"
+      },
+      "trustedDeclaration": "theorem goal_zero_add (n : Nat) : 0 + n = n",
+      "starter": "Nat.rec (motive := fun n => 0 + n = n) ?_ ?_ n",
+      "policy": {
+        "forbiddenConstants": [],
+        "permittedAxioms": [],
+        "allowTactics": false,
+        "maxHeartbeats": 200000
+      },
+      "solutions": [
+        "Nat.rec (motive := fun n => 0 + n = n) rfl (fun k ih => congrArg Nat.succ ih) n"
+      ],
+      "negatives": [
+        {
+          "answer": "rfl",
+          "expect": "rejected"
+        }
+      ],
+      "folder": "chapters/07-nat/02-zero-add",
+      "statement": {
+        "ja": "同じ定理 `0 + n = n` を、今度は `by` を使わず**式**で書きます。Lean の証明はすべて式なので、帰納法も「場合分けと再帰を1つの式にしたもの」になります。\n\n`Nat.rec` がその式で、`Nat.rec (motive := 示したい性質) 基底 帰納の段 対象` と並べます。前の問題で書いた `by induction` が、この1つの式に当たります。\n\n読み物として眺めれば十分です。ヒントに完成形があります。",
+        "en": "The same theorem `0 + n = n`, now written as an **expression** instead of with `by`. Every Lean proof is an expression, so induction is also a single expression: a case split and a recursion folded together.\n\nThat expression is `Nat.rec`, laid out as `Nat.rec (motive := what to prove) base step target`. The `by induction` of the previous problem is this one expression.\n\nReading it is enough; the finished form is in the hints."
+      },
+      "hints": {
+        "ja": [
+          "`Nat.rec` は「示したい性質」「0 の場合」「succ の場合」「対象」の4つを取ります。",
+          "0 の場合は `rfl`、succ の場合は `fun k ih => congrArg Nat.succ ih`。",
+          "`Nat.rec (motive := fun n => 0 + n = n) rfl (fun k ih => congrArg Nat.succ ih) n` です。"
+        ],
+        "en": [
+          "`Nat.rec` takes four things: the property, the zero case, the successor case, and the target.",
+          "Zero case `rfl`; successor case `fun k ih => congrArg Nat.succ ih`.",
+          "`Nat.rec (motive := fun n => 0 + n = n) rfl (fun k ih => congrArg Nat.succ ih) n`."
         ]
       }
     },
@@ -3738,19 +3736,19 @@
       ],
       "folder": "chapters/07-nat/03-add-zero",
       "statement": {
-        "ja": "`n + 0 = n` は定義的に `rfl` でも閉じます。ここでは自動化の入口として `simp` も使います。`simp` は規則 `Nat.add_zero` を使って閉じます。\n\nなお、`simp` が生成する証明は `propext` 公理に依存します（依存した公理は判定結果に表示されます）。項の `rfl` でも受理されます。",
-        "en": "`n + 0 = n` closes definitionally by `rfl`. Here we also meet automation: `simp` closes it using the rule `Nat.add_zero`.\n\nNote that the proof produced by `simp` depends on the `propext` axiom (see the axioms in the verdict). The term `rfl` is accepted too."
+        "ja": "`n + 0 = n` は足し算の定義そのものです（`+` は第2引数について再帰し、第2引数が 0 なら n を返す）。なので計算だけで示せます。\n\n`by simp` は「定義や既知の補題を使って自動で単純化する」タクティクで、こういう計算問題の定番です。",
+        "en": "`n + 0 = n` is the definition of addition itself (`+` recurses on its second argument and returns n when it is 0), so computation decides it.\n\n`by simp` is the tactic that simplifies automatically using definitions and known lemmas: the standard tool for such computations."
       },
       "hints": {
         "ja": [
-          "定義的に閉じるかどうか考えます。",
-          "規則 `Nat.add_zero` がそのまま使えます。",
-          "`by simp` です。`rfl` でも受理されます。"
+          "定義に従って左辺を計算します。",
+          "`n + 0` は定義から `n`。",
+          "`by simp` です（`rfl` でも通ります）。"
         ],
         "en": [
-          "Ask whether it closes definitionally.",
-          "The rule `Nat.add_zero` applies directly.",
-          "`by simp` — `rfl` is accepted too."
+          "Compute the left side by definition.",
+          "`n + 0` is `n` by definition.",
+          "`by simp` (`rfl` also works)."
         ]
       }
     },
@@ -3781,19 +3779,19 @@
       ],
       "folder": "chapters/07-nat/04-pred-succ",
       "statement": {
-        "ja": "`Nat.pred (Nat.succ n) = n` を証明します。前者は後者を一つ戻します。\n\n定義的に等しいので `by rfl` で閉じます（項の `rfl` でも受理されます）。",
-        "en": "Prove `Nat.pred (Nat.succ n) = n`. The predecessor undoes one successor.\n\nThey are definitionally equal, so close it with `by rfl` (the term `rfl` works too)."
+        "ja": "`Nat.pred` は「1つ前の数」を返す関数で、`Nat.pred 0` は 0（0 の前はないので 0 のまま）、`Nat.pred (n+1)` は n です。\n\nこの問題は2つ目の定義そのものなので、計算で終わります。",
+        "en": "`Nat.pred` returns the previous number: `Nat.pred 0` is 0 (there is nothing before 0) and `Nat.pred (n+1)` is n.\n\nThis problem is the second equation of that definition, so computation suffices."
       },
       "hints": {
         "ja": [
-          "左辺を一段計算します。",
-          "`Nat.pred` は `Nat.succ` を受けると中身を返します。",
-          "`by rfl` です（項の `rfl` でも受理されます）。"
+          "左辺を定義に従って計算します。",
+          "`pred (succ n)` は定義から `n`。",
+          "`by rfl` です。"
         ],
         "en": [
-          "Compute the left side one step.",
-          "`Nat.pred` applied to a `Nat.succ` returns the inside.",
-          "`by rfl` (the term `rfl` works too)."
+          "Compute the left side by definition.",
+          "`pred (succ n)` is `n` by definition.",
+          "`by rfl`."
         ]
       }
     },
@@ -3824,18 +3822,18 @@
       ],
       "folder": "chapters/07-nat/05-add-succ-rfl",
       "statement": {
-        "ja": "`n + Nat.succ m = Nat.succ (n + m)` を証明します。加算の定義は第2引数が後者のときに一段進むので、これは定義そのものです。\n\n`by rfl` で閉じます。",
-        "en": "Prove `n + Nat.succ m = Nat.succ (n + m)`. Addition steps when the second argument is a successor, so this is the definition itself.\n\nClose it with `by rfl`."
+        "ja": "`n + (m+1) = (n+m) + 1` は足し算の定義の2つ目の式そのものです。右に「次の数」を足すと、`n+m` に1を足したものになります。\n\n定義と一致しているので、計算だけで閉じます。この形は帰納法の証明でも何度も使います。",
+        "en": "`n + (m+1) = (n+m) + 1` is the second equation of the definition of addition: adding “the next number” adds one more at the end.\n\nIt matches the definition, so computation closes it; the shape is used repeatedly in induction proofs."
       },
       "hints": {
         "ja": [
-          "左辺を一段計算します。",
-          "`Nat.add` は右の引数が `Nat.succ m` の形なら `Nat.succ (n + m)` になります。",
+          "左辺を定義に従って1段計算します。",
+          "`n + succ m` は定義から `succ (n + m)`。",
           "`by rfl` です。"
         ],
         "en": [
-          "Compute the left side one step.",
-          "`Nat.add` with right argument `Nat.succ m` becomes `Nat.succ (n + m)`.",
+          "Compute the left side one step by definition.",
+          "`n + succ m` is `succ (n + m)` by definition.",
           "`by rfl`."
         ]
       }
@@ -3867,18 +3865,18 @@
       ],
       "folder": "chapters/07-nat/06-mul-zero-rfl",
       "statement": {
-        "ja": "`n * 0 = 0` を証明します。掛け算も第2引数で再帰するので、この場合は定義がそのまま答えです。\n\n`by rfl` で閉じます。",
-        "en": "Prove `n * 0 = 0`. Multiplication also recurses on the second argument, so here the definition is the answer.\n\nClose it with `by rfl`."
+        "ja": "`n * 0 = 0` は掛け算の定義の1つ目です（`*` も第2引数について再帰し、第2引数が 0 なら 0）。\n\n`n + 0` が `n` だったのと対になっています。計算だけで終わります。",
+        "en": "`n * 0 = 0` is the first equation of multiplication (`*` also recurses on its second argument, giving 0 when that is 0).\n\nIt mirrors `n + 0 = n`; computation closes it."
       },
       "hints": {
         "ja": [
-          "左辺を一段計算します。",
-          "右が 0 なら結果は 0 です。",
+          "左辺を定義に従って計算します。",
+          "`n * 0` は定義から `0`。",
           "`by rfl` です。"
         ],
         "en": [
-          "Compute the left side one step.",
-          "With 0 on the right, the result is 0.",
+          "Compute the left side by definition.",
+          "`n * 0` is `0` by definition.",
           "`by rfl`."
         ]
       }
@@ -3910,19 +3908,19 @@
       ],
       "folder": "chapters/07-nat/07-zero-mul",
       "statement": {
-        "ja": "`0 * n = 0` は `n` が変数なので `rfl` では済みません。`induction n` で場合分けします。\n\n後者の場合、`0 * succ k` は定義的に `0 * k` なので、帰納仮定 `ih` がそのまま使えます。",
-        "en": "`0 * n = 0` is not `rfl` — `n` is a variable. Split with `induction n`.\n\nIn the successor case `0 * succ k` is definitionally `0 * k`, so the induction hypothesis `ih` applies directly."
+        "ja": "`0 * n = 0` は、足し算のときの `0 + n = n` と同じ立場です。掛け算は第2引数について再帰するので、n が何か分からないとすぐには計算できません。\n\n帰納法で示します。succ の場合は `0 * (k+1) = 0 * k + 0` となり、帰納法の仮定 `0 * k = 0` と `0 + 0 = 0` で 0 に戻ります。",
+        "en": "`0 * n = 0` is in the same position as `0 + n = n`: multiplication recurses on its second argument, so an unknown n blocks computation.\n\nProve it by induction. In the successor case `0 * (k+1)` becomes `0 * k + 0`, and the induction hypothesis `0 * k = 0` plus `0 + 0 = 0` brings back 0."
       },
       "hints": {
         "ja": [
-          "`by induction n with` で0の場合と後者の場合を置きます。",
-          "後者の場合、`0 * succ k` は `0 * k` と定義的に等しいので帰納仮定がそのまま使えます。",
-          "```lean\nby induction n with\n  | zero => rfl\n  | succ k ih => exact ih\n```"
+          "`induction n with | zero => … | succ k ih => …`。",
+          "0 の場合: `0 * 0 = 0` は定義から。`rfl`。",
+          "succ の場合: `0 * succ k` は `0 * k + 0`、`ih` で `0 + 0`、定義から `0`。`exact ih` で通ります。"
         ],
         "en": [
-          "Use `by induction n with` to place a zero case and a successor case.",
-          "In the successor case `0 * succ k` is definitionally `0 * k`, so the hypothesis applies directly.",
-          "```lean\nby induction n with\n  | zero => rfl\n  | succ k ih => exact ih\n```"
+          "`induction n with | zero => … | succ k ih => …`.",
+          "Zero case: `0 * 0 = 0` by definition, so `rfl`.",
+          "Successor case: `0 * succ k` is `0 * k + 0`, then `0 + 0` by `ih`, then `0` by definition: `exact ih`."
         ]
       }
     },
@@ -3953,19 +3951,19 @@
       ],
       "folder": "chapters/07-nat/08-one-mul",
       "statement": {
-        "ja": "`1 * n = n` を `induction n` で証明します。後者の場合、`1 * succ k` は `1 * k + 1` です。\n\n帰納仮定 `ih : 1 * k = k` に `· + 1` を適用します。",
-        "en": "Prove `1 * n = n` by `induction n`. In the successor case `1 * succ k` is `1 * k + 1`.\n\nApply `· + 1` to the induction hypothesis `ih : 1 * k = k`."
+        "ja": "`1 * n = n` を帰納法で示します。succ の場合は `1 * (k+1) = 1 * k + 1`、帰納法の仮定で `k + 1` になります。\n\nここで「`+1` を足す」という操作が出てくるので、両辺に同じ操作をする `congrArg (· + 1)` を使います。",
+        "en": "Prove `1 * n = n` by induction. In the successor case `1 * (k+1)` is `1 * k + 1`, which the induction hypothesis turns into `k + 1`.\n\nSince the operation “add 1” appears, apply it to both sides with `congrArg (· + 1)`."
       },
       "hints": {
         "ja": [
-          "`by induction n with` で始めます。",
-          "後者の場合は `congrArg (· + 1) ih` です。",
-          "```lean\nby induction n with\n  | zero => rfl\n  | succ k ih => exact congrArg (· + 1) ih\n```"
+          "`induction n with` で2つの場合に。",
+          "0 の場合: `1 * 0 = 0` は定義から。`rfl`。",
+          "succ の場合: `1 * succ k` は `1 * k + 1`、`ih` で `k + 1`。つまり `congrArg (· + 1) ih`。"
         ],
         "en": [
-          "Start with `by induction n with`.",
-          "The successor case is `congrArg (· + 1) ih`.",
-          "```lean\nby induction n with\n  | zero => rfl\n  | succ k ih => exact congrArg (· + 1) ih\n```"
+          "Split with `induction n with`.",
+          "Zero case: `1 * 0 = 0` by definition, so `rfl`.",
+          "Successor case: `1 * succ k` is `1 * k + 1`, then `k + 1` by `ih`: `congrArg (· + 1) ih`."
         ]
       }
     },
@@ -3996,19 +3994,19 @@
       ],
       "folder": "chapters/07-nat/09-double-succ-rfl",
       "statement": {
-        "ja": "`Nat.succ (Nat.succ n) = n + 2` を証明します。右辺は計算すると左辺になります。\n\n`by rfl` で閉じます。",
-        "en": "Prove `Nat.succ (Nat.succ n) = n + 2`. The right side computes to the left.\n\nClose it with `by rfl`."
+        "ja": "`Nat.succ (Nat.succ n)` は n の2つ先、`n + 2` は 2 を足したもの。2つ進めるとは同じことです。\n\n両辺を定義に従って計算すると同じ形になります。`n + 2` は `n + (1+1)` なので `(n+1)+1` と進みます。",
+        "en": "`Nat.succ (Nat.succ n)` is two steps after n, and `n + 2` adds two: the same thing.\n\nComputing both sides by definition gives the same form; `n + 2` is `n + (1+1)`, hence `(n+1)+1`."
       },
       "hints": {
         "ja": [
-          "右辺を計算します。",
-          "`n + 2` は `n + succ (succ 0)` で、2段進みます。",
-          "`by rfl` です。"
+          "両辺を定義に従って計算します。",
+          "`n + 2` は `succ (succ n)` まで計算できます。",
+          "同じ形になったので `by rfl` です。"
         ],
         "en": [
-          "Compute the right side.",
-          "`n + 2` is `n + succ (succ 0)` and steps twice.",
-          "`by rfl`."
+          "Compute both sides by definition.",
+          "`n + 2` reduces to `succ (succ n)`.",
+          "They agree, so `by rfl`."
         ]
       }
     },
@@ -4039,18 +4037,18 @@
       ],
       "folder": "chapters/07-nat/10-mul-succ-rfl",
       "statement": {
-        "ja": "`n * Nat.succ m = n * m + n` を証明します。掛け算の定義は第2引数が後者のときに一段進みます。\n\nこれは定義そのものなので `by rfl` で閉じます。",
-        "en": "Prove `n * Nat.succ m = n * m + n`. Multiplication steps when the second argument is a successor.\n\nThis is the definition itself, so close it with `by rfl`."
+        "ja": "`n * (m+1) = n*m + n` は掛け算の定義の2つ目そのものです。右に「次の数」を掛けると、n が1つ増える分だけ足し算が増えます。\n\n定義と一致しているので計算だけで閉じます。帰納法の証明でよく使う形です。",
+        "en": "`n * (m+1) = n*m + n` is the second equation of multiplication: multiplying by “the next number” adds one more copy of n.\n\nIt matches the definition, so computation closes it; the shape recurs in induction proofs."
       },
       "hints": {
         "ja": [
-          "左辺を一段計算します。",
-          "定義は `n * succ m = n * m + n` です。",
+          "左辺を定義に従って1段計算します。",
+          "`n * succ m` は定義から `n * m + n`。",
           "`by rfl` です。"
         ],
         "en": [
-          "Compute the left side one step.",
-          "The definition is `n * succ m = n * m + n`.",
+          "Compute the left side one step by definition.",
+          "`n * succ m` is `n * m + n` by definition.",
           "`by rfl`."
         ]
       }
@@ -4082,19 +4080,19 @@
       ],
       "folder": "chapters/07-nat/11-decide-eq",
       "statement": {
-        "ja": "`decide` は計算可能な命題を、カーネルによる計算で判定します。`2 + 2 = 4` はその典型です。\n\nなお、ネイティブコードを生成する `native_decide` はブラウザでは使えません。使っても判定は通りません。",
-        "en": "`decide` settles decidable propositions by kernel computation. `2 + 2 = 4` is typical.\n\nNote that `native_decide`, which compiles native code, is unavailable in the browser; it never passes."
+        "ja": "`2 + 2 = 4` のような具体的な計算は、`decide` タクティクで済ませられます。`decide` はゴールが計算で真偽を決められる形のとき、計算して閉じます。\n\n`rfl` でも通ります。どちらも「計算すれば同じ」を使っています。",
+        "en": "A concrete computation like `2 + 2 = 4` can be finished by the `decide` tactic: when a goal can be decided by computation, `decide` computes and closes it.\n\n`rfl` also works: both use “computing gives the same value”."
       },
       "hints": {
         "ja": [
-          "`by decide` とします。",
-          "カーネルが両辺を計算して等しいことを確認します。",
-          "`by decide` です。"
+          "左右を計算すると同じ数になります。",
+          "`decide` は計算で判定できるゴールを閉じるタクティクです。",
+          "`by decide` です（`rfl` でも可）。"
         ],
         "en": [
-          "Write `by decide`.",
-          "The kernel computes both sides and checks equality.",
-          "`by decide`."
+          "Both sides compute to the same number.",
+          "`decide` closes goals decidable by computation.",
+          "`by decide` (`rfl` also works)."
         ]
       }
     },
@@ -4129,19 +4127,19 @@
       ],
       "folder": "chapters/07-nat/12-le-succ-self",
       "statement": {
-        "ja": "`n ≤ Nat.succ n` を `omega` で証明します。`omega` は自然数の線形算術のゴールを解きます。\n\n`omega` が作る証明は `propext` と `Quot.sound` という2つの公理に依存します。この章の `omega` の問題では、その2つを許可しています（判定結果にも依存した公理として出ます）。公理を増やしたくないときは、項の `Nat.le_succ n` で書く道もあります。",
-        "en": "`n ≤ Nat.succ n`, proved with `omega`. `omega` solves goals of linear arithmetic over the naturals.\n\nThe proof `omega` builds depends on two axioms, `propext` and `Quot.sound`. The `omega` problems in this chapter permit exactly those two (they also show up in the verdict as dependencies). If you would rather add no axiom, the term `Nat.le_succ n` is also available."
+        "ja": "`n ≤ Nat.succ n` は「n は n+1 以下」、不等式のいちばん簡単な例です。\n\n`omega` は一次の等式・不等式（足し算と引き算だけの条件）を自動で解くタクティクです。`n ≤ n+1` のような当たり前の不等式を、場合分けや帰納法を書かずに片づけてくれます。\n\n`omega` の証明は `propext` と `Quot.sound` という公理を使うので、判定結果に「依存した公理」として表示されます（この問題では許可されています）。",
+        "en": "`n ≤ Nat.succ n` says n is at most n+1: the simplest inequality.\n\n`omega` solves linear arithmetic goals (conditions built from addition and subtraction) automatically, without writing case splits or induction.\n\nIts proof uses the axioms `propext` and `Quot.sound`, which show up in the verdict as dependencies (permitted for this problem)."
       },
       "hints": {
         "ja": [
-          "`omega` に任せられますか。",
-          "`n` は `n + 1` 以下です。",
-          "`by omega` です。項版は `Nat.le_succ n` です。"
+          "`omega` に任せます。",
+          "不等式を1段変形する必要はありません。",
+          "`by omega` です（項 `Nat.le_succ n` でも通ります）。"
         ],
         "en": [
-          "Can `omega` do it?",
-          "`n` is at most `n + 1`.",
-          "`by omega` — the term version is `Nat.le_succ n`."
+          "Let `omega` do it.",
+          "No need to transform the inequality by hand.",
+          "`by omega` (the term `Nat.le_succ n` also works)."
         ]
       }
     },
@@ -4175,19 +4173,19 @@
       ],
       "folder": "chapters/07-nat/13-zero-le",
       "statement": {
-        "ja": "`0 ≤ n` を `omega` で証明します。0 がどんな自然数にも負けない、という最小性です。\n\n依存する公理は前の問題と同じで、`Nat.zero_le n` という項でも閉じます。",
-        "en": "`0 ≤ n`, proved with `omega`: zero is the least natural number.\n\nThe axioms are the same as in the previous problem, and the term `Nat.zero_le n` closes it too."
+        "ja": "`0 ≤ n` は「0 はどんな自然数よりも大きくない」、つまり 0 が最小だということです。\n\n`omega` で解けます。n について何も仮定していないので、帰納法を書くなら n で場合分けすることになりますが、`omega` がそれを隠してくれます。",
+        "en": "`0 ≤ n` says 0 is not larger than any natural: 0 is the least number.\n\n`omega` handles it. Nothing is assumed about n, so a hand-written proof would induct on n; `omega` hides that."
       },
       "hints": {
         "ja": [
-          "`omega` に任せられますか。",
-          "0 はどんな自然数以下でもあります。",
-          "`by omega` です。項版は `Nat.zero_le n` です。"
+          "`omega` に任せます。",
+          "n についての仮定は要りません。",
+          "`by omega` です（`Nat.zero_le n` でも可）。"
         ],
         "en": [
-          "Can `omega` do it?",
-          "0 is below every natural.",
-          "`by omega` — the term version is `Nat.zero_le n`."
+          "Let `omega` do it.",
+          "No assumption about n is needed.",
+          "`by omega` (`Nat.zero_le n` also works)."
         ]
       }
     },
@@ -4224,19 +4222,19 @@
       ],
       "folder": "chapters/07-nat/14-add-assoc",
       "statement": {
-        "ja": "`n + m + k = n + (m + k)` を `k` についての帰納法で証明します。今度は `induction k` と書き、ゴールを見ながら進めます。\n\n0の場合: 両辺とも `n + m` に計算できます。後者の場合: 両辺とも `Nat.succ` が一段付くので、帰納仮定を `Nat.succ` で包みます。",
-        "en": "Prove `n + m + k = n + (m + k)` by induction on `k`, now written `induction k` with the goals in view.\n\nZero case: both sides compute to `n + m`. Successor case: both sides gain one `Nat.succ`, so wrap the hypothesis in `Nat.succ`."
+        "ja": "`n + m + k = n + (m + k)` は足し算の結合律です。高校数学では当たり前に使う性質ですが、定義から示すには帰納法が要ります。\n\n`k` について帰納法を回します。`k = 0` のときは両辺とも定義から `n + m`。succ のときは両辺に1を足すだけなので `congrArg Nat.succ ih` で済みます。",
+        "en": "`n + m + k = n + (m + k)` is associativity, used freely in school algebra but needing induction from the definition.\n\nInduct on `k`. For `k = 0` both sides are `n + m` by definition; in the successor case both sides gain one, so `congrArg Nat.succ ih` suffices."
       },
       "hints": {
         "ja": [
-          "`by induction k with` で始めます（`n` と `m` は固定）。",
-          "後者の場合は `congrArg Nat.succ ih` です。",
-          "```lean\nby induction k with\n  | zero => rfl\n  | succ k ih => exact congrArg Nat.succ ih\n```"
+          "`induction k with` で k について帰納法。",
+          "0 の場合: 両辺が `n + m` になり `rfl`。",
+          "succ の場合: `congrArg Nat.succ ih` で、両辺の「1を足す」を揃えます。"
         ],
         "en": [
-          "Start with `by induction k with` (`n` and `m` stay fixed).",
-          "The successor case is `congrArg Nat.succ ih`.",
-          "```lean\nby induction k with\n  | zero => rfl\n  | succ k ih => exact congrArg Nat.succ ih\n```"
+          "Induct on k with `induction k with`.",
+          "Zero case: both sides are `n + m`, so `rfl`.",
+          "Successor case: `congrArg Nat.succ ih` matches the “add one” on both sides."
         ]
       }
     },
@@ -4266,19 +4264,19 @@
       ],
       "folder": "chapters/07-nat/15-add-comm",
       "statement": {
-        "ja": "`n + m = m + n` を `m` についての帰納法で証明します。右端の変数で帰納します。\n\n0の場合は両辺を `n` に揃えます。後者の場合は `Nat.add_succ` と `Nat.succ_add` で左右を `Nat.succ` の形にし、帰納仮定を入れます。",
-        "en": "Prove `n + m = m + n` by induction on `m`, the variable on the right.\n\nZero case: both sides become `n`. Successor case: use `Nat.add_succ` and `Nat.succ_add` to put a `Nat.succ` on each side, then the hypothesis."
+        "ja": "`n + m = m + n`、足し算の交換律です。これも高校数学では当たり前ですが、定義からは帰納法と、すでに示した結合律などが必要になります。\n\n`m` について帰納法を回します。0 の場合は `n + 0 = n` と `0 + n = n` を組み合わせる必要があり、succ の場合は補題 `Nat.add_succ`、`Nat.succ_add` で書き換えてから帰納法の仮定を使います。`rw [ … ]` は「この等式で書き換える」タクティクです。",
+        "en": "`n + m = m + n`: commutativity. Obvious at school, but from the definition it needs induction plus what we already proved about associativity.\n\nInduct on `m`. The zero case combines `n + 0 = n` with `0 + n = n`; the successor case rewrites with the lemmas `Nat.add_succ` and `Nat.succ_add` before using the induction hypothesis. `rw [ … ]` rewrites with the given equations."
       },
       "hints": {
         "ja": [
-          "`by induction m with` で始めます。",
-          "後者では両辺に `Nat.succ` を付けて帰納仮定を使います。",
-          "```lean\nby induction m with\n  | zero => exact (Nat.add_zero n).trans (Nat.zero_add n).symm\n  | succ k ih => rw [Nat.add_succ, Nat.succ_add, ih]\n```"
+          "`induction m with`。0 の場合: `(Nat.add_zero n).trans (Nat.zero_add n).symm`。",
+          "succ の場合: `rw [Nat.add_succ, Nat.succ_add, ih]` で書き換えます。",
+          "この2行で閉じます（完成形はヒント3の形）。"
         ],
         "en": [
-          "Start with `by induction m with`.",
-          "In the successor case put `Nat.succ` on both sides and use the hypothesis.",
-          "```lean\nby induction m with\n  | zero => exact (Nat.add_zero n).trans (Nat.zero_add n).symm\n  | succ k ih => rw [Nat.add_succ, Nat.succ_add, ih]\n```"
+          "`induction m with`; zero case: `(Nat.add_zero n).trans (Nat.zero_add n).symm`.",
+          "Successor case: rewrite with `rw [Nat.add_succ, Nat.succ_add, ih]`.",
+          "Those two lines close it."
         ]
       }
     },
@@ -4308,19 +4306,19 @@
       ],
       "folder": "chapters/07-nat/16-mul-comm",
       "statement": {
-        "ja": "`n * m = m * n` を `m` についての帰納法で証明します。\n\n後者では `Nat.mul_succ` と `Nat.succ_mul` で1段ずらし、帰納仮定と加算の交換律で左右を揃えます。",
-        "en": "Prove `n * m = m * n` by induction on `m`.\n\nIn the successor case, unfold one step with `Nat.mul_succ` and `Nat.succ_mul`, then align the sides with the hypothesis and commutativity of addition."
+        "ja": "`n * m = m * n`、掛け算の交換律です。足し算の交換律と同じ形で進みますが、succ の場合に分配律（`n * (k+1) = n*k + n`）と足し算の交換律が必要になります。\n\n`rw` に使う補題を順に並べて、ゴールを少しずつ目的の形に近づけます。",
+        "en": "`n * m = m * n`: commutativity of multiplication. Same shape as for addition, but the successor case needs distributivity (`n * (k+1) = n*k + n`) and commutativity of addition.\n\nList the lemmas in `rw` so the goal approaches the target step by step."
       },
       "hints": {
         "ja": [
-          "`by induction m with` で始めます。",
-          "後者では `Nat.mul_succ`、`Nat.succ_mul`、帰納仮定、加算の交換律を使います。",
-          "```lean\nby induction m with\n  | zero => exact (Nat.mul_zero n).trans (Nat.zero_mul n).symm\n  | succ k ih => rw [Nat.mul_succ, Nat.succ_mul, ih, Nat.add_comm]\n```"
+          "`induction m with`。0 の場合: `(Nat.mul_zero n).trans (Nat.zero_mul n).symm`。",
+          "succ の場合: `Nat.mul_succ`、`Nat.succ_mul`、`ih`、`Nat.add_comm` の順に書き換えます。",
+          "`rw [Nat.mul_succ, Nat.succ_mul, ih, Nat.add_comm]` です。"
         ],
         "en": [
-          "Start with `by induction m with`.",
-          "In the successor case use `Nat.mul_succ`, `Nat.succ_mul`, the hypothesis, and commutativity of addition.",
-          "```lean\nby induction m with\n  | zero => exact (Nat.mul_zero n).trans (Nat.zero_mul n).symm\n  | succ k ih => rw [Nat.mul_succ, Nat.succ_mul, ih, Nat.add_comm]\n```"
+          "`induction m with`; zero case: `(Nat.mul_zero n).trans (Nat.zero_mul n).symm`.",
+          "Successor case: rewrite with `Nat.mul_succ`, `Nat.succ_mul`, `ih`, then `Nat.add_comm`.",
+          "`rw [Nat.mul_succ, Nat.succ_mul, ih, Nat.add_comm]`."
         ]
       }
     },
@@ -4350,19 +4348,19 @@
       ],
       "folder": "chapters/07-nat/17-distrib-mul-add",
       "statement": {
-        "ja": "`n * (m + k) = n * m + n * k` を `k` についての帰納法で証明します。\n\n後者では定義の1段分を書き換え、帰納仮定と加算の結合律で左右を揃えます。",
-        "en": "Prove `n * (m + k) = n * m + n * k` by induction on `k`.\n\nIn the successor case, unfold the definition one step and align the sides with the hypothesis and associativity of addition."
+        "ja": "`n * (m + k) = n*m + n*k`、分配律です。高校数学で展開するときの規則ですが、ここでは `k` について帰納法で示します。\n\nsucc の場合、左辺は `n * ((m+k)+1) = n*(m+k) + n`、右辺も同じだけ増えるので、帰納法の仮定と結合律で揃います。",
+        "en": "`n * (m + k) = n*m + n*k`: distributivity, the expansion rule from school algebra, proved here by induction on `k`.\n\nIn the successor case the left side is `n * ((m+k)+1) = n*(m+k) + n`, and the right side grows by the same amount; the induction hypothesis and associativity line them up."
       },
       "hints": {
         "ja": [
-          "`by induction k with` で始めます。",
-          "後者では `Nat.add_succ`、`Nat.mul_succ`（2回）、帰納仮定、結合律を使います。",
-          "```lean\nby induction k with\n  | zero => rfl\n  | succ k ih => rw [Nat.add_succ, Nat.mul_succ, Nat.mul_succ, ih, Nat.add_assoc]\n```"
+          "`induction k with`。0 の場合: 両辺とも `n * m` で `rfl`。",
+          "succ の場合: `Nat.add_succ`、`Nat.mul_succ` で両辺を開きます。",
+          "`rw [Nat.add_succ, Nat.mul_succ, Nat.mul_succ, ih, Nat.add_assoc]` です。"
         ],
         "en": [
-          "Start with `by induction k with`.",
-          "In the successor case use `Nat.add_succ`, `Nat.mul_succ` twice, the hypothesis, and associativity.",
-          "```lean\nby induction k with\n  | zero => rfl\n  | succ k ih => rw [Nat.add_succ, Nat.mul_succ, Nat.mul_succ, ih, Nat.add_assoc]\n```"
+          "`induction k with`; zero case: both sides are `n * m`, so `rfl`.",
+          "Successor case: open both sides with `Nat.add_succ` and `Nat.mul_succ`.",
+          "`rw [Nat.add_succ, Nat.mul_succ, Nat.mul_succ, ih, Nat.add_assoc]`."
         ]
       }
     },
@@ -4392,18 +4390,18 @@
       ],
       "folder": "chapters/07-nat/18-pow-succ-def",
       "statement": {
-        "ja": "冪 `n ^ m` は指数について再帰します: `n ^ 0 = 1`、`n ^ (m + 1) = n ^ m * n`。\n\nこの問題はちょうど2つ目の等式を聞いています。両辺は定義的に等しいので、`by rfl` で閉じます。",
-        "en": "`n ^ m` recurses on the exponent: `n ^ 0 = 1` and `n ^ (m + 1) = n ^ m * n`.\n\nThis problem asks for exactly the second equation. The two sides are definitionally equal, so `by rfl` closes it."
+        "ja": "`n ^ m` は「n の m 乗」で、指数について再帰して定義されています: `n ^ 0 = 1`、`n ^ (m+1) = n ^ m * n`。\n\nこの問題はちょうど2つ目の式を聞いています。平方 `n^2 = n * n` が `n^1 * n = n * n` となる、あの仕組みです。\n\n定義に一致しているので、計算だけで閉じます。",
+        "en": "`n ^ m` is “n to the power m”, defined by recursion on the exponent: `n ^ 0 = 1` and `n ^ (m+1) = n ^ m * n`.\n\nThis problem asks for the second equation — the mechanism behind `n^2 = n * n` being `n^1 * n`.\n\nIt matches the definition, so computation closes it."
       },
       "hints": {
         "ja": [
-          "両辺を計算します。",
-          "定義が1段進むだけです。",
+          "左辺を定義に従って1段計算します。",
+          "`n ^ (m+1)` は定義から `n ^ m * n`。",
           "`by rfl` です。"
         ],
         "en": [
-          "Compute both sides.",
-          "The definition steps once.",
+          "Compute the left side one step by definition.",
+          "`n ^ (m+1)` is `n ^ m * n` by definition.",
           "`by rfl`."
         ]
       }
@@ -4437,18 +4435,18 @@
       ],
       "folder": "chapters/07-nat/19-add-cancel-right",
       "statement": {
-        "ja": "`n + m = k + m` から `n = k` を得ます。線形算術のゴールは `omega` で閉じます。\n\n公理への依存は第13問の `omega` と同じです。",
-        "en": "From `n + m = k + m`, get `n = k`. A linear arithmetic goal, closed by `omega`.\n\nThe axiom dependencies are the same as for the `omega` problem earlier in the chapter."
+        "ja": "`n + m = k + m` から `n = k` を導きます。両辺から同じ数を引く、という操作です。自然数の世界には引き算がないので、`omega` に任せます。\n\n`omega` は「足し算だけの等式・不等式」を扱えるので、この形は守備範囲です。",
+        "en": "From `n + m = k + m` derive `n = k`: cancel the same number on both sides. The naturals have no subtraction, so let `omega` do it.\n\n`omega` handles equations and inequalities built from addition, which is exactly this shape."
       },
       "hints": {
         "ja": [
-          "`n`, `m`, `k` の線形な等式です。`omega` の守備範囲に入ります。",
-          "`omega` に任せられます。",
+          "`omega` が使えます。",
+          "両辺から `m` を消す操作を手で書く必要はありません。",
           "`by omega` です。"
         ],
         "en": [
-          "A linear equation in `n`, `m`, `k`, which is inside `omega`'s range.",
-          "`omega` can do it.",
+          "`omega` applies here.",
+          "Cancelling `m` by hand is not needed.",
           "`by omega`."
         ]
       }
@@ -4482,18 +4480,18 @@
       ],
       "folder": "chapters/07-nat/20-le-antisymm-nat",
       "statement": {
-        "ja": "互いに `≤` で小さい2つの自然数は等しいです。線形算術のゴールは `omega` で閉じます。\n\n公理への依存は第13問の `omega` と同じです。",
-        "en": "Two naturals that are `≤` each other are equal. A linear arithmetic goal, closed by `omega`.\n\nThe axiom dependencies are the same as for the `omega` problem earlier in the chapter."
+        "ja": "`n ≤ m` かつ `m ≤ n` なら `n = m`。順序の反対称性です。高校数学で「互いに以下なら等しい」と使う性質です。\n\n`omega` で解けます。",
+        "en": "`n ≤ m` and `m ≤ n` give `n = m`: antisymmetry of the order, the school fact that mutual “at most” forces equality.\n\n`omega` solves it."
       },
       "hints": {
         "ja": [
-          "仮定は線形不等式です。",
-          "`omega` に任せられます。",
+          "2つの不等式が手元にあります。",
+          "`omega` は不等式の連立を扱えます。",
           "`by omega` です。"
         ],
         "en": [
-          "The hypotheses are linear inequalities.",
-          "`omega` can do it.",
+          "Two inequalities are at hand.",
+          "`omega` handles systems of inequalities.",
           "`by omega`."
         ]
       }
@@ -4508,8 +4506,8 @@
       ],
       "leanEnvironment": "core-init-v1",
       "title": {
-        "ja": "連言の交換律（項）",
-        "en": "Commutativity of conjunction (term)"
+        "ja": "連言の交換律（式で書く）",
+        "en": "Commuting a conjunction, as an expression"
       },
       "trustedDeclaration": "theorem goal_and_comm (P Q : Prop) : P ∧ Q → Q ∧ P",
       "starter": "fun h => ?_",
@@ -4525,19 +4523,19 @@
       ],
       "folder": "chapters/08-terms-and-tactics/01-and-comm-term",
       "statement": {
-        "ja": "次の問題と同じ定理を、ここでは項で書きます。2問を並べると、項とタクティクがどこで対応するか見えます。\n\n`P ∧ Q` から `Q ∧ P` を作ります。ペアの中身を取り出して、順序を入れ替えてペアを作り直します。\n\n`h.1` は1つ目、`h.2` は2つ目の成分です。",
-        "en": "The next problem states the same theorem; here it is written as a term. Put side by side, the two show where a term and a tactic correspond.\n\nFrom `P ∧ Q` build `Q ∧ P`: take the pair apart, swap, and pair again.\n\n`h.1` is the first component, `h.2` the second."
+        "ja": "`P ∧ Q` から `Q ∧ P` を作ります。第3章でやった定理と同じですが、ここでは **2通りの書き方を並べて比べる**のが目的です。\n\nこの問題は式で書きます。`h.1`、`h.2` で成分を取り出し、組を作り直すだけです。次の問題で同じ定理を `by` で書きます。",
+        "en": "From `P ∧ Q` build `Q ∧ P`: the theorem from chapter 3, used here to compare **two ways of writing** a proof.\n\nThis one is written as an expression: take the components `h.1` and `h.2` and pair them the other way round. The next problem writes the same theorem with `by`."
       },
       "hints": {
         "ja": [
-          "答えは関数です。`h` を受け取ります。",
-          "欲しい順序は `Q` が先、`P` が後です。",
-          "`fun h => And.intro h.2 h.1` です。"
+          "左の成分が P、右が Q。入れ替えて組にします。",
+          "取り出すのは `h.1` と `h.2`。",
+          "`fun h => ⟨h.2, h.1⟩` です。"
         ],
         "en": [
-          "The answer is a function of `h`.",
-          "You need Q first, then P.",
-          "`fun h => And.intro h.2 h.1`."
+          "The left component is P, the right is Q; swap and pair.",
+          "Take out `h.1` and `h.2`.",
+          "`fun h => ⟨h.2, h.1⟩`."
         ]
       }
     },
@@ -4551,8 +4549,8 @@
       ],
       "leanEnvironment": "core-init-v1",
       "title": {
-        "ja": "連言の交換律（タクティク）",
-        "en": "Commutativity of conjunction (tactics)"
+        "ja": "連言の交換律（`by` で書く）",
+        "en": "Commuting a conjunction, with `by`"
       },
       "trustedDeclaration": "theorem goal_and_comm_by (P Q : Prop) : P ∧ Q → Q ∧ P",
       "starter": "by\n  ?_",
@@ -4568,19 +4566,19 @@
       ],
       "folder": "chapters/08-terms-and-tactics/02-and-comm-by",
       "statement": {
-        "ja": "前の問題と同じ定理です。今度は `intro` で仮定を取り出し、`cases` でペアを分解し、`exact ⟨hq, hp⟩` でゴールを作ります。\n\n`intro` は項のラムダ、`cases` は項の `match`、`exact` のペアはコンストラクタに対応します。",
-        "en": "The same theorem as the previous problem. Now `intro` takes the hypothesis, `cases` takes the pair apart, and `exact ⟨hq, hp⟩` builds the goal.\n\n`intro` corresponds to a lambda in the term version, `cases` to `match`, and the pair in `exact` to a constructor."
+        "ja": "同じ定理を `by` で書きます。`by` のあとには**手順**を並べます。これをタクティクといいます。\n\n- `intro h` … ゴールが `A → B` のとき、`h : A` を受け取って B を示す態勢にする（式の `fun h => …` にあたる）\n- `cases h with | intro hp hq => …` … 組 `h` を2つの成分に分ける（式の `match` にあたる）\n- `exact ⟨hq, hp⟩` … その式がゴールそのものだと告げる\n\n式で書いた1行が、手順に分かれて現れます。",
+        "en": "The same theorem with `by`. After `by` come **steps**, called tactics.\n\n- `intro h` … when the goal is `A → B`, receive `h : A` and continue proving B (the expression's `fun h => …`)\n- `cases h with | intro hp hq => …` … split the pair `h` into its components (the expression's `match`)\n- `exact ⟨hq, hp⟩` … declare that this expression is the goal\n\nThe one-line expression appears here as separate steps."
       },
       "hints": {
         "ja": [
-          "`by intro h` で始めます。",
-          "`cases h with | intro hp hq => ...` で分解します。",
-          "```lean\nby\n  intro h\n  cases h with\n  | intro hp hq => exact ⟨hq, hp⟩\n```"
+          "`intro h` で仮定を取り出します。",
+          "`cases h with | intro hp hq => …` で P と Q に分けます。",
+          "`exact ⟨hq, hp⟩` でゴールを作ります。"
         ],
         "en": [
-          "Start with `by intro h`.",
-          "Decompose with `cases h with | intro hp hq => ...`.",
-          "```lean\nby\n  intro h\n  cases h with\n  | intro hp hq => exact ⟨hq, hp⟩\n```"
+          "`intro h` receives the hypothesis.",
+          "`cases h with | intro hp hq => …` splits it into P and Q.",
+          "`exact ⟨hq, hp⟩` builds the goal."
         ]
       }
     },
@@ -4594,8 +4592,8 @@
       ],
       "leanEnvironment": "core-init-v1",
       "title": {
-        "ja": "量化子の順序の入れ替え（項）",
-        "en": "Swapping order (term)"
+        "ja": "量化子の順序の入れ替え（式で書く）",
+        "en": "Swapping quantifiers, as an expression"
       },
       "trustedDeclaration": "theorem goal_forall_swap (α : Type) (R : α → α → Prop) : (∀ x y, R x y) → ∀ y x, R x y",
       "starter": "fun h y x => ?_",
@@ -4610,18 +4608,18 @@
       ],
       "folder": "chapters/08-terms-and-tactics/03-forall-swap-term",
       "statement": {
-        "ja": "次の問題と同じ定理を、ここでは項で書きます。2問を並べると、項とタクティクがどこで対応するか見えます。\n\n`∀ x y, R x y` から `∀ y x, R x y` を作ります。受け取る順番だけが違います。\n\n関数として受け直して、順序を入れ替えて渡し直します。",
-        "en": "The next problem states the same theorem; here it is written as a term. Put side by side, the two show where a term and a tactic correspond.\n\nBuild `∀ y x, R x y` from `∀ x y, R x y`. Only the order of taking arguments differs.\n\nRetake the arguments in the new order and pass them on swapped."
+        "ja": "`∀ x y, R x y` から `∀ y x, R x y`。第5章と同じ定理を、ここでは式で書きます。\n\n全称の証明は関数なので、`fun h y x => …` と受け取り、`h x y` の順で渡し直します。",
+        "en": "`∀ x y, R x y` to `∀ y x, R x y`: the theorem from chapter 5, written as an expression.\n\nA proof of a universal statement is a function, so receive `fun h y x => …` and pass `h x y` in the original order."
       },
       "hints": {
         "ja": [
-          "答えは `fun h y x => ...` の形です。",
-          "内側は `h x y` です。渡す順序を入れ替えます。",
+          "受け取る順序は y、x。渡す順序は x、y。",
+          "`h` は x を先に欲しがります。",
           "`fun h y x => h x y` です。"
         ],
         "en": [
-          "The answer has the shape `fun h y x => ...`.",
-          "The body is `h x y`: swap the order you pass them.",
+          "Arguments arrive as y, x; `h` wants x, y.",
+          "`h` takes x first.",
           "`fun h y x => h x y`."
         ]
       }
@@ -4636,8 +4634,8 @@
       ],
       "leanEnvironment": "core-init-v1",
       "title": {
-        "ja": "量化子の順序の入れ替え（タクティク）",
-        "en": "Swapping order (tactics)"
+        "ja": "量化子の順序の入れ替え（`by` で書く）",
+        "en": "Swapping quantifiers, with `by`"
       },
       "trustedDeclaration": "theorem goal_forall_swap_by (α : Type) (R : α → α → Prop) : (∀ x y, R x y) → ∀ y x, R x y",
       "starter": "by\n  ?_",
@@ -4653,18 +4651,18 @@
       ],
       "folder": "chapters/08-terms-and-tactics/04-forall-swap-by",
       "statement": {
-        "ja": "前の問題と同じ定理です。`intro` を3回使うと、項版の `fun h y x => ...` と同じ形になります。\n\n最後は `exact h x y` です。",
-        "en": "The same theorem as the previous problem. `intro` three times matches the term version `fun h y x => ...`.\n\nFinish with `exact h x y`."
+        "ja": "同じ定理を `by` で書きます。全称の証明は式では関数でしたが、`by` では `intro` を並べるだけで済みます。\n\n`by intro h y x; exact h x y` は「h、y、x の順に受け取って、`h x y` をゴールとして差し出す」と読みます。`;` は手順の区切りです。",
+        "en": "The same theorem with `by`. An expression used a function; with `by` it is just a row of `intro`s.\n\n`by intro h y x; exact h x y` reads “receive h, y, x, then present `h x y` as the goal”. `;` separates steps."
       },
       "hints": {
         "ja": [
-          "`by intro h y x` と一度に取り出せます。",
-          "残りのゴールは `R x y` で、仮定 `h` がそのまま使えます。",
+          "`intro h y x` で3つまとめて受け取れます。",
+          "そのあと `exact h x y` でゴールを埋めます。",
           "`by intro h y x; exact h x y` です。"
         ],
         "en": [
-          "`by intro h y x` takes all three at once.",
-          "The remaining goal is `R x y`, exactly what `h` gives.",
+          "`intro h y x` receives all three at once.",
+          "Then `exact h x y` fills the goal.",
           "`by intro h y x; exact h x y`."
         ]
       }
@@ -4679,8 +4677,8 @@
       ],
       "leanEnvironment": "core-init-v1",
       "title": {
-        "ja": "存在証拠を取り出す（項）",
-        "en": "Unpacking an existential (term)"
+        "ja": "存在から取り出す（式で書く）",
+        "en": "Unpacking an existence, as an expression"
       },
       "trustedDeclaration": "theorem goal_exists_elim (α : Type) (P : α → Prop) (Q : Prop) (f : ∀ x, P x → Q) : (∃ x, P x) → Q",
       "starter": "fun h => ?_",
@@ -4695,18 +4693,18 @@
       ],
       "folder": "chapters/08-terms-and-tactics/05-exists-elim-term",
       "statement": {
-        "ja": "次の問題と同じ定理を、ここでは項で書きます。2問を並べると、項とタクティクがどこで対応するか見えます。\n\n`h : ∃ x, P x` と、「P x の証明から Q を作る」関数 `f` があれば Q が得られます。\n\n`match` で証拠を取り出すと、`x` とその証明が使えます。",
-        "en": "The next problem states the same theorem; here it is written as a term. Put side by side, the two show where a term and a tactic correspond.\n\nGiven `h : ∃ x, P x` and a function `f` building Q from a proof of P x, get Q.\n\nWith `match`, unpack the witness and use `x` and its proof."
+        "ja": "`∃ x, P x` から Q を導きます（第5章と同じ）。ここでは式で書きます。\n\n存在の証明は「証拠とその証明の組」なので、`match` で分解して取り出し、`f` に渡します。",
+        "en": "Derive Q from `∃ x, P x` (as in chapter 5), written as an expression.\n\nAn existence proof is a pair of witness and proof, so destructure it with `match` and pass the parts to `f`."
       },
       "hints": {
         "ja": [
-          "答えは関数で、`h` を受け取ります。",
-          "ペア `⟨x, hx⟩` に分解して `f x hx` とします。",
+          "`h` を分解すると証拠 `x` と証明 `hx` が得られます。",
+          "`f` に `x`、`hx` の順で渡します。",
           "`fun h => match h with | ⟨x, hx⟩ => f x hx` です。"
         ],
         "en": [
-          "The answer is a function of `h`.",
-          "Unpack the pair `⟨x, hx⟩` and write `f x hx`.",
+          "Destructuring `h` gives the witness `x` and the proof `hx`.",
+          "Pass `x` and then `hx` to `f`.",
           "`fun h => match h with | ⟨x, hx⟩ => f x hx`."
         ]
       }
@@ -4721,8 +4719,8 @@
       ],
       "leanEnvironment": "core-init-v1",
       "title": {
-        "ja": "存在証拠を取り出す（タクティク）",
-        "en": "Unpacking an existential (tactics)"
+        "ja": "存在から取り出す（`by` で書く）",
+        "en": "Unpacking an existence, with `by`"
       },
       "trustedDeclaration": "theorem goal_exists_elim_by (α : Type) (P : α → Prop) (Q : Prop) (f : ∀ x, P x → Q) : (∃ x, P x) → Q",
       "starter": "by\n  ?_",
@@ -4738,19 +4736,19 @@
       ],
       "folder": "chapters/08-terms-and-tactics/06-exists-elim-by",
       "statement": {
-        "ja": "前の問題と同じ定理です。`intro h` の後に `cases h` で存在証拠を分解します。\n\n項版の `match` が、タクティク版の `cases` に対応します。",
-        "en": "The same theorem as the previous problem. After `intro h`, decompose the existential evidence with `cases h`.\n\nThe `match` of the term version corresponds to `cases` here."
+        "ja": "同じ定理を `by` で書きます。`cases h with | intro x hx => …` が、式の `match h with | ⟨x, hx⟩ => …` にあたります。\n\n`cases` は「この値で場合分けする」というタクティクで、組や存在の証明を分解するのに使います。",
+        "en": "The same theorem with `by`. `cases h with | intro x hx => …` corresponds to the expression's `match h with | ⟨x, hx⟩ => …`.\n\n`cases` splits on a value: it breaks pairs and existence proofs apart."
       },
       "hints": {
         "ja": [
-          "`by intro h` で始めます。",
-          "`cases h with | intro x hx => ...` で分解します。",
-          "```lean\nby\n  intro h\n  cases h with\n  | intro x hx => exact f x hx\n```"
+          "`intro h` で受け取ります。",
+          "`cases h with | intro x hx => …` で証拠と証明に分けます。",
+          "`exact f x hx` です。"
         ],
         "en": [
-          "Start with `by intro h`.",
-          "Decompose with `cases h with | intro x hx => ...`.",
-          "```lean\nby\n  intro h\n  cases h with\n  | intro x hx => exact f x hx\n```"
+          "Receive with `intro h`.",
+          "Split with `cases h with | intro x hx => …`.",
+          "`exact f x hx`."
         ]
       }
     },
@@ -4764,8 +4762,8 @@
       ],
       "leanEnvironment": "core-init-v1",
       "title": {
-        "ja": "論理和の両側から（項）",
-        "en": "Both sides of a disjunction (term)"
+        "ja": "場合分け（式で書く）",
+        "en": "Proof by cases, as an expression"
       },
       "trustedDeclaration": "theorem goal_or_elim_both (P Q R : Prop) (h : P ∨ Q) (f : P → R) (g : Q → R) : R",
       "starter": "?_",
@@ -4781,19 +4779,19 @@
       ],
       "folder": "chapters/08-terms-and-tactics/07-or-elim-both-term",
       "statement": {
-        "ja": "次の問題と同じ定理を、ここでは項で書きます。2問を並べると、項とタクティクがどこで対応するか見えます。\n\n`h : P ∨ Q` と、両側から R を作る関数 `f`、`g` があります。R の証明が得られます。\n\n場合分けは `Or.elim` が担当します。",
-        "en": "The next problem states the same theorem; here it is written as a term. Put side by side, the two show where a term and a tactic correspond.\n\nGiven `h : P ∨ Q` and functions `f`, `g` building R from each side, produce a proof of R.\n\n`Or.elim` does the case split."
+        "ja": "`P ∨ Q` と、両側から R を作る関数 `f`、`g` から R を導きます（第4章と同じ）。ここでは式で書きます。\n\n`Or.elim h f g` が「場合分けして、左なら f、右なら g」を1つの式にしたものです。`match` で書いても同じです。",
+        "en": "From `P ∨ Q` with functions `f` and `g` that build R from either side, derive R (as in chapter 4), written as an expression.\n\n`Or.elim h f g` folds “split, then f on the left and g on the right” into one expression; `match` is equivalent."
       },
       "hints": {
         "ja": [
-          "`Or.elim` は3つの引数を取ります。",
-          "まず `h`、次に左用の `f`、右用の `g` です。",
-          "`Or.elim h f g` です。"
+          "場合分けを1つの関数で表します。",
+          "`Or.elim` に `h`、`f`、`g` を渡します。",
+          "`Or.elim h f g` です（`match` でも可）。"
         ],
         "en": [
-          "`Or.elim` takes three arguments.",
-          "First `h`, then `f` for the left, then `g` for the right.",
-          "`Or.elim h f g`."
+          "One function expresses the case split.",
+          "Give `h`, `f`, `g` to `Or.elim`.",
+          "`Or.elim h f g` (`match` also works)."
         ]
       }
     },
@@ -4807,8 +4805,8 @@
       ],
       "leanEnvironment": "core-init-v1",
       "title": {
-        "ja": "論理和の両側から（タクティク）",
-        "en": "Both sides of a disjunction (tactics)"
+        "ja": "場合分け（`by` で書く）",
+        "en": "Proof by cases, with `by`"
       },
       "trustedDeclaration": "theorem goal_or_elim_both_by (P Q R : Prop) (h : P ∨ Q) (f : P → R) (g : Q → R) : R",
       "starter": "by\n  ?_",
@@ -4824,19 +4822,19 @@
       ],
       "folder": "chapters/08-terms-and-tactics/08-or-elim-both-by",
       "statement": {
-        "ja": "前の問題と同じ定理です。`cases h` で左の場合と右の場合に分かれます。\n\n各場合で対応する関数 `f` / `g` を `exact` します。",
-        "en": "The same theorem as the previous problem. `cases h` splits into a left and a right case.\n\nIn each case `exact` the matching function `f` / `g`."
+        "ja": "同じ定理を `by` で書きます。`cases h with | inl hp => … | inr hq => …` が場合分けで、式の `match h with | .inl hp => … | .inr hq => …` にあたります。\n\n`inl` / `inr` は「左だった場合／右だった場合」の名前です。",
+        "en": "The same theorem with `by`. `cases h with | inl hp => … | inr hq => …` is the case split corresponding to `match h with | .inl hp => … | .inr hq => …`.\n\n`inl` / `inr` name the left and right cases."
       },
       "hints": {
         "ja": [
-          "`by cases h with` で始めます。",
-          "2つの場合を `| inl hp => ...`、`| inr hq => ...` と書きます。",
-          "```lean\nby cases h with\n  | inl hp => exact f hp\n  | inr hq => exact g hq\n```"
+          "`cases h with` で左右に分かれます。",
+          "左なら `exact f hp`、右なら `exact g hq`。",
+          "`by cases h with | inl hp => exact f hp | inr hq => exact g hq` です。"
         ],
         "en": [
-          "Start with `by cases h with`.",
-          "Write the two cases as `| inl hp => ...` and `| inr hq => ...`.",
-          "```lean\nby cases h with\n  | inl hp => exact f hp\n  | inr hq => exact g hq\n```"
+          "`cases h with` splits into left and right.",
+          "Left: `exact f hp`; right: `exact g hq`.",
+          "`by cases h with | inl hp => exact f hp | inr hq => exact g hq`."
         ]
       }
     },
@@ -4850,8 +4848,8 @@
       ],
       "leanEnvironment": "core-init-v1",
       "title": {
-        "ja": "等号で証明を運ぶ（項）",
-        "en": "Transporting a proof (term)"
+        "ja": "等号で置き換える（式で書く）",
+        "en": "Rewriting with an equation, as an expression"
       },
       "trustedDeclaration": "theorem goal_subst_forward (P : Nat → Prop) (n m : Nat) (h : n = m) (hn : P n) : P m",
       "starter": "?_",
@@ -4866,18 +4864,18 @@
       ],
       "folder": "chapters/08-terms-and-tactics/09-subst-forward-term",
       "statement": {
-        "ja": "次の問題と同じ定理を、ここでは項で書きます。2問を並べると、項とタクティクがどこで対応するか見えます。\n\n`h : n = m` と `hn : P n` から `P m` を作ります。`n` と `m` は等しいので、証明を移しても型が合います。\n\n`h ▸ hn` は、等式 `h` を使って証明 `hn` の型を `P n` から `P m` へ運ぶ書き方です。",
-        "en": "The next problem states the same theorem; here it is written as a term. Put side by side, the two show where a term and a tactic correspond.\n\nFrom `h : n = m` and `hn : P n`, build `P m`. Since `n` and `m` are equal, the proof can be transported.\n\n`h ▸ hn` transports the proof `hn` along the equality `h`, from `P n` to `P m`."
+        "ja": "`h : n = m` と `hn : P n` から `P m` を導きます（第6章と同じ）。式では `h ▸ hn` でした。\n\n`▸` は「この等号で置き換える」記号です。",
+        "en": "From `h : n = m` and `hn : P n`, derive `P m` (as in chapter 6). As an expression that was `h ▸ hn`.\n\n`▸` is the “rewrite with this equation” symbol."
       },
       "hints": {
         "ja": [
-          "`congrArg P h` の型を確認します。",
-          "`h ▸ hn` は等式 `h` を使って証明を運びます。",
+          "`P n` の n を m に置き換えます。",
+          "置換の記号は `▸`。",
           "`h ▸ hn` です。"
         ],
         "en": [
-          "Check the type of `congrArg P h`.",
-          "`h ▸ hn` transports a proof along the equality `h`.",
+          "Replace the n in `P n` by m.",
+          "The rewrite symbol is `▸`.",
           "`h ▸ hn`."
         ]
       }
@@ -4892,8 +4890,8 @@
       ],
       "leanEnvironment": "core-init-v1",
       "title": {
-        "ja": "等号で証明を運ぶ（タクティク）",
-        "en": "Transporting a proof (tactics)"
+        "ja": "等号で置き換える（`by` で書く）",
+        "en": "Rewriting with an equation, with `by`"
       },
       "trustedDeclaration": "theorem goal_subst_forward_by (P : Nat → Prop) (n m : Nat) (h : n = m) (hn : P n) : P m",
       "starter": "by\n  ?_",
@@ -4909,18 +4907,18 @@
       ],
       "folder": "chapters/08-terms-and-tactics/10-subst-forward-by",
       "statement": {
-        "ja": "前の問題と同じ定理です。`rw [← h]` はゴールの `m` を `n` に戻します。\n\nその後は `exact hn` です。項版の `h ▸ hn` が、タクティク版の書き換えに対応します。",
-        "en": "The same theorem as the previous problem. `rw [← h]` rewrites the `m` in the goal back to `n`.\n\nThen `exact hn` finishes. The term `h ▸ hn` corresponds to rewriting here."
+        "ja": "同じ定理を `by` で書きます。`rw [← h]` は「`h` の等式を逆向きに使って書き換える」タクティクで、ゴール `P m` の `m` を `n` に変えて `P n` にします。\n\n`←` は等式の向きを逆にする記号です。`h : n = m` を逆向きに使うと `m → n` の置き換えになります。",
+        "en": "The same theorem with `by`. `rw [← h]` rewrites using the equation `h` in the reverse direction, turning the goal `P m` into `P n`.\n\n`←` reverses an equation: `h : n = m` used backwards rewrites `m` to `n`."
       },
       "hints": {
         "ja": [
-          "ゴールは `P m`、`hn` は `P n` です。向きを考えます。",
-          "`← h` で `m` を `n` に戻します。",
+          "ゴールは `P m`、手元は `P n`。`m` を `n` に書き換えます。",
+          "`rw [← h]` でゴールが `P n` になります。",
           "`by rw [← h]; exact hn` です。"
         ],
         "en": [
-          "The goal is `P m` and `hn` has type `P n`. Mind the direction.",
-          "`← h` rewrites `m` back to `n`.",
+          "The goal is `P m` and you hold `P n`: rewrite `m` to `n`.",
+          "`rw [← h]` turns the goal into `P n`.",
           "`by rw [← h]; exact hn`."
         ]
       }

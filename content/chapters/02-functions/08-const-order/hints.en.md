@@ -1,8 +1,8 @@
-Return the first argument.
+Which proof has to be returned? There are two arguments.
 
 ---
 
-The second is unused.
+Return the first one; the second is unused.
 
 ---
 

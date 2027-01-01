@@ -1,9 +1,9 @@
-`hg` を `f a` と `f b` に適用します。
+示すのは `a = b` です。手元の等式は `g (f a) = g (f b)`。
 
 ---
 
-得られた等式に `hf` を適用します。
+まず `hg` で `f a = f b` に戻します: `hg (f a) (f b) h`。
 
 ---
 
-`fun a b h => hf a b (hg (f a) (f b) h)` です。
+その結果を `hf` に渡します: `hf a b (hg (f a) (f b) h)`。

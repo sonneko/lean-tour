@@ -1,8 +1,8 @@
-Read `¬False` as `False → False`.
+Rewrite `¬False` with `→`: the input and the output have the same type.
 
 ---
 
-The goal type equals the input type.
+A function returning its input is enough.
 
 ---
 

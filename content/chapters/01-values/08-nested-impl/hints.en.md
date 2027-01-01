@@ -1,9 +1,9 @@
-The answer is a function: start with `fun hp => ...`.
+Work from the inside out: P → Q → R.
 
 ---
 
-`hpq hp` is a proof of Q; feed it to `hqr`.
+`hpq hp` has type Q; hand it straight to `hqr`.
 
 ---
 
-`fun hp => hqr (hpq hp)`.
+`fun hp => hqr (hpq hp)` (`hqr ∘ hpq` is the same).

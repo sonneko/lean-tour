@@ -1,8 +1,8 @@
-`f h` is a proof of Q.
+Assemble the expression from the inside; the innermost piece is `h`.
 
 ---
 
-Pass it to `g`.
+`f h` has type Q; hand it to `g`.
 
 ---
 

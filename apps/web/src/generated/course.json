@@ -5,12 +5,12 @@
       "number": 1,
       "id": "values",
       "title": {
-        "ja": "値・型・命題・証明",
-        "en": "Values, types, propositions and proofs"
+        "ja": "命題と証明",
+        "en": "Propositions and proofs"
       },
       "summary": {
-        "ja": "値には型があり、命題は真か偽かが決まる主張です。この章では、証明を「値」として書く感覚をつかみます。",
-        "en": "Every value has a type, and a proposition is a claim that is true or false. This chapter builds the sense that a proof is a value."
+        "ja": "数学の命題を、コンピュータが検査できる形で証明します。まず画面の見方と、いちばん簡単な命題 `True` の証明から。プログラミングの経験は要りません。",
+        "en": "We prove mathematical statements in a form a computer can check. Start with the screen and the simplest proposition, `True`. No programming background is needed."
       },
       "prerequisites": []
     },
@@ -18,12 +18,12 @@
       "number": 2,
       "id": "functions",
       "title": {
-        "ja": "関数と含意",
-        "en": "Functions and implication"
+        "ja": "「ならば」と関数",
+        "en": "“If … then” and functions"
       },
       "summary": {
-        "ja": "命題 `P → Q` の証明は、P の証明を受け取って Q の証明を返す関数です。関数の合成に慣れましょう。",
-        "en": "A proof of `P → Q` is a function taking a proof of P and returning a proof of Q. We practise composing such functions."
+        "ja": "「P ならば Q」の証明は、P の証明を受け取って Q の証明を返す関数です。高校数学の十分条件の感覚のまま読めます。",
+        "en": "A proof of “P implies Q” is a function taking a proof of P to a proof of Q: the same reading as a sufficient condition in school mathematics."
       },
       "prerequisites": [
         1
@@ -33,12 +33,12 @@
       "number": 3,
       "id": "conjunction",
       "title": {
-        "ja": "連言",
-        "en": "Conjunction"
+        "ja": "「かつ」（連言）",
+        "en": "“And” (conjunction)"
       },
       "summary": {
-        "ja": "`P ∧ Q` は「P かつ Q」です。作り方はペア、取り出し方は射影です。",
-        "en": "`P ∧ Q` means both P and Q. Build it with a pair; take it apart with projections."
+        "ja": "`P ∧ Q` は「P かつ Q」。証明は2つの証明の組で、使うときは成分を取り出します。同値 `↔` も同じ形です。",
+        "en": "`P ∧ Q` means both. A proof is a pair of proofs, and you take a component to use one. Equivalence `↔` has the same shape."
       },
       "prerequisites": [
         2
@@ -48,12 +48,12 @@
       "number": 4,
       "id": "disjunction",
       "title": {
-        "ja": "論理和・否定・偽",
-        "en": "Disjunction, negation and False"
+        "ja": "「または」・否定・矛盾",
+        "en": "“Or”, negation and contradiction"
       },
       "summary": {
-        "ja": "`P ∨ Q`、「P でない」こと、そして偽の命題 `False` の扱いを学びます。",
-        "en": "`P ∨ Q`, negation and `False`: proving a disjunction, discarding one side, and deriving anything from a contradiction."
+        "ja": "`P ∨ Q` は「P または Q」、`¬P` は「P でない」、`False` は矛盾です。場合分けと、矛盾から何でも導ける規則を学びます。",
+        "en": "`P ∨ Q` is “P or Q”, `¬P` is “not P”, and `False` is contradiction: case splits, and the rule that anything follows from a contradiction."
       },
       "prerequisites": [
         3
@@ -63,12 +63,12 @@
       "number": 5,
       "id": "quantifiers",
       "title": {
-        "ja": "全称と存在",
-        "en": "Forall and exists"
+        "ja": "「すべて」と「ある」",
+        "en": "“For all” and “there exists”"
       },
       "summary": {
-        "ja": "∀ は「すべてについて」、∃ は「存在する」。証明は関数であり、証拠はペアです。",
-        "en": "`∀` means for all and `∃` means there exists. A proof is a function; evidence is a pair."
+        "ja": "`∀` は「すべての」、`∃` は「ある（存在する）」。∀ の証明は関数、∃ の証明は証拠とその確認の組です。",
+        "en": "`∀` means for all and `∃` means there exists. A proof of ∀ is a function; a proof of ∃ is a witness together with its check."
       },
       "prerequisites": [
         4
@@ -78,12 +78,12 @@
       "number": 6,
       "id": "equality",
       "title": {
-        "ja": "等式と計算",
+        "ja": "等号と計算",
         "en": "Equality and computation"
       },
       "summary": {
-        "ja": "等式は対称で推移し、置換できます。定義的に等しい項はカーネルが同じものとして扱います。",
-        "en": "Equalities are symmetric and transitive, and they substitute. The kernel treats definitionally equal terms as the same."
+        "ja": "等号は対称・推移し、片側を他方に置き換えられます。定義に沿って計算すれば同じになる2つの式は、Lean では初めから同じものです。",
+        "en": "Equality is symmetric, transitive, and lets you replace one side by the other. Two expressions that compute to the same thing are already the same for Lean."
       },
       "prerequisites": [
         5
@@ -93,12 +93,12 @@
       "number": 7,
       "id": "nat",
       "title": {
-        "ja": "自然数と帰納法",
-        "en": "Nat and induction"
+        "ja": "自然数と数学的帰納法",
+        "en": "Natural numbers and induction"
       },
       "summary": {
-        "ja": "自然数は 0 と後者から作られます。帰納法は `induction` タクティクで書き、計算と線形算術には `simp` と `omega` も使います。最初の1問だけ、対応する `Nat.rec` の項も示します。",
-        "en": "Nat is built from 0 and successors. Induction is written with the `induction` tactic, with `simp` and `omega` for computation and linear arithmetic. Only the first problem also shows the matching `Nat.rec` term."
+        "ja": "自然数は 0 と「+1」から作られます。数学的帰納法は `induction` で書き、計算は `simp`、一次の不等式は `omega` が片づけます。ここから `by` で手順を書く書き方（タクティク）も使えます。",
+        "en": "The naturals are built from 0 and +1. Induction is written with `induction`; `simp` handles computation and `omega` linear arithmetic. From here you may also write proofs as steps in a `by` block (tactics)."
       },
       "prerequisites": [
         6
@@ -108,12 +108,12 @@
       "number": 8,
       "id": "terms-and-tactics",
       "title": {
-        "ja": "証明項とタクティク",
-        "en": "Terms and tactics"
+        "ja": "2通りの書き方",
+        "en": "Two ways to write a proof"
       },
       "summary": {
-        "ja": "同じ定理を、項とタクティクの両方で書きます。`intro` がラムダ、`cases` が `match`、`exact` が項の指定、`rw` が置換に当たることを見ます。",
-        "en": "The same theorem written as a term and with tactics. See how `intro`, `cases`, `exact` and `rw` correspond to lambdas, `match`, constructors and substitution."
+        "ja": "同じ定理を、式で書く方法と `by` で手順を書く方法の2通りで証明します。`intro` は関数、`cases` は場合分け、`exact` は式の指定にあたります。",
+        "en": "The same theorem proved twice: once as an expression, once as steps in a `by` block. `intro` is a function, `cases` a case split, `exact` naming an expression."
       },
       "prerequisites": [
         7
@@ -123,12 +123,12 @@
       "number": 9,
       "id": "classical",
       "title": {
-        "ja": "古典論理と信頼",
-        "en": "Classical logic and trust"
+        "ja": "背理法と古典論理",
+        "en": "Proof by contradiction and classical logic"
       },
       "summary": {
-        "ja": "古典論理は公理に依存します。どの公理を使ったかが証明の信頼を決めます。形式化と意図の違いも学びます。",
-        "en": "Classical logic rests on axioms; which axioms a proof used decides how much to trust it. We also separate formal statements from intentions."
+        "ja": "「P または P でない」は、ここまでの構成的な論理では示せません。公理として認めると何が示せるようになるか、そして使った公理が判定結果にどう出るかを見ます。",
+        "en": "“P or not P” cannot be proved in the constructive logic used so far. We see what becomes provable once it is accepted as an axiom, and how the axioms used show up in the verdict."
       },
       "prerequisites": [
         8
@@ -138,12 +138,12 @@
       "number": 10,
       "id": "combined-terms",
       "title": {
-        "ja": "総合演習（項）",
-        "en": "Combined exercises (terms)"
+        "ja": "総合演習",
+        "en": "Combined exercises"
       },
       "summary": {
-        "ja": "第7・8章のタクティクを離れて、証明項だけで組み立てます。古典論理の章で見た公理への依存も意識しながら進みます。",
-        "en": "Leave the tactics of chapters 7–8 behind and assemble everything from proof terms, mindful of axiom dependence as in the classical-logic chapter."
+        "ja": "これまでの道具を組み合わせます。どの定理がどの章の内容に対応するかを確かめながら進めてください。",
+        "en": "Everything so far, combined. Each exercise points back to the chapter whose idea it uses."
       },
       "prerequisites": [
         9
@@ -175,19 +175,19 @@
       ],
       "folder": "chapters/01-values/01-true-intro",
       "statement": {
-        "ja": "命題 `True` は常に成り立ちます。証明は「`True` という型の値」です。\n\n`True` の値をひとつ作るコンストラクタが `True.intro` です。下の穴 `?_` を埋めて、`True` の証明を書きましょう。",
-        "en": "The proposition `True` always holds. A proof is a value of type `True`.\n\n`True.intro` is the constructor that makes such a value. Fill the hole `?_` below."
+        "ja": "ここが出発点です。画面には、示すべき**ゴール**（goal）が1つ表示されています。今回は `True`、「真である」という命題です。上にある **仮定**（hypotheses）は、この問題では空です。\n\nエディタの `?_` は**穴**で、ここに証明を書きます。`True` は証明の作り方が1通りしかない、いちばん簡単な命題で、その証明の名前は `True.intro` です。書き終えたら「判定する」を押してください。合格すれば先へ進めます。ヒントは「ヒント」ボタンで1段ずつ開きます。\n\nプログラミングの経験はいりません。必要な記号は出てきたときに説明します。",
+        "en": "This is where we start. The screen shows one **goal**: the proposition to prove. Here it is `True`. The **hypotheses** above it are empty for this problem.\n\nThe `?_` in the editor is a **hole**: you write the proof there. `True` is the simplest proposition — it has exactly one proof, called `True.intro`. Press \"Check\" when you are done; hints open one at a time under \"Hint\".\n\nNo programming background is needed. Each symbol is explained when it first appears."
       },
       "hints": {
         "ja": [
-          "証明として何を置くかを考えます。型は `True` です。",
-          "`True` のコンストラクタは `True.intro` という名前でした。",
-          "`True.intro` と書いて穴を置き換えます。"
+          "まずゴールを読みます。どんな型の証明が求められているか、確認してください。",
+          "`True` の証明は `True.intro` という名前で用意されています。",
+          "`?_` を `True.intro` に置き換えて判定します。"
         ],
         "en": [
-          "Think about what belongs there. The type is `True`.",
-          "The constructor of `True` is named `True.intro`.",
-          "Replace the hole with `True.intro`."
+          "Read the goal first: what kind of proof is being asked for?",
+          "The proof of `True` is named `True.intro`.",
+          "Replace `?_` by `True.intro` and check."
         ]
       }
     },
@@ -217,19 +217,19 @@
       ],
       "folder": "chapters/01-values/02-identity-prop",
       "statement": {
-        "ja": "`P → P` は「P の証明を受け取って P の証明を返す関数」です。入力をそのまま返せば十分です。\n\n`fun h => ...` は関数を作る記法です。`h` は P の証明として使えます。",
-        "en": "`P → P` is \"a function taking a proof of P and returning a proof of P\". Returning the input unchanged is enough.\n\n`fun h => ...` builds a function, and `h` is a proof of P."
+        "ja": "`P → P` は「P ならば P」です。この記号の読み方は第2章の主題ですが、ここでは関数と同じ形だとだけ覚えてください。証明は「P の証明を受け取って、P の証明を返す関数」です。\n\nLean で関数を書くときは `fun h => …` と書きます。`h` は受け取った P の証明につけた名前です。返すべきものも P の証明なので、受け取ったものをそのまま返せば証明になります。",
+        "en": "`P → P` reads \"if P then P\". Chapter 2 is about that symbol; for now, notice it has the shape of a function. A proof is a function taking a proof of P and returning a proof of P.\n\nIn Lean a function is written `fun h => …`, where `h` names the received proof of P. What must be returned is again a proof of P, so returning what you received is the proof."
       },
       "hints": {
         "ja": [
-          "`...` の部分には P の証明が必要です。手元にあるのは何でしょう?",
-          "引数 `h` の型は P です。求める型も P です。",
-          "`h` をそのまま返します。"
+          "`fun h => ?_` の `h` には、何の証明が入っているでしょう。仮定の欄と見比べてください。",
+          "ゴールは P、手元にある `h` も P の証明です。",
+          "`?_` を `h` に置き換えます。"
         ],
         "en": [
-          "The body needs a proof of P. What do you have at hand?",
-          "The argument `h` has type P. The goal is also P.",
-          "Return `h` itself."
+          "What proof does the `h` in `fun h => ?_` stand for? Compare with the hypotheses.",
+          "The goal is P and `h` is a proof of P.",
+          "Replace `?_` by `h`."
         ]
       }
     },
@@ -260,19 +260,19 @@
       ],
       "folder": "chapters/01-values/03-const-fn",
       "statement": {
-        "ja": "この関数は P の証明と Q の証明を受け取り、P の証明を返します。Q の引数に名前を付ける必要はありません。\n\n使わない引数は `_` と書けます。",
-        "en": "This function receives a proof of P and a proof of Q, and returns the proof of P. The Q argument needs no name.\n\nAn unused argument can be written `_`."
+        "ja": "`P → Q → P` は「P ならば、Q ならば P」です。関数を返す関数で、P の証明と Q の証明を受け取り、P の証明を返します。\n\n引数が2つあるので `fun hp hq => …` と並べて書けます。ただし今回は Q の証明を使いません。使わない引数は `_` と書いて、名前を付けないことにできます。",
+        "en": "`P → Q → P` reads \"if P, then if Q, then P\": a function returning a function. It takes a proof of P and a proof of Q and returns a proof of P.\n\nTwo arguments are written side by side, `fun hp hq => …`. The proof of Q is not needed here, and an unused argument can be written `_` instead of being named."
       },
       "hints": {
         "ja": [
-          "返すのは最初の引数です。2番目の引数は使わなくて良いはずです。",
-          "使わない引数を `_` と書けます。",
-          "`fun hp _ => hp` とします。"
+          "2つ受け取るうち、返すべきはどちらの証明でしょう。",
+          "2つ目の引数 Q は使いません。`_` と書けます。",
+          "`fun hp _ => hp` です。"
         ],
         "en": [
-          "Return the first argument. The second one need not be used.",
-          "An unused argument can be written `_`.",
-          "Write `fun hp _ => hp`."
+          "Of the two arguments, which proof has to come back?",
+          "The second argument Q is unused; `_` works for it.",
+          "`fun hp _ => hp`."
         ]
       }
     },
@@ -302,60 +302,18 @@
       ],
       "folder": "chapters/01-values/04-not-false",
       "statement": {
-        "ja": "`¬P` は `P → False` の略記です。否定は「P の証明を受け取って `False` を返す関数」のことで、`¬False` はその P に `False` を入れた `False → False` にあたります。\n\n`False → False` の証明は、入力をそのまま返す関数で作れます。",
-        "en": "`¬P` is notation for `P → False`: a negation is a function taking a proof of P to `False`. So `¬False` is `False → False`.\n\nA proof of `False → False` is the function returning its input."
+        "ja": "`¬P` は「P でない」という命題で、定義は `P → False` です。`False` は「矛盾」、つまり絶対に成り立たない命題を表します。したがって否定の証明は「P の証明を受け取ったら矛盾を作り出す関数」になります。\n\n`¬False` は `False → False` のことです。矛盾を受け取って矛盾を返す関数なので、受け取ったものをそのまま返せばすみます。",
+        "en": "`¬P` means \"not P\", and its definition is `P → False`, where `False` is contradiction: the proposition that can never hold. So a proof of a negation is a function that turns a proof of P into a contradiction.\n\n`¬False` is `False → False`. Taking a contradiction and giving it back is exactly the function needed."
       },
       "hints": {
         "ja": [
-          "`¬False` を `False → False` と読み直します。",
-          "求める型は入力と同じです。",
+          "`¬False` を `→` の形に読み直すと、入力と出力は同じ型になります。",
+          "入力をそのまま返す関数で足ります。",
           "`fun h => h` です。"
         ],
         "en": [
-          "Read `¬False` as `False → False`.",
-          "The goal type equals the input type.",
-          "`fun h => h`."
-        ]
-      }
-    },
-    {
-      "schemaVersion": 1,
-      "id": "true-to-true",
-      "contentVersion": 1,
-      "chapter": 1,
-      "prerequisites": [
-        "not-false"
-      ],
-      "leanEnvironment": "core-init-v1",
-      "title": {
-        "ja": "真から真へ",
-        "en": "True to True"
-      },
-      "trustedDeclaration": "theorem goal_tt : True → True",
-      "starter": "fun h => ?_",
-      "policy": {
-        "forbiddenConstants": [],
-        "permittedAxioms": [],
-        "allowTactics": false,
-        "maxHeartbeats": 200000
-      },
-      "solutions": [
-        "fun h => h"
-      ],
-      "folder": "chapters/01-values/05-true-to-true",
-      "statement": {
-        "ja": "`True → True` の証明も、入力を返す関数です。仮定をひとつ受けて、それを返します。\n\n`True` の証明は `True.intro` だけなので、受け取った証明をそのまま返せば型が合います。",
-        "en": "A proof of `True → True` is also the function returning its input. Take the hypothesis and give it back.\n\n`True` has a single proof, `True.intro`, so handing the received proof back is enough."
-      },
-      "hints": {
-        "ja": [
-          "関数を作り、受け取った引数を返します。",
-          "引数の型は `True`、返す型も `True` です。中身を調べる必要はありません。",
-          "`fun h => h` です。"
-        ],
-        "en": [
-          "Build a function and return its argument.",
-          "The argument has type `True`, and so does the result; there is nothing inside to inspect.",
+          "Rewrite `¬False` with `→`: the input and the output have the same type.",
+          "A function returning its input is enough.",
           "`fun h => h`."
         ]
       }
@@ -366,7 +324,7 @@
       "contentVersion": 1,
       "chapter": 1,
       "prerequisites": [
-        "true-to-true"
+        "not-false"
       ],
       "leanEnvironment": "core-init-v1",
       "title": {
@@ -386,19 +344,19 @@
       ],
       "folder": "chapters/01-values/06-eq-refl-nat",
       "statement": {
-        "ja": "`3 = 3` の証明は「両辺が同じ値である」ことを示すことです。`Eq.refl 3` がその証明です。\n\n`rfl` は `Eq.refl` の略記です。ここでは何が起きているか見えるように、`Eq.refl` と書いてみます。",
-        "en": "A proof of `3 = 3` says the two sides are the same value. `Eq.refl 3` is such a proof.\n\n`rfl` is the abbreviation of `Eq.refl`. Here we write `Eq.refl` out, so that what happens is visible."
+        "ja": "`3 = 3` を証明します。`=` の証明は「左辺と右辺は同じものだ」という証拠で、`Eq.refl 3`（「3 は 3 に等しい」）で作れます。\n\n`rfl` と略しても同じ証明になります。ここでは何をしているか見えるように、名前を省略せずに書いてみましょう。",
+        "en": "Prove `3 = 3`. A proof of `=` is evidence that the two sides are the same thing, built with `Eq.refl 3` (\"3 equals 3\").\n\nWriting `rfl` gives the same proof. Here we spell the name out so that it is visible what is happening."
       },
       "hints": {
         "ja": [
-          "左辺と右辺はどちらも 3 です。",
-          "`Eq.refl` は「自分自身と等しい」という証明です。引数は値です。",
-          "`Eq.refl 3` と書きます。"
+          "両辺はどちらも 3 です。",
+          "「x は x に等しい」の証明は `Eq.refl x` です。引数はその x です。",
+          "`Eq.refl 3` です（`rfl` と書いても同じです）。"
         ],
         "en": [
           "Both sides are 3.",
-          "`Eq.refl` proves a value equal to itself; its argument is the value.",
-          "Write `Eq.refl 3`."
+          "The proof of 'x equals x' is `Eq.refl x`, whose argument is that x.",
+          "`Eq.refl 3` (`rfl` also works)."
         ]
       }
     },
@@ -429,19 +387,19 @@
       ],
       "folder": "chapters/01-values/07-eq-refl-prop",
       "statement": {
-        "ja": "どんな命題 P も `P = P` と等しくなります。証明は `Eq.refl` です。\n\n`Eq.refl _` と引数を穴にしても、型から推測できるときは受理されます。",
-        "en": "Every proposition P satisfies `P = P`, proved by `Eq.refl`.\n\nWriting `Eq.refl _` also works when the type determines the hole."
+        "ja": "命題どうしも `=` で比べられます。`P = P` は「命題 P と命題 P は同じ」という主張で、証明は `Eq.refl P` です。\n\n`Eq.refl` の引数は「同じだと言いたいもの」で、数でも命題でもかまいません。引数の位置を `_` にすると、Lean がゴールから推測して埋めてくれます。",
+        "en": "Propositions can be compared with `=` too. `P = P` says the proposition P is the proposition P; its proof is `Eq.refl P`.\n\nThe argument of `Eq.refl` is whatever should be equal to itself — a number, a proposition, anything. Writing `_` in that position lets Lean infer it from the goal."
       },
       "hints": {
         "ja": [
-          "示すのは `P = P` です。",
-          "`Eq.refl` を使います。引数は P です。",
-          "`Eq.refl P` です。"
+          "示すのは `P = P` です。左辺と右辺は同じ P。",
+          "`Eq.refl` の引数は P です。",
+          "`Eq.refl P` です（`Eq.refl _` でも通ります）。"
         ],
         "en": [
-          "Prove `P = P`.",
-          "Use `Eq.refl` with argument P.",
-          "`Eq.refl P`."
+          "The goal is `P = P`; both sides are P.",
+          "The argument of `Eq.refl` is P.",
+          "`Eq.refl P` (`Eq.refl _` works too)."
         ]
       }
     },
@@ -478,19 +436,19 @@
       ],
       "folder": "chapters/01-values/08-nested-impl",
       "statement": {
-        "ja": "P から Q へ、Q から R への関数があれば、P から R への関数が作れます。これは関数の合成です。\n\nまず P の証明を使って Q の証明を作り、次にそれを R の証明に変えます。",
-        "en": "Given functions P → Q and Q → R, build P → R by composing them.\n\nFirst turn the proof of P into a proof of Q, then into a proof of R."
+        "ja": "`hpq : P → Q` と `hqr : Q → R` から `P → R` を作ります。数学の言葉では「P なら Q」「Q なら R」から「P なら R」を導く、三段論法です。\n\n`fun hp => …` で P の証明を受け取ったら、まず `hpq hp` で Q の証明を作り、それを `hqr` に渡すと R の証明になります。`f x` は「関数 `f` に `x` を渡す」という意味の書き方です。",
+        "en": "From `hpq : P → Q` and `hqr : Q → R`, build `P → R`: if P implies Q, and Q implies R, then P implies R.\n\nAfter `fun hp => …` takes a proof of P, `hpq hp` gives a proof of Q, and handing that to `hqr` gives a proof of R. Writing `f x` means \"pass `x` to the function `f`\"."
       },
       "hints": {
         "ja": [
-          "答えは関数です。`fun hp => ...` で始めます。",
-          "`hpq hp` は Q の証明です。それを `hqr` に渡します。",
-          "`fun hp => hqr (hpq hp)` です。"
+          "内側から順に進みます: P → Q → R。",
+          "`hpq hp` の型は Q です。それをそのまま `hqr` に渡します。",
+          "`fun hp => hqr (hpq hp)` です（`hqr ∘ hpq` でも同じ）。"
         ],
         "en": [
-          "The answer is a function: start with `fun hp => ...`.",
-          "`hpq hp` is a proof of Q; feed it to `hqr`.",
-          "`fun hp => hqr (hpq hp)`."
+          "Work from the inside out: P → Q → R.",
+          "`hpq hp` has type Q; hand it straight to `hqr`.",
+          "`fun hp => hqr (hpq hp)` (`hqr ∘ hpq` is the same)."
         ]
       }
     },
@@ -520,19 +478,19 @@
       ],
       "folder": "chapters/01-values/09-bool-and-true",
       "statement": {
-        "ja": "`b && true = b` をすべてのブール値 `b` について示します。`b` は変数ですが、`true` と `false` の2通りの値しか持ちません。\n\n`match` で場合分けすると、各場合の両辺は計算で揃います。",
-        "en": "Prove `b && true = b` for every boolean `b`. A variable, but `b` takes only two values: `true` and `false`.\n\nCase-split with `match`; in each case both sides compute to the same value."
+        "ja": "ここからは「データ」の話です。`Bool` は `true`（真）と `false`（偽）の2つの値だけを持つ型で、`b : Bool` は「b はそのどちらか」という意味です。\n\n`b && true = b` をすべての `b` について示すには、`b` が `true` の場合と `false` の場合に分けます。Lean ではこれを `match b with` と書き、場合ごとにゴールを埋めます。どちらの場合も両辺が計算で同じ値になるので、`rfl` で閉じます。",
+        "en": "Now comes data. `Bool` is the type with exactly two values, `true` and `false`; writing `b : Bool` means b is one of them.\n\nTo prove `b && true = b` for every `b`, split into the case `b = true` and the case `b = false`. In Lean that is `match b with`, filling the goal for each case. In both cases the two sides compute to the same value, so `rfl` closes them."
       },
       "hints": {
         "ja": [
-          "`b` が取りうる値を考えます。",
-          "`match b with` で `true` と `false` に分けます。",
-          "`match b with | true => rfl | false => rfl` です。"
+          "`b` が取りうる値は2つだけです。",
+          "`match b with | true => ?_ | false => ?_` と場合分けします。",
+          "両方の穴に `rfl` を入れます。"
         ],
         "en": [
-          "Think about the values `b` can take.",
-          "Split with `match b with` into `true` and `false`.",
-          "`match b with | true => rfl | false => rfl`."
+          "`b` has only two possible values.",
+          "Split with `match b with | true => ?_ | false => ?_`.",
+          "Put `rfl` in both holes."
         ]
       }
     },
@@ -562,19 +520,19 @@
       ],
       "folder": "chapters/01-values/10-decide-true",
       "statement": {
-        "ja": "`decide (2 ≤ 3) = true` を示します。`2 ≤ 3` は決定可能な命題で、`decide` はその判定結果をブール値に変換します。\n\n両辺は `true` まで計算できます。",
-        "en": "Prove `decide (2 ≤ 3) = true`. The proposition `2 ≤ 3` is decidable, and `decide` turns its verdict into a boolean.\n\nBoth sides compute to `true`."
+        "ja": "`2 ≤ 3` のような具体的な不等式は、計算すれば真偽が決まります。`decide` はそのような命題を受け取り、真偽を `Bool` の値に変える関数です。\n\n`2 ≤ 3` は真なので `decide (2 ≤ 3)` は `true` になり、左辺と右辺は同じ値になります。計算だけで終わる問題です。",
+        "en": "A concrete inequality such as `2 ≤ 3` can be decided by computation. `decide` takes such a proposition and turns its truth value into a `Bool`.\n\nSince `2 ≤ 3` holds, `decide (2 ≤ 3)` is `true`, so both sides are the same value: the problem is pure computation."
       },
       "hints": {
         "ja": [
-          "左辺を計算します。",
-          "`2 ≤ 3` は成り立つので判定は `true` になります。",
-          "`rfl` です。"
+          "左辺を計算します。`decide` は何を返すでしょう。",
+          "`2 ≤ 3` は成り立つので、結果は `true` です。",
+          "両辺が同じになったので `rfl` です。"
         ],
         "en": [
-          "Compute the left side.",
-          "`2 ≤ 3` holds, so the verdict is `true`.",
-          "`rfl`."
+          "Compute the left side: what does `decide` return?",
+          "`2 ≤ 3` holds, so the result is `true`.",
+          "Both sides agree, so `rfl`."
         ]
       }
     },
@@ -604,19 +562,19 @@
       ],
       "folder": "chapters/02-functions/01-apply-hyp",
       "statement": {
-        "ja": "関数 `f` と、その引数 `h` が手元にあります。答えはただの適用 `f h` です。\n\n関数を作る必要はありません。必要なのは Q の証明そのものです。",
-        "en": "You have a function `f` and its argument `h`. The answer is plain application `f h`.\n\nNo new function is needed; the goal is a proof of Q itself."
+        "ja": "`f : P → Q` は「P ならば Q」の証明で、P の証明を受け取って Q の証明を返す関数です。`h : P` は P の証明。この2つから Q の証明を作ります。\n\n関数を新しく作る必要はありません。手元の関数 `f` に `h` を渡すだけです。`f h` と書いて「`f` に `h` を渡す」と読みます。",
+        "en": "`f : P → Q` is a proof of “P implies Q”: a function taking a proof of P and returning a proof of Q. `h : P` is a proof of P. Together they give a proof of Q.\n\nNo new function is needed: pass `h` to the function `f` you already have. Writing `f h` reads “pass `h` to `f`”."
       },
       "hints": {
         "ja": [
-          "関数を作るのではなく、すでにある関数を使います。",
-          "`f` に `h` を渡します。",
-          "`f h` です。"
+          "ゴールは Q の証明です。Q を作れる材料はどれでしょう。",
+          "`f` は P を受け取って Q を返します。渡すべきものは `h` です。",
+          "`f h` と書きます。"
         ],
         "en": [
-          "Use the given function rather than building one.",
-          "Apply `f` to `h`.",
-          "`f h`."
+          "The goal is a proof of Q. Which of the materials produces one?",
+          "`f` takes a P and returns a Q; the thing to pass is `h`.",
+          "Write `f h`."
         ]
       }
     },
@@ -653,19 +611,19 @@
       ],
       "folder": "chapters/02-functions/02-compose",
       "statement": {
-        "ja": "合成の型を読みましょう。P の証明から始めて、Q の証明を経て、R の証明にたどり着きます。\n\n答えは `fun hp => ...` の形の関数です。",
-        "en": "Read the type: start from a proof of P, pass through Q, arrive at R.\n\nThe answer is a function, of the shape `fun hp => ...`."
+        "ja": "P から Q へ進む関数 `hpq` と、Q から R へ進む関数 `hqr` があります。これをつないで P から R へ進む関数を作ります。数学でいう合成です。\n\n`fun hp => …` で P の証明を受け取り、`hpq` で Q に進み、その結果を `hqr` に渡します。矢印の向きに沿って1段ずつ進むのがコツです。",
+        "en": "`hpq` goes from P to Q and `hqr` from Q to R. Join them into a function from P to R — composition, in the usual mathematical sense.\n\n`fun hp => …` receives a proof of P, `hpq` moves it to Q, and the result is handed to `hqr`. Follow the arrows one step at a time."
       },
       "hints": {
         "ja": [
-          "`hp` が与えられたとき、返さなければならないのは R の証明です。",
-          "`hpq hp` の型は Q です。次にそれをどの仮定に渡せば R が得られますか?",
-          "`fun hp => hqr (hpq hp)` です。合成記号 `∘` でも書けます。"
+          "受け取った `hp` は P の証明です。まず Q に進むには、どの関数を使いますか。",
+          "`hpq hp` は Q の証明です。それを `hqr` に渡すと R になります。",
+          "`fun hp => hqr (hpq hp)` です（`hqr ∘ hpq` とも書けます）。"
         ],
         "en": [
-          "Given `hp`, what must you return? A proof of R.",
-          "`hpq hp` has type Q. Which hypothesis turns that into R?",
-          "`fun hp => hqr (hpq hp)`, or the composition `hqr ∘ hpq`."
+          "The received `hp` is a proof of P. Which function moves it to Q?",
+          "`hpq hp` is a proof of Q; hand it to `hqr` to reach R.",
+          "`fun hp => hqr (hpq hp)` (also written `hqr ∘ hpq`)."
         ]
       }
     },
@@ -695,18 +653,18 @@
       ],
       "folder": "chapters/02-functions/03-twice",
       "statement": {
-        "ja": "関数は P の証明を受け取って P の証明を返します。これを2回使います。\n\nまず `f h` で P の証明が得られ、それをもう一度 `f` に渡せます。",
-        "en": "The function turns a proof of P into a proof of P. Use it twice.\n\n`f h` gives a proof of P, which can go into `f` again."
+        "ja": "`f : P → P` は P の証明を P の証明に変える関数です。`h : P` から出発して、この関数を2回使います。\n\n1回適用すると P の証明が得られ、それはまた `f` に渡せます。結果の型は毎回 P のままなので、何回でも重ねられます。",
+        "en": "`f : P → P` turns a proof of P into a proof of P. Starting from `h : P`, use it twice.\n\nOne application gives a proof of P, which can be fed to `f` again. The type stays P at every step, so the function can be stacked as often as you like."
       },
       "hints": {
         "ja": [
-          "1回適用した結果も P の証明です。",
-          "それを再度 `f` に渡すと目的の型になります。",
+          "まず1回適用した結果の型は何でしょう。",
+          "`f h` も P の証明なので、もう一度 `f` に渡せます。",
           "`f (f h)` です。"
         ],
         "en": [
-          "One application still yields a proof of P.",
-          "Feed that into `f` once more.",
+          "What is the type of one application?",
+          "`f h` is again a proof of P, so it can be passed to `f` once more.",
           "`f (f h)`."
         ]
       }
@@ -737,19 +695,19 @@
       ],
       "folder": "chapters/02-functions/04-swap-args",
       "statement": {
-        "ja": "`f` は P の証明と Q の証明の順で受け取りますが、求める関数は逆順です。\n\n新しい関数の引数を、逆の順序で `f` に渡し直します。",
-        "en": "`f` takes P then Q, but the goal takes them in the other order.\n\nReorder: pass the new arguments to `f` in reverse."
+        "ja": "`f : P → Q → R` は P、次に Q の順で受け取ります。ところがこの問題で作る関数は、先に Q、次に P を受け取ります（`Q → P → R`）。\n\n受け取る順序が違うだけなので、中で `f` を呼ぶときに順序を入れ替えて渡します。",
+        "en": "`f : P → Q → R` takes P first, then Q. The function asked for here takes Q first, then P (`Q → P → R`).\n\nOnly the order differs, so reorder the arguments when calling `f` inside."
       },
       "hints": {
         "ja": [
-          "求める答えは関数です。2つの引数を逆順に受け取ります。",
-          "`fun hq hp => f hp hq` の形になります。",
-          "内側は `f hp hq` です。"
+          "新しい関数の引数は `fun hq hp => …` の順です。",
+          "中では `f` に P を先に渡したいので、`f hp hq` の順に並べます。",
+          "`fun hq hp => f hp hq` です。"
         ],
         "en": [
-          "The answer is a function of two arguments, taken in reverse.",
-          "It has the shape `fun hq hp => f hp hq`.",
-          "The body is `f hp hq`."
+          "The new function's arguments come in the order `fun hq hp => …`.",
+          "Inside, `f` wants P first, so write `f hp hq`.",
+          "`fun hq hp => f hp hq`."
         ]
       }
     },
@@ -779,18 +737,18 @@
       ],
       "folder": "chapters/02-functions/05-curry-swap",
       "statement": {
-        "ja": "`P → Q → R` は「P を受け取って、Q を受け取って R を返す関数」と読めます。入れ子になった関数の外し方が鍵です。\n\n外側の関数 `f` を受け取り、次に Q、最後に P を受け取る関数を作ります。",
-        "en": "Read `P → Q → R` as \"takes P, then Q, returns R\". Unwrapping the nested function is the key.\n\nTake `f`, then Q, then P."
+        "ja": "`P → Q → R` を「P を受け取って、Q を受け取って R を返す関数を返す」と読むのが、ここまでの書き方の意味です。この問題では、その関数 `f` を外から受け取ります。\n\n作るのは「`f` を受け取り、次に Q、最後に P を受け取って R を返す」関数です。3つの引数をこの順で受け取り、最後に `f` を呼びます。",
+        "en": "Read `P → Q → R` as “take a P, return a function that takes a Q and returns an R”. Here that function arrives as the argument `f`.\n\nWhat you build takes `f`, then a Q, then a P, and returns an R: three arguments in that order, calling `f` at the end."
       },
       "hints": {
         "ja": [
-          "3つの引数をこの順で受け取る関数です。",
-          "最後に `f` を使います。`f` が必要とする順序を思い出します。",
+          "まず `f` を受け取ります。`fun f hq hp => …` の形です。",
+          "`f` は P を先に欲しがります。手元の `hp` を先に渡します。",
           "`fun f hq hp => f hp hq` です。"
         ],
         "en": [
-          "A function of three arguments, in this order.",
-          "Use `f` last, in the order `f` expects.",
+          "Take `f` first: the shape is `fun f hq hp => …`.",
+          "`f` wants P first, so pass `hp` before `hq`.",
           "`fun f hq hp => f hp hq`."
         ]
       }
@@ -821,18 +779,18 @@
       ],
       "folder": "chapters/02-functions/06-apply-two",
       "statement": {
-        "ja": "P の証明 `h` から R の証明を作ります。途中で Q を経由します。\n\n`f` が P を Q に変え、`g` が Q を R に変えます。",
-        "en": "From a proof `h` of P, build a proof of R, passing through Q.\n\n`f` turns P into Q; `g` turns Q into R."
+        "ja": "`f : P → Q` と `g : Q → R` があり、`h : P` が手元にあります。直接 R の証明を作ります。関数を作るのではなく、`h` から出発して2段進みます。\n\n内側から書きます: `f h` で Q の証明、それを `g` に渡して R の証明です。",
+        "en": "With `f : P → Q`, `g : Q → R` and `h : P`, produce a proof of R directly. No new function: start from `h` and move two steps.\n\nBuild the expression from the inside: `f h` is a proof of Q, and `g` of that is a proof of R."
       },
       "hints": {
         "ja": [
-          "`f h` は Q の証明です。",
-          "それを `g` に渡します。",
+          "式を内側から組み立てます。いちばん内側は `h` です。",
+          "`f h` の型は Q。それを `g` に渡します。",
           "`g (f h)` です。"
         ],
         "en": [
-          "`f h` is a proof of Q.",
-          "Pass it to `g`.",
+          "Assemble the expression from the inside; the innermost piece is `h`.",
+          "`f h` has type Q; hand it to `g`.",
           "`g (f h)`."
         ]
       }
@@ -864,18 +822,18 @@
       ],
       "folder": "chapters/02-functions/07-triple-compose",
       "statement": {
-        "ja": "P から Q、Q から R、R から S への関数があります。P から S への関数に合成します。\n\n内側から順に適用していきます。",
-        "en": "Functions P → Q, Q → R and R → S. Compose them into P → S.\n\nApply them from the inside out."
+        "ja": "P → Q → R → S と3段つながった関数があります。これをまとめて P から S への関数にします。第2問の合成を1段増やしただけです。\n\n`fun hp => …` で受け取り、`h1`、`h2`、`h3` の順に適用します。順序を間違えると型が合わないので、エラーが出たら矢印の向きを確認してください。",
+        "en": "Three functions chain P → Q → R → S. Combine them into one function from P to S: problem 2 with one more link.\n\nTake the argument with `fun hp => …` and apply `h1`, `h2`, `h3` in that order. Getting the order wrong is a type error; if it happens, check the arrows."
       },
       "hints": {
         "ja": [
-          "まず `h1 hp` で Q の証明が得られます。",
-          "次に `h2`、最後に `h3` です。",
+          "内側から: `h1 hp` で Q の証明が得られます。",
+          "その結果を `h2`、次に `h3` に渡します。",
           "`fun hp => h3 (h2 (h1 hp))` です。"
         ],
         "en": [
-          "Start with `h1 hp` for a proof of Q.",
-          "Then `h2`, finally `h3`.",
+          "Inside out: `h1 hp` gives a proof of Q.",
+          "Pass that to `h2`, then the result to `h3`.",
           "`fun hp => h3 (h2 (h1 hp))`."
         ]
       }
@@ -907,18 +865,18 @@
       ],
       "folder": "chapters/02-functions/08-const-order",
       "statement": {
-        "ja": "`Q → P → Q` を証明します。Q の証明を受け取ってから P の証明を受け取り、Q の証明を返す関数を書きます。最初の引数を覚えておいて返します。",
-        "en": "Prove `Q → P → Q`: take a proof of Q, then a proof of P, and return the proof of Q. Remember the first argument."
+        "ja": "`Q → P → Q` の証明を書きます。Q の証明を受け取り、次に P の証明を受け取り、Q の証明を返す関数です。\n\n1つ目の引数を覚えておいて、それを返します。2つ目の P の証明は使わないので、`_` と書いて名前を付けません。",
+        "en": "Prove `Q → P → Q`: take a proof of Q, then a proof of P, and return the proof of Q.\n\nKeep the first argument and return it. The proof of P is never used, so write `_` and leave it unnamed."
       },
       "hints": {
         "ja": [
-          "返すのは最初の引数です。",
-          "2番目の引数は使いません。",
+          "返すべきは何の証明でしょう。引数は2つあります。",
+          "1つ目をそのまま返します。2つ目は使いません。",
           "`fun hq _ => hq` です。"
         ],
         "en": [
-          "Return the first argument.",
-          "The second is unused.",
+          "Which proof has to be returned? There are two arguments.",
+          "Return the first one; the second is unused.",
           "`fun hq _ => hq`."
         ]
       }
@@ -949,19 +907,19 @@
       ],
       "folder": "chapters/02-functions/09-curry-apply",
       "statement": {
-        "ja": "関数 `f` は P の証明を受け取ってから、Q の証明を受け取ります。P の証明 `p` はもう手元にあります。\n\n`f p` と書くと、Q の証明を待つ関数が得られます。これが部分適用です。",
-        "en": "The function `f` takes a proof of P, then a proof of Q. A proof `p` of P is already at hand.\n\nWriting `f p` gives a function still waiting for a proof of Q. That is partial application."
+        "ja": "`f : P → Q → R` は P を受け取ったあと、Q を受け取る関数を返します。P の証明 `p` はもう手元にあるので、`f p` を計算すると「Q を受け取って R を返す関数」が残ります。\n\nこれは new な関数を作っているのではなく、引数を1つだけ渡して残りを待たせているだけです。",
+        "en": "`f : P → Q → R` takes a P and returns a function waiting for a Q. Since the proof `p : P` is already at hand, `f p` is a function from Q to R.\n\nNothing new is being built: one argument is supplied and the rest is left waiting."
       },
       "hints": {
         "ja": [
-          "新しく作る関数ではありません。`f` に `p` を渡した結果です。",
-          "引数をひとつ渡すと、残りの関数が残ります。",
-          "答えは `f p` です。"
+          "ゴールは `Q → R` という関数です。`f` に `p` を渡すと何が残るでしょう。",
+          "`f p` の型は `Q → R` です。それがそのまま答えになります。",
+          "`f p` です。"
         ],
         "en": [
-          "Do not build a new function; apply `f` to `p`.",
-          "Feeding one argument leaves the remaining function.",
-          "The answer is `f p`."
+          "The goal is a function `Q → R`. What remains after giving `p` to `f`?",
+          "`f p` has type `Q → R`, which is exactly the goal.",
+          "`f p`."
         ]
       }
     },
@@ -991,18 +949,18 @@
       ],
       "folder": "chapters/02-functions/10-compose-hyps",
       "statement": {
-        "ja": "2章の合成問題では、関数は定理の仮定として渡されていました。今度も同じ材料で、答えは P から R への関数です。\n\n入口と出口を確認します。`f` が入口、`g` が出口です。",
-        "en": "In the earlier composition problem the functions came as hypotheses; the material is the same, and the answer is a function from P to R.\n\nCheck the entrance and exit: `f` is the entrance, `g` the exit."
+        "ja": "`f : P → Q` と `g : Q → R` から `P → R` を作ります。第2問と同じ形ですが、今度は関数の名前が `f`、`g` です。名前が変わっても組み立て方は同じです。\n\n入口が `f`、出口が `g` です。`fun hp => …` で受け取り、`f` で1段進んでから `g` に渡します。",
+        "en": "From `f : P → Q` and `g : Q → R`, build `P → R`. Same shape as problem 2, different names: the assembly does not change.\n\n`f` is the entrance and `g` the exit. After `fun hp => …`, move one step with `f` and hand the result to `g`."
       },
       "hints": {
         "ja": [
-          "答えは関数です。`fun hp => ...` で始めます。",
-          "`f hp` の型は Q です。次に `g` に渡します。",
+          "`fun hp => …` で受け取ったあと、まずどちらを使いますか。",
+          "`f hp` は Q の証明。それを `g` に渡します。",
           "`fun hp => g (f hp)` です。"
         ],
         "en": [
-          "The answer is a function: start with `fun hp => ...`.",
-          "`f hp` has type Q; pass it to `g`.",
+          "After `fun hp => …`, which function comes first?",
+          "`f hp` is a proof of Q; pass it to `g`.",
           "`fun hp => g (f hp)`."
         ]
       }
@@ -1033,18 +991,18 @@
       ],
       "folder": "chapters/02-functions/11-cycle-compose",
       "statement": {
-        "ja": "P から Q へ進む関数と、Q から P へ戻る関数があります。往復すると P から P への関数になります。\n\n行きと帰りの順序を間違えなければ、合成するだけです。",
-        "en": "There is a function P → Q going there and a function Q → P coming back. Composed, they make P → P.\n\nApart from the order of the two legs, it is just composition."
+        "ja": "P から Q へ行く関数と、Q から P へ戻る関数があります。往復させると P から P への関数になります。\n\n矢印の向きに注意してください。行きが `f`、帰りが `g` です。逆にすると型が合いません。",
+        "en": "One function goes from P to Q, another comes back from Q to P. Going and returning gives a function from P to P.\n\nWatch the direction of the arrows: `f` goes out, `g` comes back. Reversed, the types do not fit."
       },
       "hints": {
         "ja": [
-          "P の証明をまず `f` に渡します。",
-          "得られた Q の証明を `g` に渡すと P に戻ります。",
+          "P の証明をまずどちらに渡しますか。行きの関数です。",
+          "`f hp` は Q の証明。帰りは `g` です。",
           "`fun hp => g (f hp)` です。"
         ],
         "en": [
-          "Send the proof of P into `f` first.",
-          "The resulting proof of Q goes into `g`, back to P.",
+          "Which function takes the proof of P first? The outgoing one.",
+          "`f hp` is a proof of Q; `g` brings it back.",
           "`fun hp => g (f hp)`."
         ]
       }
@@ -1081,18 +1039,18 @@
       ],
       "folder": "chapters/02-functions/12-feed-function",
       "statement": {
-        "ja": "関数 `f` は「P から P への関数」を受け取って P の証明を返します。`g` はまさにその型です。\n\n答えは適用そのものです。`f g` と書きます。",
-        "en": "The function `f` takes a function P → P and returns a proof of P. `g` has exactly that type.\n\nThe answer is the application itself: `f g`."
+        "ja": "`f : (P → P) → P` を読みます。かっこの中は「P から P への関数」です。つまり `f` は**関数を引数として受け取り**、P の証明を返します。\n\n`g : P → P` はまさにその形の関数です。`g` を `f` に渡せば P の証明が得られます。",
+        "en": "Read `f : (P → P) → P`. The parenthesised part is “a function from P to P”, so `f` takes a **function as its argument** and returns a proof of P.\n\n`g : P → P` is exactly such a function, so giving `g` to `f` yields a proof of P."
       },
       "hints": {
         "ja": [
-          "新しい関数を作る必要はありません。",
-          "`f` が要求する引数の型と `g` の型を比べます。",
+          "`f` が欲しがっている引数の型は何でしょう。かっこの中を見ます。",
+          "`g` の型は `P → P` で、`f` の引数と一致します。",
           "`f g` です。"
         ],
         "en": [
-          "No new function is needed.",
-          "Compare the argument type `f` wants with the type of `g`.",
+          "What type does `f` want? Look inside the parentheses.",
+          "`g` has type `P → P`, matching the argument of `f`.",
           "`f g`."
         ]
       }
@@ -1123,19 +1081,19 @@
       ],
       "folder": "chapters/02-functions/13-inj-comp",
       "statement": {
-        "ja": "`hf` は「`f` は単射である（値が等しければ元も等しい）」こと、`hg` は「`g` は単射である」ことを表します。合成した関数も単射であることを示します。\n\n`g (f a) = g (f b)` から、まず `hg` で一段内側の等式を得て、次に `hf` を使います。",
-        "en": "`hf` says `f` is injective (equal values come from equal inputs) and `hg` says the same for `g`. Show the composite is injective too.\n\nFrom `g (f a) = g (f b)`, first use `hg` to get an inner equality, then `hf`."
+        "ja": "ここからは「集合のようなもの」の話です。`α`、`β`、`γ` は型（データの種類）で、`f : α → β` は α の要素を β の要素に移す関数です。数学の写像と同じです。\n\n`∀ a b, f a = f b → a = b` は「`f` は**単射**」、つまり「行き先が同じなら元も同じ（1対1）」という性質です。単射どうしを合成すると単射になることを示します。\n\n落とし穴は、`hg` は `g` についての性質で、`f` の結果に使うには `g (f a)` の形が必要なことです。",
+        "en": "Now for “sets”. `α`, `β`, `γ` are types (kinds of data) and `f : α → β` is a function sending elements of α to elements of β, like a map in mathematics.\n\n`∀ a b, f a = f b → a = b` says `f` is **injective**: equal images come from equal inputs. Show that composing two injective functions is injective.\n\nThe catch: `hg` is a property of `g`, and to use it you need the shape `g (f a)`."
       },
       "hints": {
         "ja": [
-          "`hg` を `f a` と `f b` に適用します。",
-          "得られた等式に `hf` を適用します。",
-          "`fun a b h => hf a b (hg (f a) (f b) h)` です。"
+          "示すのは `a = b` です。手元の等式は `g (f a) = g (f b)`。",
+          "まず `hg` で `f a = f b` に戻します: `hg (f a) (f b) h`。",
+          "その結果を `hf` に渡します: `hf a b (hg (f a) (f b) h)`。"
         ],
         "en": [
-          "Apply `hg` to `f a` and `f b`.",
-          "Apply `hf` to the equality you get.",
-          "`fun a b h => hf a b (hg (f a) (f b) h)`."
+          "The goal is `a = b`; the hypothesis is `g (f a) = g (f b)`.",
+          "First bring it back to `f a = f b` with `hg (f a) (f b) h`.",
+          "Then give that to `hf`: `hf a b (hg (f a) (f b) h)`."
         ]
       }
     },
@@ -1165,19 +1123,19 @@
       ],
       "folder": "chapters/02-functions/14-surj-comp",
       "statement": {
-        "ja": "`hg` は「`g` は全射である（どの先にも届く元がある）」こと、`hf` は「`f` は全射である」ことを表します。合成も全射であることを示します。\n\n目標 `z` に対して `hg` で手がかり `y` を得て、`hf` でさらにたどります。",
-        "en": "`hg` says `g` is surjective (every target is reached) and `hf` says the same for `f`. Show the composite is surjective too.\n\nFor a target `z`, use `hg` to find a clue `y`, then follow it with `hf`."
+        "ja": "`∀ y, ∃ x, f x = y` は「`f` は**全射**」、つまり「どの行き先にも、そこへ行く元が存在する」という性質です。\n\n合成が全射であることを示すには、任意の行き先 `z` を取って、そこへ行く `x` を実際に構成します。`hg` で `z` の手前 `y` を得て、`hf` でさらに `x` に戻ります。\n\n`match ... with | ⟨y, hy⟩ => ...` は「証拠とその確認の組を受け取って、中身を名前 `y`、`hy` で使う」という書き方です。",
+        "en": "`∀ y, ∃ x, f x = y` says `f` is **surjective**: every target is reached by some input.\n\nTo show the composite is surjective, take any target `z` and build the `x` that reaches it: `hg` gives the intermediate `y`, and `hf` gives `x` below it.\n\n`match … with | ⟨y, hy⟩ => …` takes a pair (witness and its check) and names the parts `y` and `hy`."
       },
       "hints": {
         "ja": [
-          "まず `hg z` を分解します。",
-          "次に `hf y` を分解し、`g` を両辺に適用します。",
-          "`fun z => match hg z with | ⟨y, hy⟩ => match hf y with | ⟨x, hx⟩ => ⟨x, (congrArg g hx).trans hy⟩` です。"
+          "まず `hg z` を分解して、`g y = z` となる `y` を手に入れます。",
+          "次に `hf y` を分解して `f x = y` を得ます。`g` を両辺に適用して `z` とつなぎます。",
+          "`match hg z with | ⟨y, hy⟩ => match hf y with | ⟨x, hx⟩ => ⟨x, (congrArg g hx).trans hy⟩` です。"
         ],
         "en": [
-          "First take apart `hg z`.",
-          "Then take apart `hf y` and apply `g` to both sides.",
-          "`fun z => match hg z with | ⟨y, hy⟩ => match hf y with | ⟨x, hx⟩ => ⟨x, (congrArg g hx).trans hy⟩`."
+          "Unpack `hg z` to get `y` with `g y = z`.",
+          "Unpack `hf y` to get `x` with `f x = y`, then apply `g` to that equation to reach `z`.",
+          "`match hg z with | ⟨y, hy⟩ => match hf y with | ⟨x, hx⟩ => ⟨x, (congrArg g hx).trans hy⟩`."
         ]
       }
     },
@@ -1207,19 +1165,19 @@
       ],
       "folder": "chapters/02-functions/15-inverse-inj",
       "statement": {
-        "ja": "`g` は `f` の左逆関数です（`f` で進めて `g` で戻すと元に戻ります）。左逆関数があれば `f` は単射であることを示します。\n\n`f a = f b` の両辺に `g` を適用し、`h` で元に戻します。",
-        "en": "`g` is a left inverse of `f`: go by `f`, come back by `g`, and you are home. Show that a left inverse makes `f` injective.\n\nApply `g` to both sides of `f a = f b` and come back with `h`."
+        "ja": "`h : ∀ a, g (f a) = a` は「`g` は `f` の**左逆関数**」、つまり「`f` で進んで `g` で戻ると元に戻る」という意味です。左逆関数があれば `f` は単射になります。\n\n示すのは `f a = f b` から `a = b`。等式の両辺に `g` を適用すれば `g (f a) = g (f b)`、それを `h` で戻すと `a = b` です。等式の両辺に関数を適用するには `congrArg` を使います。",
+        "en": "`h : ∀ a, g (f a) = a` says `g` is a **left inverse** of `f`: go out with `f`, come back with `g`, and you are where you started. A left inverse makes `f` injective.\n\nShow `a = b` from `f a = f b`. Apply `g` to both sides to get `g (f a) = g (f b)`, then use `h` to return: `a = b`. Applying a function to both sides of an equation is `congrArg`."
       },
       "hints": {
         "ja": [
-          "両辺に `g` を適用します。",
-          "`h a` と `h b` で元に戻ります。",
-          "`(h a).symm.trans ((congrArg g hab).trans (h b))` です。"
+          "まず `hab` の両辺に `g` を適用します: `congrArg g hab`。",
+          "`h a` と `h b` で両辺を元に戻し、等式をつなぎます（`.trans`）。",
+          "`fun a b hab => (h a).symm.trans ((congrArg g hab).trans (h b))` です。"
         ],
         "en": [
-          "Apply `g` to both sides.",
-          "Come back with `h a` and `h b`.",
-          "`(h a).symm.trans ((congrArg g hab).trans (h b))`."
+          "Apply `g` to both sides: `congrArg g hab`.",
+          "Use `h a` and `h b` to come back, joining the equations with `.trans`.",
+          "`fun a b hab => (h a).symm.trans ((congrArg g hab).trans (h b))`."
         ]
       }
     },
@@ -3572,53 +3530,11 @@
     },
     {
       "schemaVersion": 1,
-      "id": "compute-mul",
-      "contentVersion": 1,
-      "chapter": 6,
-      "prerequisites": [
-        "compute-add"
-      ],
-      "leanEnvironment": "core-init-v1",
-      "title": {
-        "ja": "掛け算の計算",
-        "en": "Computing a multiplication"
-      },
-      "trustedDeclaration": "theorem goal_compute_mul : 3 * 4 = 12",
-      "starter": "?_",
-      "policy": {
-        "forbiddenConstants": [],
-        "permittedAxioms": [],
-        "allowTactics": false,
-        "maxHeartbeats": 200000
-      },
-      "solutions": [
-        "rfl"
-      ],
-      "folder": "chapters/06-equality/12-compute-mul",
-      "statement": {
-        "ja": "`3 * 4 = 12` を証明します。掛け算もカーネルが計算できます。\n\n掛け算は `3 * (n + 1) = 3 * n + 3` と展開されるので、`3 * 4` は `3 * 3 + 3`、…と進み、最後は `12` になります。",
-        "en": "Prove `3 * 4 = 12`. The kernel computes multiplication too.\n\nMultiplication unfolds as `3 * (n + 1) = 3 * n + 3`, so `3 * 4` goes through `3 * 3 + 3` and ends at `12`."
-      },
-      "hints": {
-        "ja": [
-          "両辺を計算した結果を比べます。",
-          "左辺は `3 + 3 + 3 + 3` まで開きます。足し算と同じく、計算は定義に沿って進みます。",
-          "`rfl` です。"
-        ],
-        "en": [
-          "Compare the values both sides compute to.",
-          "The left side opens up to `3 + 3 + 3 + 3`. As with addition, the reduction follows the definitions.",
-          "`rfl`."
-        ]
-      }
-    },
-    {
-      "schemaVersion": 1,
       "id": "heq-congr",
       "contentVersion": 1,
       "chapter": 6,
       "prerequisites": [
-        "compute-mul"
+        "compute-add"
       ],
       "leanEnvironment": "core-init-v1",
       "title": {
@@ -5377,53 +5293,11 @@
     },
     {
       "schemaVersion": 1,
-      "id": "replace-sorry",
-      "contentVersion": 1,
-      "chapter": 9,
-      "prerequisites": [
-        "false-premise"
-      ],
-      "leanEnvironment": "core-init-v1",
-      "title": {
-        "ja": "sorry を取り除く",
-        "en": "Removing a sorry"
-      },
-      "trustedDeclaration": "theorem goal_replace_sorry : True",
-      "starter": "sorry",
-      "policy": {
-        "forbiddenConstants": [],
-        "permittedAxioms": [],
-        "allowTactics": false,
-        "maxHeartbeats": 200000
-      },
-      "solutions": [
-        "True.intro"
-      ],
-      "folder": "chapters/09-classical/09-replace-sorry",
-      "statement": {
-        "ja": "この定理の証明欄には `sorry` が書かれています。`sorry` は「未完成」の印であり、判定では決して通りません。\n\n`True` の証明は第1章で学んだ `True.intro` です。",
-        "en": "The proof field below contains `sorry`, the mark of an unfinished proof; it never passes checking.\n\nA proof of `True` is `True.intro` from chapter 1."
-      },
-      "hints": {
-        "ja": [
-          "`sorry` を本物の証明に置き換えます。",
-          "求める型は `True` です。",
-          "`True.intro` です。"
-        ],
-        "en": [
-          "Replace `sorry` with a real proof.",
-          "The goal type is `True`.",
-          "`True.intro`."
-        ]
-      }
-    },
-    {
-      "schemaVersion": 1,
       "id": "exists-or-not",
       "contentVersion": 1,
       "chapter": 9,
       "prerequisites": [
-        "replace-sorry"
+        "false-premise"
       ],
       "leanEnvironment": "core-init-v1",
       "title": {

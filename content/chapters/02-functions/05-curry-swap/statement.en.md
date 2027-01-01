@@ -1,3 +1,3 @@
-Read `P → Q → R` as "takes P, then Q, returns R". Unwrapping the nested function is the key.
+Read `P → Q → R` as “take a P, return a function that takes a Q and returns an R”. Here that function arrives as the argument `f`.
 
-Take `f`, then Q, then P.
+What you build takes `f`, then a Q, then a P, and returns an R: three arguments in that order, calling `f` at the end.

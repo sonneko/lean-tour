@@ -1,9 +1,9 @@
-Return the first argument. The second one need not be used.
+Of the two arguments, which proof has to come back?
 
 ---
 
-An unused argument can be written `_`.
+The second argument Q is unused; `_` works for it.
 
 ---
 
-Write `fun hp _ => hp`.
+`fun hp _ => hp`.

@@ -1,3 +1,3 @@
-`¬P` is notation for `P → False`: a negation is a function taking a proof of P to `False`. So `¬False` is `False → False`.
+`¬P` means "not P", and its definition is `P → False`, where `False` is contradiction: the proposition that can never hold. So a proof of a negation is a function that turns a proof of P into a contradiction.
 
-A proof of `False → False` is the function returning its input.
+`¬False` is `False → False`. Taking a contradiction and giving it back is exactly the function needed.

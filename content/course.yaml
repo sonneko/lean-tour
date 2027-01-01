@@ -1,92 +1,91 @@
-schema: 1
 chapters:
   - number: 1
     id: "values"
     title:
-      ja: "値・型・命題・証明"
-      en: "Values, types, propositions and proofs"
+      ja: "命題と証明"
+      en: "Propositions and proofs"
     summary:
-      ja: "値には型があり、命題は真か偽かが決まる主張です。この章では、証明を「値」として書く感覚をつかみます。"
-      en: "Every value has a type, and a proposition is a claim that is true or false. This chapter builds the sense that a proof is a value."
+      ja: "数学の命題を、コンピュータが検査できる形で証明します。まず画面の見方と、いちばん簡単な命題 `True` の証明から。プログラミングの経験は要りません。"
+      en: "We prove mathematical statements in a form a computer can check. Start with the screen and the simplest proposition, `True`. No programming background is needed."
     prerequisites: []
   - number: 2
     id: "functions"
     title:
-      ja: "関数と含意"
-      en: "Functions and implication"
+      ja: "「ならば」と関数"
+      en: "“If … then” and functions"
     summary:
-      ja: "命題 `P → Q` の証明は、P の証明を受け取って Q の証明を返す関数です。関数の合成に慣れましょう。"
-      en: "A proof of `P → Q` is a function taking a proof of P and returning a proof of Q. We practise composing such functions."
+      ja: "「P ならば Q」の証明は、P の証明を受け取って Q の証明を返す関数です。高校数学の十分条件の感覚のまま読めます。"
+      en: "A proof of “P implies Q” is a function taking a proof of P to a proof of Q: the same reading as a sufficient condition in school mathematics."
     prerequisites: [1]
   - number: 3
     id: "conjunction"
     title:
-      ja: "連言"
-      en: "Conjunction"
+      ja: "「かつ」（連言）"
+      en: "“And” (conjunction)"
     summary:
-      ja: "`P ∧ Q` は「P かつ Q」です。作り方はペア、取り出し方は射影です。"
-      en: "`P ∧ Q` means both P and Q. Build it with a pair; take it apart with projections."
+      ja: "`P ∧ Q` は「P かつ Q」。証明は2つの証明の組で、使うときは成分を取り出します。同値 `↔` も同じ形です。"
+      en: "`P ∧ Q` means both. A proof is a pair of proofs, and you take a component to use one. Equivalence `↔` has the same shape."
     prerequisites: [2]
   - number: 4
     id: "disjunction"
     title:
-      ja: "論理和・否定・偽"
-      en: "Disjunction, negation and False"
+      ja: "「または」・否定・矛盾"
+      en: "“Or”, negation and contradiction"
     summary:
-      ja: "`P ∨ Q`、「P でない」こと、そして偽の命題 `False` の扱いを学びます。"
-      en: "`P ∨ Q`, negation and `False`: proving a disjunction, discarding one side, and deriving anything from a contradiction."
+      ja: "`P ∨ Q` は「P または Q」、`¬P` は「P でない」、`False` は矛盾です。場合分けと、矛盾から何でも導ける規則を学びます。"
+      en: "`P ∨ Q` is “P or Q”, `¬P` is “not P”, and `False` is contradiction: case splits, and the rule that anything follows from a contradiction."
     prerequisites: [3]
   - number: 5
     id: "quantifiers"
     title:
-      ja: "全称と存在"
-      en: "Forall and exists"
+      ja: "「すべて」と「ある」"
+      en: "“For all” and “there exists”"
     summary:
-      ja: "∀ は「すべてについて」、∃ は「存在する」。証明は関数であり、証拠はペアです。"
-      en: "`∀` means for all and `∃` means there exists. A proof is a function; evidence is a pair."
+      ja: "`∀` は「すべての」、`∃` は「ある（存在する）」。∀ の証明は関数、∃ の証明は証拠とその確認の組です。"
+      en: "`∀` means for all and `∃` means there exists. A proof of ∀ is a function; a proof of ∃ is a witness together with its check."
     prerequisites: [4]
   - number: 6
     id: "equality"
     title:
-      ja: "等式と計算"
+      ja: "等号と計算"
       en: "Equality and computation"
     summary:
-      ja: "等式は対称で推移し、置換できます。定義的に等しい項はカーネルが同じものとして扱います。"
-      en: "Equalities are symmetric and transitive, and they substitute. The kernel treats definitionally equal terms as the same."
+      ja: "等号は対称・推移し、片側を他方に置き換えられます。定義に沿って計算すれば同じになる2つの式は、Lean では初めから同じものです。"
+      en: "Equality is symmetric, transitive, and lets you replace one side by the other. Two expressions that compute to the same thing are already the same for Lean."
     prerequisites: [5]
   - number: 7
     id: "nat"
     title:
-      ja: "自然数と帰納法"
-      en: "Nat and induction"
+      ja: "自然数と数学的帰納法"
+      en: "Natural numbers and induction"
     summary:
-      ja: "自然数は 0 と後者から作られます。帰納法は `induction` タクティクで書き、計算と線形算術には `simp` と `omega` も使います。最初の1問だけ、対応する `Nat.rec` の項も示します。"
-      en: "Nat is built from 0 and successors. Induction is written with the `induction` tactic, with `simp` and `omega` for computation and linear arithmetic. Only the first problem also shows the matching `Nat.rec` term."
+      ja: "自然数は 0 と「+1」から作られます。数学的帰納法は `induction` で書き、計算は `simp`、一次の不等式は `omega` が片づけます。ここから `by` で手順を書く書き方（タクティク）も使えます。"
+      en: "The naturals are built from 0 and +1. Induction is written with `induction`; `simp` handles computation and `omega` linear arithmetic. From here you may also write proofs as steps in a `by` block (tactics)."
     prerequisites: [6]
   - number: 8
     id: "terms-and-tactics"
     title:
-      ja: "証明項とタクティク"
-      en: "Terms and tactics"
+      ja: "2通りの書き方"
+      en: "Two ways to write a proof"
     summary:
-      ja: "同じ定理を、項とタクティクの両方で書きます。`intro` がラムダ、`cases` が `match`、`exact` が項の指定、`rw` が置換に当たることを見ます。"
-      en: "The same theorem written as a term and with tactics. See how `intro`, `cases`, `exact` and `rw` correspond to lambdas, `match`, constructors and substitution."
+      ja: "同じ定理を、式で書く方法と `by` で手順を書く方法の2通りで証明します。`intro` は関数、`cases` は場合分け、`exact` は式の指定にあたります。"
+      en: "The same theorem proved twice: once as an expression, once as steps in a `by` block. `intro` is a function, `cases` a case split, `exact` naming an expression."
     prerequisites: [7]
   - number: 9
     id: "classical"
     title:
-      ja: "古典論理と信頼"
-      en: "Classical logic and trust"
+      ja: "背理法と古典論理"
+      en: "Proof by contradiction and classical logic"
     summary:
-      ja: "古典論理は公理に依存します。どの公理を使ったかが証明の信頼を決めます。形式化と意図の違いも学びます。"
-      en: "Classical logic rests on axioms; which axioms a proof used decides how much to trust it. We also separate formal statements from intentions."
+      ja: "「P または P でない」は、ここまでの構成的な論理では示せません。公理として認めると何が示せるようになるか、そして使った公理が判定結果にどう出るかを見ます。"
+      en: "“P or not P” cannot be proved in the constructive logic used so far. We see what becomes provable once it is accepted as an axiom, and how the axioms used show up in the verdict."
     prerequisites: [8]
   - number: 10
     id: "combined-terms"
     title:
-      ja: "総合演習（項）"
-      en: "Combined exercises (terms)"
+      ja: "総合演習"
+      en: "Combined exercises"
     summary:
-      ja: "第7・8章のタクティクを離れて、証明項だけで組み立てます。古典論理の章で見た公理への依存も意識しながら進みます。"
-      en: "Leave the tactics of chapters 7–8 behind and assemble everything from proof terms, mindful of axiom dependence as in the classical-logic chapter."
+      ja: "これまでの道具を組み合わせます。どの定理がどの章の内容に対応するかを確かめながら進めてください。"
+      en: "Everything so far, combined. Each exercise points back to the chapter whose idea it uses."
     prerequisites: [9]

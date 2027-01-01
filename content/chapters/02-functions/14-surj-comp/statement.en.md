@@ -1,3 +1,5 @@
-`hg` says `g` is surjective (every target is reached) and `hf` says the same for `f`. Show the composite is surjective too.
+`∀ y, ∃ x, f x = y` says `f` is **surjective**: every target is reached by some input.
 
-For a target `z`, use `hg` to find a clue `y`, then follow it with `hf`.
+To show the composite is surjective, take any target `z` and build the `x` that reaches it: `hg` gives the intermediate `y`, and `hf` gives `x` below it.
+
+`match … with | ⟨y, hy⟩ => …` takes a pair (witness and its check) and names the parts `y` and `hy`.

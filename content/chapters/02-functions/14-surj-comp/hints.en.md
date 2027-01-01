@@ -1,9 +1,9 @@
-First take apart `hg z`.
+Unpack `hg z` to get `y` with `g y = z`.
 
 ---
 
-Then take apart `hf y` and apply `g` to both sides.
+Unpack `hf y` to get `x` with `f x = y`, then apply `g` to that equation to reach `z`.
 
 ---
 
-`fun z => match hg z with | ⟨y, hy⟩ => match hf y with | ⟨x, hx⟩ => ⟨x, (congrArg g hx).trans hy⟩`.
+`match hg z with | ⟨y, hy⟩ => match hf y with | ⟨x, hx⟩ => ⟨x, (congrArg g hx).trans hy⟩`.

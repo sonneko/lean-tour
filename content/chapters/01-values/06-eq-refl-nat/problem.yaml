@@ -2,7 +2,7 @@ schemaVersion: 1
 id: "eq-refl-nat"
 contentVersion: 1
 chapter: 1
-prerequisites: ["true-to-true"]
+prerequisites: ["not-false"]
 leanEnvironment: core-init-v1
 title:
   ja: "等式の証明"

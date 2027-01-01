@@ -1,9 +1,9 @@
-Apply `g` to both sides.
+Apply `g` to both sides: `congrArg g hab`.
 
 ---
 
-Come back with `h a` and `h b`.
+Use `h a` and `h b` to come back, joining the equations with `.trans`.
 
 ---
 
-`(h a).symm.trans ((congrArg g hab).trans (h b))`.
+`fun a b hab => (h a).symm.trans ((congrArg g hab).trans (h b))`.

@@ -1,8 +1,8 @@
-Send the proof of P into `f` first.
+Which function takes the proof of P first? The outgoing one.
 
 ---
 
-The resulting proof of Q goes into `g`, back to P.
+`f hp` is a proof of Q; `g` brings it back.
 
 ---
 

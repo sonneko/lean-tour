@@ -1,3 +1,3 @@
-Prove `decide (2 ≤ 3) = true`. The proposition `2 ≤ 3` is decidable, and `decide` turns its verdict into a boolean.
+A concrete inequality such as `2 ≤ 3` can be decided by computation. `decide` takes such a proposition and turns its truth value into a `Bool`.
 
-Both sides compute to `true`.
+Since `2 ≤ 3` holds, `decide (2 ≤ 3)` is `true`, so both sides are the same value: the problem is pure computation.

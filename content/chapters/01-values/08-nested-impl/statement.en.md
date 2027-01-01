@@ -1,3 +1,3 @@
-Given functions P → Q and Q → R, build P → R by composing them.
+From `hpq : P → Q` and `hqr : Q → R`, build `P → R`: if P implies Q, and Q implies R, then P implies R.
 
-First turn the proof of P into a proof of Q, then into a proof of R.
+After `fun hp => …` takes a proof of P, `hpq hp` gives a proof of Q, and handing that to `hqr` gives a proof of R. Writing `f x` means "pass `x` to the function `f`".

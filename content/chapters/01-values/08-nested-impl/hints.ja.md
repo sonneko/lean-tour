@@ -1,9 +1,9 @@
-答えは関数です。`fun hp => ...` で始めます。
+内側から順に進みます: P → Q → R。
 
 ---
 
-`hpq hp` は Q の証明です。それを `hqr` に渡します。
+`hpq hp` の型は Q です。それをそのまま `hqr` に渡します。
 
 ---
 
-`fun hp => hqr (hpq hp)` です。
+`fun hp => hqr (hpq hp)` です（`hqr ∘ hpq` でも同じ）。

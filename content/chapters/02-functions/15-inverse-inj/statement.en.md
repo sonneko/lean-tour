@@ -1,3 +1,3 @@
-`g` is a left inverse of `f`: go by `f`, come back by `g`, and you are home. Show that a left inverse makes `f` injective.
+`h : ∀ a, g (f a) = a` says `g` is a **left inverse** of `f`: go out with `f`, come back with `g`, and you are where you started. A left inverse makes `f` injective.
 
-Apply `g` to both sides of `f a = f b` and come back with `h`.
+Show `a = b` from `f a = f b`. Apply `g` to both sides to get `g (f a) = g (f b)`, then use `h` to return: `a = b`. Applying a function to both sides of an equation is `congrArg`.

@@ -1,9 +1,9 @@
-Apply `hg` to `f a` and `f b`.
+The goal is `a = b`; the hypothesis is `g (f a) = g (f b)`.
 
 ---
 
-Apply `hf` to the equality you get.
+First bring it back to `f a = f b` with `hg (f a) (f b) h`.
 
 ---
 
-`fun a b h => hf a b (hg (f a) (f b) h)`.
+Then give that to `hf`: `hf a b (hg (f a) (f b) h)`.

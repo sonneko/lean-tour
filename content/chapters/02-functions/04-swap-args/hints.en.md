@@ -1,9 +1,9 @@
-The answer is a function of two arguments, taken in reverse.
+The new function's arguments come in the order `fun hq hp => …`.
 
 ---
 
-It has the shape `fun hq hp => f hp hq`.
+Inside, `f` wants P first, so write `f hp hq`.
 
 ---
 
-The body is `f hp hq`.
+`fun hq hp => f hp hq`.

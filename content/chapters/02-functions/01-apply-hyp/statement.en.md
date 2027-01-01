@@ -1,3 +1,3 @@
-You have a function `f` and its argument `h`. The answer is plain application `f h`.
+`f : P → Q` is a proof of “P implies Q”: a function taking a proof of P and returning a proof of Q. `h : P` is a proof of P. Together they give a proof of Q.
 
-No new function is needed; the goal is a proof of Q itself.
+No new function is needed: pass `h` to the function `f` you already have. Writing `f h` reads “pass `h` to `f`”.

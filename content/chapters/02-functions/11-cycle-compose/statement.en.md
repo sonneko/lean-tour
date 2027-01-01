@@ -1,3 +1,3 @@
-There is a function P → Q going there and a function Q → P coming back. Composed, they make P → P.
+One function goes from P to Q, another comes back from Q to P. Going and returning gives a function from P to P.
 
-Apart from the order of the two legs, it is just composition.
+Watch the direction of the arrows: `f` goes out, `g` comes back. Reversed, the types do not fit.

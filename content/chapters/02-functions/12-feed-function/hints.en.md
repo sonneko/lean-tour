@@ -1,8 +1,8 @@
-No new function is needed.
+What type does `f` want? Look inside the parentheses.
 
 ---
 
-Compare the argument type `f` wants with the type of `g`.
+`g` has type `P → P`, matching the argument of `f`.
 
 ---
 

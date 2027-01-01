@@ -1,9 +1,9 @@
-`b` が取りうる値を考えます。
+`b` が取りうる値は2つだけです。
 
 ---
 
-`match b with` で `true` と `false` に分けます。
+`match b with | true => ?_ | false => ?_` と場合分けします。
 
 ---
 
-`match b with | true => rfl | false => rfl` です。
+両方の穴に `rfl` を入れます。

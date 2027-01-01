@@ -1,8 +1,8 @@
-One application still yields a proof of P.
+What is the type of one application?
 
 ---
 
-Feed that into `f` once more.
+`f h` is again a proof of P, so it can be passed to `f` once more.
 
 ---
 

@@ -1,9 +1,9 @@
-Use the given function rather than building one.
+The goal is a proof of Q. Which of the materials produces one?
 
 ---
 
-Apply `f` to `h`.
+`f` takes a P and returns a Q; the thing to pass is `h`.
 
 ---
 
-`f h`.
+Write `f h`.

@@ -1,3 +1,3 @@
-The function `f` takes a proof of P, then a proof of Q. A proof `p` of P is already at hand.
+`f : P → Q → R` takes a P and returns a function waiting for a Q. Since the proof `p : P` is already at hand, `f p` is a function from Q to R.
 
-Writing `f p` gives a function still waiting for a proof of Q. That is partial application.
+Nothing new is being built: one argument is supplied and the rest is left waiting.

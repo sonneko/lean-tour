@@ -1,9 +1,9 @@
-The body needs a proof of P. What do you have at hand?
+What proof does the `h` in `fun h => ?_` stand for? Compare with the hypotheses.
 
 ---
 
-The argument `h` has type P. The goal is also P.
+The goal is P and `h` is a proof of P.
 
 ---
 
-Return `h` itself.
+Replace `?_` by `h`.

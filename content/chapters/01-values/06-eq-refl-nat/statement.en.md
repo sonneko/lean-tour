@@ -1,3 +1,3 @@
-A proof of `3 = 3` says the two sides are the same value. `Eq.refl 3` is such a proof.
+Prove `3 = 3`. A proof of `=` is evidence that the two sides are the same thing, built with `Eq.refl 3` ("3 equals 3").
 
-`rfl` is the abbreviation of `Eq.refl`. Here we write `Eq.refl` out, so that what happens is visible.
+Writing `rfl` gives the same proof. Here we spell the name out so that it is visible what is happening.

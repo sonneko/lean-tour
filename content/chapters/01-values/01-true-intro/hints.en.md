@@ -1,9 +1,9 @@
-Think about what belongs there. The type is `True`.
+Read the goal first: what kind of proof is being asked for?
 
 ---
 
-The constructor of `True` is named `True.intro`.
+The proof of `True` is named `True.intro`.
 
 ---
 
-Replace the hole with `True.intro`.
+Replace `?_` by `True.intro` and check.

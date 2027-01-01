@@ -1,9 +1,9 @@
-Think about the values `b` can take.
+`b` has only two possible values.
 
 ---
 
-Split with `match b with` into `true` and `false`.
+Split with `match b with | true => ?_ | false => ?_`.
 
 ---
 
-`match b with | true => rfl | false => rfl`.
+Put `rfl` in both holes.

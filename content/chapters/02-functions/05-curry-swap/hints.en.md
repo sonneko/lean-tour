@@ -1,8 +1,8 @@
-A function of three arguments, in this order.
+Take `f` first: the shape is `fun f hq hp => …`.
 
 ---
 
-Use `f` last, in the order `f` expects.
+`f` wants P first, so pass `hp` before `hq`.
 
 ---
 

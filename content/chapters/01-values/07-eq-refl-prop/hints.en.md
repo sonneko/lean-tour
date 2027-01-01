@@ -1,9 +1,9 @@
-Prove `P = P`.
+The goal is `P = P`; both sides are P.
 
 ---
 
-Use `Eq.refl` with argument P.
+The argument of `Eq.refl` is P.
 
 ---
 
-`Eq.refl P`.
+`Eq.refl P` (`Eq.refl _` works too).

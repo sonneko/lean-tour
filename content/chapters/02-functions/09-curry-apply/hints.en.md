@@ -1,9 +1,9 @@
-Do not build a new function; apply `f` to `p`.
+The goal is a function `Q → R`. What remains after giving `p` to `f`?
 
 ---
 
-Feeding one argument leaves the remaining function.
+`f p` has type `Q → R`, which is exactly the goal.
 
 ---
 
-The answer is `f p`.
+`f p`.

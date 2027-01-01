@@ -1,8 +1,8 @@
-The answer is a function: start with `fun hp => ...`.
+After `fun hp => …`, which function comes first?
 
 ---
 
-`f hp` has type Q; pass it to `g`.
+`f hp` is a proof of Q; pass it to `g`.
 
 ---
 

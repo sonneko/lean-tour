@@ -1,9 +1,9 @@
-Given `hp`, what must you return? A proof of R.
+The received `hp` is a proof of P. Which function moves it to Q?
 
 ---
 
-`hpq hp` has type Q. Which hypothesis turns that into R?
+`hpq hp` is a proof of Q; hand it to `hqr` to reach R.
 
 ---
 
-`fun hp => hqr (hpq hp)`, or the composition `hqr ∘ hpq`.
+`fun hp => hqr (hpq hp)` (also written `hqr ∘ hpq`).

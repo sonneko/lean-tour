@@ -1,8 +1,8 @@
-Start with `h1 hp` for a proof of Q.
+Inside out: `h1 hp` gives a proof of Q.
 
 ---
 
-Then `h2`, finally `h3`.
+Pass that to `h2`, then the result to `h3`.
 
 ---
 

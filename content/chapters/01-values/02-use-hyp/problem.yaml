@@ -1,0 +1,18 @@
+schemaVersion: 1
+id: "use-hyp"
+contentVersion: 1
+chapter: 1
+prerequisites: ["true-intro"]
+leanEnvironment: "core-init-v1"
+title:
+  ja: "仮定をそのまま使う"
+  en: "Using a hypothesis as it is"
+trustedDeclaration: "theorem goal_use_hyp (P : Prop) (hp : P) : P"
+starter: "?_"
+policy:
+  forbiddenConstants: []
+  permittedAxioms: []
+  allowTactics: false
+  maxHeartbeats: 200000
+solutions:
+  - "hp"

@@ -193,11 +193,53 @@
     },
     {
       "schemaVersion": 1,
-      "id": "identity-prop",
+      "id": "use-hyp",
       "contentVersion": 1,
       "chapter": 1,
       "prerequisites": [
         "true-intro"
+      ],
+      "leanEnvironment": "core-init-v1",
+      "title": {
+        "ja": "仮定をそのまま使う",
+        "en": "Using a hypothesis as it is"
+      },
+      "trustedDeclaration": "theorem goal_use_hyp (P : Prop) (hp : P) : P",
+      "starter": "?_",
+      "policy": {
+        "forbiddenConstants": [],
+        "permittedAxioms": [],
+        "allowTactics": false,
+        "maxHeartbeats": 200000
+      },
+      "solutions": [
+        "hp"
+      ],
+      "folder": "chapters/01-values/02-use-hyp",
+      "statement": {
+        "ja": "証明のいちばん基本は「手元の材料とゴールを見比べる」ことです。この問題ではゴールが `P`、仮定（材料）が `hp : P` の1つだけです。\n\n材料がそのままゴールになっているので、新しい関数も組み立ても要りません。仮定につけた名前をそのまま書くのが答えです。`P : Prop` は「P は命題です」という宣言で、証明の対象ではありません。",
+        "en": "The most basic move in proving is comparing the goal with the material at hand. Here the goal is `P` and the only hypothesis is `hp : P`.\n\nThe material already is the goal, so no function and no assembly are needed: the answer is the name given to the hypothesis. `P : Prop` declares that P is a proposition; it is not itself something to prove."
+      },
+      "hints": {
+        "ja": [
+          "ゴールと仮定を並べて読みます。求められている型は何で、手元にあるのは何でしょう。",
+          "`hp` の型は `P`、ゴールの型も `P` です。同じ型の材料があります。",
+          "`hp` と書くだけで終わります。"
+        ],
+        "en": [
+          "Read the goal and the hypotheses side by side: what type is wanted, and what do you have?",
+          "`hp` has type `P` and the goal has type `P`: there is material of exactly the right type.",
+          "Write `hp`."
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "identity-prop",
+      "contentVersion": 1,
+      "chapter": 1,
+      "prerequisites": [
+        "use-hyp"
       ],
       "leanEnvironment": "core-init-v1",
       "title": {
@@ -215,7 +257,7 @@
       "solutions": [
         "fun h => h"
       ],
-      "folder": "chapters/01-values/02-identity-prop",
+      "folder": "chapters/01-values/03-identity-prop",
       "statement": {
         "ja": "`P → P` は「P ならば P」です。この記号の読み方は第2章の主題ですが、ここでは関数と同じ形だとだけ覚えてください。証明は「P の証明を受け取って、P の証明を返す関数」です。\n\nLean で関数を書くときは `fun h => …` と書きます。`h` は受け取った P の証明につけた名前です。返すべきものも P の証明なので、受け取ったものをそのまま返せば証明になります。",
         "en": "`P → P` reads \"if P then P\". Chapter 2 is about that symbol; for now, notice it has the shape of a function. A proof is a function taking a proof of P and returning a proof of P.\n\nIn Lean a function is written `fun h => …`, where `h` names the received proof of P. What must be returned is again a proof of P, so returning what you received is the proof."
@@ -258,7 +300,7 @@
         "fun hp _ => hp",
         "fun hp _hq => hp"
       ],
-      "folder": "chapters/01-values/03-const-fn",
+      "folder": "chapters/01-values/04-const-fn",
       "statement": {
         "ja": "`P → Q → P` は「P ならば、Q ならば P」です。関数を返す関数で、P の証明と Q の証明を受け取り、P の証明を返します。\n\n引数が2つあるので `fun hp hq => …` と並べて書けます。ただし今回は Q の証明を使いません。使わない引数は `_` と書いて、名前を付けないことにできます。",
         "en": "`P → Q → P` reads \"if P, then if Q, then P\": a function returning a function. It takes a proof of P and a proof of Q and returns a proof of P.\n\nTwo arguments are written side by side, `fun hp hq => …`. The proof of Q is not needed here, and an unused argument can be written `_` instead of being named."
@@ -300,7 +342,7 @@
       "solutions": [
         "fun h => h"
       ],
-      "folder": "chapters/01-values/04-not-false",
+      "folder": "chapters/01-values/05-not-false",
       "statement": {
         "ja": "`¬P` は「P でない」という命題で、定義は `P → False` です。`False` は「矛盾」、つまり絶対に成り立たない命題を表します。したがって否定の証明は「P の証明を受け取ったら矛盾を作り出す関数」になります。\n\n`¬False` は `False → False` のことです。矛盾を受け取って矛盾を返す関数なので、受け取ったものをそのまま返せばすみます。",
         "en": "`¬P` means \"not P\", and its definition is `P → False`, where `False` is contradiction: the proposition that can never hold. So a proof of a negation is a function that turns a proof of P into a contradiction.\n\n`¬False` is `False → False`. Taking a contradiction and giving it back is exactly the function needed."
@@ -342,7 +384,7 @@
       "solutions": [
         "Eq.refl 3"
       ],
-      "folder": "chapters/01-values/06-eq-refl-nat",
+      "folder": "chapters/01-values/07-eq-refl-nat",
       "statement": {
         "ja": "`3 = 3` を証明します。`=` の証明は「左辺と右辺は同じものだ」という証拠で、`Eq.refl 3`（「3 は 3 に等しい」）で作れます。\n\n`rfl` と略しても同じ証明になります。ここでは何をしているか見えるように、名前を省略せずに書いてみましょう。",
         "en": "Prove `3 = 3`. A proof of `=` is evidence that the two sides are the same thing, built with `Eq.refl 3` (\"3 equals 3\").\n\nWriting `rfl` gives the same proof. Here we spell the name out so that it is visible what is happening."
@@ -385,7 +427,7 @@
         "Eq.refl P",
         "Eq.refl _"
       ],
-      "folder": "chapters/01-values/07-eq-refl-prop",
+      "folder": "chapters/01-values/08-eq-refl-prop",
       "statement": {
         "ja": "命題どうしも `=` で比べられます。`P = P` は「命題 P と命題 P は同じ」という主張で、証明は `Eq.refl P` です。\n\n`Eq.refl` の引数は「同じだと言いたいもの」で、数でも命題でもかまいません。引数の位置を `_` にすると、Lean がゴールから推測して埋めてくれます。",
         "en": "Propositions can be compared with `=` too. `P = P` says the proposition P is the proposition P; its proof is `Eq.refl P`.\n\nThe argument of `Eq.refl` is whatever should be equal to itself — a number, a proposition, anything. Writing `_` in that position lets Lean infer it from the goal."
@@ -434,7 +476,7 @@
           "expect": "rejected"
         }
       ],
-      "folder": "chapters/01-values/08-nested-impl",
+      "folder": "chapters/01-values/09-nested-impl",
       "statement": {
         "ja": "`hpq : P → Q` と `hqr : Q → R` から `P → R` を作ります。数学の言葉では「P なら Q」「Q なら R」から「P なら R」を導く、三段論法です。\n\n`fun hp => …` で P の証明を受け取ったら、まず `hpq hp` で Q の証明を作り、それを `hqr` に渡すと R の証明になります。`f x` は「関数 `f` に `x` を渡す」という意味の書き方です。",
         "en": "From `hpq : P → Q` and `hqr : Q → R`, build `P → R`: if P implies Q, and Q implies R, then P implies R.\n\nAfter `fun hp => …` takes a proof of P, `hpq hp` gives a proof of Q, and handing that to `hqr` gives a proof of R. Writing `f x` means \"pass `x` to the function `f`\"."
@@ -476,7 +518,7 @@
       "solutions": [
         "match b with | true => rfl | false => rfl"
       ],
-      "folder": "chapters/01-values/09-bool-and-true",
+      "folder": "chapters/01-values/10-bool-and-true",
       "statement": {
         "ja": "ここからは「データ」の話です。`Bool` は `true`（真）と `false`（偽）の2つの値だけを持つ型で、`b : Bool` は「b はそのどちらか」という意味です。\n\n`b && true = b` をすべての `b` について示すには、`b` が `true` の場合と `false` の場合に分けます。Lean ではこれを `match b with` と書き、場合ごとにゴールを埋めます。どちらの場合も両辺が計算で同じ値になるので、`rfl` で閉じます。",
         "en": "Now comes data. `Bool` is the type with exactly two values, `true` and `false`; writing `b : Bool` means b is one of them.\n\nTo prove `b && true = b` for every `b`, split into the case `b = true` and the case `b = false`. In Lean that is `match b with`, filling the goal for each case. In both cases the two sides compute to the same value, so `rfl` closes them."
@@ -518,7 +560,7 @@
       "solutions": [
         "rfl"
       ],
-      "folder": "chapters/01-values/10-decide-true",
+      "folder": "chapters/01-values/11-decide-true",
       "statement": {
         "ja": "`2 ≤ 3` のような具体的な不等式は、計算すれば真偽が決まります。`decide` はそのような命題を受け取り、真偽を `Bool` の値に変える関数です。\n\n`2 ≤ 3` は真なので `decide (2 ≤ 3)` は `true` になり、左辺と右辺は同じ値になります。計算だけで終わる問題です。",
         "en": "A concrete inequality such as `2 ≤ 3` can be decided by computation. `decide` takes such a proposition and turns its truth value into a `Bool`.\n\nSince `2 ≤ 3` holds, `decide (2 ≤ 3)` is `true`, so both sides are the same value: the problem is pure computation."
@@ -721,8 +763,8 @@
       ],
       "leanEnvironment": "core-init-v1",
       "title": {
-        "ja": "カリー化と交換",
-        "en": "Currying and swapping"
+        "ja": "関数を返す関数と引数の入れ替え",
+        "en": "A function that returns a function"
       },
       "trustedDeclaration": "theorem goal_curry (P Q R : Prop) : (P → Q → R) → Q → P → R",
       "starter": "fun f hq hp => ?_",
@@ -891,8 +933,8 @@
       ],
       "leanEnvironment": "core-init-v1",
       "title": {
-        "ja": "部分適用",
-        "en": "Partial application"
+        "ja": "引数を1つだけ渡す",
+        "en": "Supplying one argument"
       },
       "trustedDeclaration": "theorem goal_curry_apply (P Q R : Prop) (f : P → Q → R) (p : P) : Q → R",
       "starter": "?_",
@@ -3643,8 +3685,8 @@
       ],
       "folder": "chapters/07-nat/01-zero-add-by",
       "statement": {
-        "ja": "自然数は `0`、`Nat.succ 0`（0 の次）、`Nat.succ (Nat.succ 0)`（その次）…と並んでいます。`Nat.succ n` は「n の次の数」、つまり n + 1 です。\n\n足し算の定義は2つの式で決まっています: `n + 0 = n` と `n + (m+1) = (n + m) + 1`（第2引数について再帰）。この定義では `0 + n` はすぐには計算できません。n が何か分からないからです。\n\nそこで数学的帰納法です。`by` で書き始め、`induction n with` で「n = 0 の場合」と「n の次（succ k）の場合」に分けます。2つ目の場合、`k` について成り立つことが仮定されます（帰納法の仮定、名前は `ih`）。",
-        "en": "The naturals run `0`, `Nat.succ 0`, `Nat.succ (Nat.succ 0)`, … where `Nat.succ n` is “the next number after n”, i.e. n + 1.\n\nAddition is defined by two equations: `n + 0 = n` and `n + (m+1) = (n + m) + 1` (recursion on the second argument). With that definition `0 + n` does not compute by itself: n is unknown.\n\nSo: induction. Start with `by` and split with `induction n with` into the case n = 0 and the case n is a successor `succ k`. In the second case, the statement is assumed for `k` (the induction hypothesis, named `ih`)."
+        "ja": "自然数は `0`、`Nat.succ 0`（0 の次）、`Nat.succ (Nat.succ 0)`（その次）…と並んでいます。`Nat.succ n` は「n の次の数」、つまり n + 1 です。\n\n足し算の定義は2つの式で決まっています: `n + 0 = n` と `n + (m+1) = (n + m) + 1`（第2引数について再帰）。この定義では `0 + n` はすぐには計算できません。n が何か分からないからです。\n\nそこで数学的帰納法です。`by` から始めると、そのあとに**手順**を並べて書けます。この手順のことを**タクティク**（tactic）といいます。`induction n with` で「n = 0 の場合」と「n の次（succ k）の場合」に分けます。2つ目の場合、`k` について成り立つことが仮定されます（帰納法の仮定、名前は `ih`）。",
+        "en": "The naturals run `0`, `Nat.succ 0`, `Nat.succ (Nat.succ 0)`, … where `Nat.succ n` is “the next number after n”, i.e. n + 1.\n\nAddition is defined by two equations: `n + 0 = n` and `n + (m+1) = (n + m) + 1` (recursion on the second argument). With that definition `0 + n` does not compute by itself: n is unknown.\n\nSo: induction. Starting with `by` lets you write **steps**; each step is called a **tactic**. Split with `induction n with` into the case n = 0 and the case n is a successor `succ k`. In the second case, the statement is assumed for `k` (the induction hypothesis, named `ih`)."
       },
       "hints": {
         "ja": [

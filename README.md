@@ -10,9 +10,9 @@ The course assumes **school mathematics and no programming at all**: every symbo
 introduced where it first appears, and each problem says what the mathematical statement
 is before saying how Lean writes it.
 
-Current content: 10 chapters, 133 problems.
+Current content: 10 chapters, 134 problems.
 
-1. propositions and proofs (what the screen shows, holes, checking);
+1. propositions and proofs (what the screen shows, holes, checking, using a hypothesis);
 2. “if … then” as a function;
 3. “and” as a pair;
 4. “or”, negation and contradiction;
@@ -81,7 +81,7 @@ npm run dev                # the web app (Lean runtime downloads will fail until
 Native judging needs the pinned toolchain (`lean-toolchain`, Lean v4.36.0), e.g. via elan:
 
 ```sh
-npm run test:solutions     # 822 cases: every solution accepted, every negative refused
+npm run test:solutions     # 828 cases: every solution accepted, every negative refused
 ```
 
 The browser package (`apps/web/public/lean/`) is built by `lean/wasm/build.py`.

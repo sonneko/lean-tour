@@ -9,7 +9,7 @@
  *        { type: "progress", received, total, phase }
  *        { type: "ready", manifest }
  *        { type: "failed", kind, message }
- *        { type: "result", id, report }  { type: "cleared" }  { type: "pong" }
+ *        { type: "result", id, report }  { type: "cleared" }
  */
 import {
   clearPackageCache,
@@ -23,8 +23,7 @@ type InMessage =
   | { type: "init"; manifestUrl: string }
   | { type: "begin" }
   | { type: "check"; id: number; request: string }
-  | { type: "clearCache" }
-  | { type: "ping" };
+  | { type: "clearCache" };
 
 const ctx = self as unknown as DedicatedWorkerGlobalScope;
 let judge: Judge | undefined;
@@ -53,9 +52,6 @@ ctx.onmessage = (event: MessageEvent<InMessage>) => {
   void (async () => {
     try {
       switch (message.type) {
-        case "ping":
-          post({ type: "pong" });
-          break;
         case "clearCache":
           await clearPackageCache();
           post({ type: "cleared" });

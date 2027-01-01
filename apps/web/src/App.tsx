@@ -216,7 +216,8 @@ export function App() {
     setShowAnswerConfirm(false);
     revisionRef.current += 1;
     setRevision(revisionRef.current);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    // Keyed on the problem only: `progress` and `problem` are read from the render that switched
+    // it, and re-running on every progress write would overwrite the draft being typed.
   }, [hydrated, currentId]);
 
   // ---- runtime --------------------------------------------------------------
@@ -229,6 +230,9 @@ export function App() {
   const langRef = useRef(lang);
   useEffect(() => {
     langRef.current = lang;
+    // `index.html` hard-codes `lang="ja"` so the first paint has an answer; after that the
+    // attribute has to follow the switch — screen readers and spell-checking read it, not React.
+    document.documentElement.lang = lang;
   }, [lang]);
 
   const runCheck = useCallback(() => {
@@ -479,8 +483,8 @@ export function App() {
       className="app"
       style={{ "--fs": `${fontScale * 16}px` } as CSSProperties}
     >
-      <a className="skip-link" href="#editor-label">
-        {t(lang, "editorLabel")}
+      <a className="skip-link" href="#main">
+        {t(lang, "skipToContent")}
       </a>
       <header className="app-header">
         <div className="brand">
@@ -490,7 +494,7 @@ export function App() {
             <p className="tagline">{t(lang, "tagline")}</p>
           </div>
         </div>
-        <nav className="header-nav" aria-label="main">
+        <nav className="header-nav" aria-label={t(lang, "mainNav")}>
           <button type="button" className={view === "map" ? "nav-active" : ""} onClick={() => setView("map")}>
             {t(lang, "learningMap")}
           </button>
@@ -500,7 +504,7 @@ export function App() {
           <button type="button" aria-expanded={settingsOpen} onClick={() => setSettingsOpen((v) => !v)}>
             {t(lang, "settings")}
           </button>
-          <div className="lang-toggle" role="group" aria-label="language / 言語">
+          <div className="lang-toggle" role="group" aria-label={t(lang, "languageGroup")}>
             <button type="button" aria-pressed={lang === "ja"} onClick={() => setLang("ja")}>日本語</button>
             <button type="button" aria-pressed={lang === "en"} onClick={() => setLang("en")}>English</button>
           </div>
@@ -557,7 +561,7 @@ export function App() {
         </section>
       )}
 
-      <main>
+      <main id="main" tabIndex={-1}>
         {view === "map" ? (
           <section className="learning-map" aria-label={t(lang, "learningMap")}>
             <h2>{t(lang, "learningMap")}</h2>
@@ -574,7 +578,7 @@ export function App() {
                       </span>
                     )}
                   </h3>
-                  <p>{c.summary[lang]}</p>
+                  <p>{renderInline(c.summary[lang])}</p>
                   {inChapter.length === 0 ? (
                     <p className="muted">{t(lang, "comingSoon")}</p>
                   ) : (
@@ -701,7 +705,7 @@ export function App() {
                   className="divider"
                   role="separator"
                   aria-orientation="vertical"
-                  aria-label={t(lang, "chapterProgress")}
+                  aria-label={t(lang, "splitter")}
                   aria-valuenow={Math.round(splitPct)}
                   aria-valuemin={25}
                   aria-valuemax={75}
@@ -728,7 +732,7 @@ export function App() {
                     aria-pressed={stacked}
                     onClick={() => setStacked((v) => !v)}
                   >
-                    {stacked ? "2カラム" : "1カラム"}
+                    {stacked ? t(lang, "twoColumns") : t(lang, "oneColumn")}
                   </button>
                 </div>
                 <Editor

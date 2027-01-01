@@ -1,6 +1,7 @@
 /-
 The judge as a native program: one JSON request per line in, one JSON report per line out.
-CI checks the course with it and compares its verdicts with the browser's.
+CI checks the course with it. Comparing these verdicts with the WebAssembly build's is not
+automated yet (REVIEW.md, P1-3).
 -/
 import Judge
 

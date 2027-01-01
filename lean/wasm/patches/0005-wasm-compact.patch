@@ -1,3 +1,8 @@
+lean-tour patch 5 for Lean v4.36.0: `get_loaded_libs` for WebAssembly. The machine-code
+compactor walks the loaded libraries to translate code pointers into (library, offset); a Wasm
+module is one library at base 0, so it reports exactly that instead of falling through to the
+`dl_iterate_phdr` branch, which does not exist there.
+
 diff --git a/src/runtime/compact.cpp b/src/runtime/compact.cpp
 index 73c9a4e..706880c 100644
 --- a/src/runtime/compact.cpp

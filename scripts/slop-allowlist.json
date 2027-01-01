@@ -1,0 +1,12 @@
+{
+  "_comment": [
+    "Findings a human has judged acceptable. Every entry needs `match` (a substring of the finding",
+    "message) and `reason`. An entry without a reason is itself an error: see scripts/audit-slop.mjs."
+  ],
+  "hardcoded-ui-string": [
+    {
+      "match": ">日本語<",
+      "reason": "A language switcher names each language in that language; \"Japanese\" would be the wrong label for a reader who cannot read it."
+    }
+  ]
+}

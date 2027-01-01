@@ -81,8 +81,7 @@ type OutMessage =
   | { type: "ready"; manifest: Manifest }
   | { type: "failed"; kind: FailureKind; message: string }
   | { type: "result"; id: number; report: Report }
-  | { type: "cleared" }
-  | { type: "pong" };
+  | { type: "cleared" };
 
 /**
  * @param makeWorker creates the worker (an indirection so tests can pass a fake).
@@ -239,8 +238,6 @@ export class LeanAdapter {
       case "cleared":
         for (const waiter of this.clearedWaiters) waiter();
         this.clearedWaiters.clear();
-        break;
-      case "pong":
         break;
     }
   }

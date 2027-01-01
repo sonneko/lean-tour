@@ -1,4 +1,4 @@
-QED patch 4 for Lean v4.36.0, only for the build without threads: a task manager with no
+QED patch 3 for Lean v4.36.0, only for the build without threads: a task manager with no
 workers. Tasks are queued, and a thread that waits for one runs queued tasks until it has a value,
 the awaited task first, so a task that nobody waits for never runs. Without it `IO.Promise.new`
 panics when there are no threads.

@@ -6,4 +6,4 @@ Check the type of `Classical.em`.
 
 ---
 
-`propext ⟨fun _ => True.intro, fun _ => ⟨id, id⟩⟩`.
+`Classical.em`.

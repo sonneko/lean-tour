@@ -48,8 +48,9 @@ host. (The Netlify configuration in this repo keeps it that way.)
 | `packages/content-schema/` | Course content types |
 | `content/` | `course.yaml` plus one folder per problem (`problem.yaml`, `statement.{ja,en}.md`, `hints.{ja,en}.md`) |
 | `lean/` | `Judge.lean`, native runner `Main.lean`, and `wasm/` (build script, C entry point, patches) |
-| `scripts/` | `build-content` (YAML → JSON), `validate-content`, `test-solutions` (native judge over every solution/negative) |
+| `scripts/` | `build-content` (YAML → JSON), `validate-content` (structure and policy), `cases` (the judge cases), `test-solutions` (runs them in native Lean), `audit-slop` (dead code and unsupported claims) |
 | `licenses/` | Third-party licences and NOTICEs (Lean is Apache-2.0) |
+| `REVIEW.md` | Code and copy review: what `npm run audit` checks, what was fixed, what is still open |
 
 Adding a problem needs no app code change: YAML/Markdown in `content/`, then
 `npm run content:build`. Own code, content and translations are MIT (`LICENSE`).
@@ -60,13 +61,14 @@ Adding a problem needs no app code change: YAML/Markdown in `content/`, then
 npm ci
 npm run content:build      # content/ -> apps/web/src/generated/course.json
 npm run content:validate   # structure, translations, prerequisites, policy
+npm run audit              # dead code, unused strings, doc claims the code does not keep
 npm run dev                # the web app (Lean runtime downloads will fail until packaged)
 ```
 
 Native judging needs the pinned toolchain (`lean-toolchain`, Lean v4.36.0), e.g. via elan:
 
 ```sh
-npm run test:solutions     # every bundled solution must be accepted; negatives must not pass
+npm run test:solutions     # 840 cases: every solution accepted, every negative refused
 ```
 
 The browser package (`apps/web/public/lean/`) is built by `lean/wasm/build.py`.
@@ -125,8 +127,9 @@ itself revalidates) plus basic security headers.
   the intended informal claim. Chapter 9 is devoted to exactly that gap.
 - Download size and startup time are published per build in `/lean/manifest.json`;
   first-transfer size is an effort goal (≤100 MiB), not a guarantee. For the current build
-  the transfer is ~30 MiB. In local automation (the module in Node, and the full app in
-  headless Chromium over localhost) the judge booted in under a second after unpacking and
-  the 159 native test cases judged identically in Wasm; your device and connection will differ.
+  the transfer is ~30 MiB. Locally the judge booted in about a second after unpacking; your
+  device and connection will differ. The native and WebAssembly judges are not compared by
+  any workflow: `npm run test:solutions` is the only automated judging, in native Lean, so a
+  verdict that differs between the two builds would not be caught here (`REVIEW.md`, P1-3).
 - `native_decide` cannot work in the browser build (there is no native-code compiler); in
   Wasm it is rejected, never accepted. The `decide` exercise in chapter 7 must not rely on it.

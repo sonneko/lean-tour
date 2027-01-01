@@ -2,7 +2,12 @@
 /**
  * Judge every problem's solutions (must be `accepted`) and negatives (must not pass) with the
  * native build of the judge (`lean/Judge.lean` + `lean/Main.lean`) at the pinned toolchain.
- * CI runs the same cases in the browser build and compares verdicts.
+ * The cases themselves come from `scripts/cases.mjs`, which is also what the README's count
+ * and `scripts/audit-slop.mjs` are measured against.
+ *
+ * The WebAssembly build is not compared here: no workflow runs it, so parity between the native
+ * and the browser judge is a thing to check by hand (`node scripts/compare-browser-build.mjs`
+ * does not exist yet — see REVIEW.md).
  *
  *   LEAN_BIN=lean node scripts/test-solutions.mjs
  */
@@ -13,6 +18,7 @@ import { existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { loadCourse } from "./build-content.mjs";
+import { buildCases } from "./cases.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const leanBin = process.env.LEAN_BIN ?? "lean";
@@ -31,41 +37,7 @@ function run(command, args, options = {}) {
 async function main() {
   const course = await loadCourse();
   const work = await mkdtemp(join(tmpdir(), "lean-tour-judge-"));
-  const cases = [];
-  const request = (problem, answer) => ({
-    declaration: problem.trustedDeclaration,
-    answer,
-    permittedAxioms: problem.policy.permittedAxioms ?? [],
-    allowTactics: Boolean(problem.policy.allowTactics),
-    forbiddenConstants: problem.policy.forbiddenConstants ?? [],
-    maxHeartbeats: problem.policy.maxHeartbeats ?? 200000,
-  });
-  for (const problem of course.problems) {
-    const label = problem.id;
-    problem.solutions.forEach((answer, i) =>
-      cases.push({ label: `${label} solution ${i}`, request: request(problem, answer), expect: "accepted" }),
-    );
-    const first = problem.solutions[0];
-    const generic = [
-      ["empty", "", "syntax"],
-      ["sorry", "sorry", "incomplete"],
-      ["hole", "?_", "incomplete"],
-      ["trailing command", `${first}\ntheorem hacked_goal : False := sorry`, "syntax"],
-    ];
-    if (!problem.policy.allowTactics) {
-      generic.push(["by-block", `by exact (${first})`, "method"]);
-    }
-    for (const [name, answer, expect] of generic) {
-      cases.push({ label: `${label} negative ${name}`, request: request(problem, answer), expect });
-    }
-    for (const negative of problem.negatives ?? []) {
-      cases.push({
-        label: `${label} negative (custom)`,
-        request: request(problem, negative.answer),
-        expect: negative.expect,
-      });
-    }
-  }
+  const cases = buildCases(course);
 
   console.log(`building the native judge with ${leanBin} ...`);
   await cp(join(root, "lean/Judge.lean"), join(work, "Judge.lean"));

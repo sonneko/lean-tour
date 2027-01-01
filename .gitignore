@@ -4,4 +4,6 @@ dist/
 apps/web/public/lean/*
 !apps/web/public/lean/.gitkeep
 *.log
+*.pyc
+__pycache__/
 .DS_Store

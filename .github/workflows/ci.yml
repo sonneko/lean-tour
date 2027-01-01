@@ -28,6 +28,7 @@ jobs:
           npm run content:build
           git diff --exit-code -- apps/web/src/generated/course.json
           npm run content:validate
+          npm run audit
 
       - name: Install Lean (pinned by lean-toolchain)
         run: |

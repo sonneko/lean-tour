@@ -1,8 +1,9 @@
 /-
 The judge: does a learner's answer prove the exercise's theorem?
 
-One source, two builds. The browser runs it as WebAssembly (`lean/wasm`), CI runs it natively
-(`lean/Main.lean`), and CI compares the verdicts of the two.
+One source, two builds. The browser runs it as WebAssembly (`lean/wasm`) and CI runs it natively
+(`lean/Main.lean`). Nothing compares the two automatically: CI only runs the native one, so a
+verdict that differs between the builds is a thing to look for by hand (REVIEW.md, P1-3).
 
 What it relies on, in order:
 

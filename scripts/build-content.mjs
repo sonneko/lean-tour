@@ -5,7 +5,6 @@
  * in sync with the sources (`git diff --exit-code`).
  */
 import { readdir, readFile, writeFile, mkdir } from "node:fs/promises";
-import { existsSync } from "node:fs";
 import { dirname, join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parse } from "yaml";
@@ -13,7 +12,7 @@ import { parse } from "yaml";
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const contentDir = join(root, "content");
 
-export function splitHints(markdown) {
+function splitHints(markdown) {
   return markdown
     .split(/\n---\n/)
     .map((stage) => stage.trim())
@@ -67,4 +66,3 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   });
 }
 
-export const paths = { root, contentDir, existsSync };

@@ -4,7 +4,11 @@
  */
 
 export interface ManifestFile {
-  /** Content-addressed file name, e.g. `init-0.a1b2c3d4e5f6.pack.gz`. */
+  /**
+   * Content-addressed file name, e.g. `init-0.a1b2c3d4e5f6.pack`. The bytes are gzip data but the
+   * name has no `.gz`: some static servers would answer with `Content-Encoding: gzip` and the
+   * browser would decompress them before the hash check.
+   */
   path: string;
   bytes: number;
   sha256: string;

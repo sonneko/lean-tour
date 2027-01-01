@@ -1,8 +1,10 @@
 /**
  * The shape of the course content. Problems, translations and prerequisites are data:
  * adding a problem or a chapter needs no application code change.
- * `scripts/build-content.mjs` turns `content/` (YAML + Markdown) into the JSON the app loads,
- * and `scripts/validate-content.mjs` checks it against these types.
+ * `scripts/build-content.mjs` turns `content/` (YAML + Markdown) into the JSON the app loads and
+ * `apps/web/src/App.tsx` casts to `Course`. Nothing checks that cast at run time:
+ * `scripts/validate-content.mjs` re-states the rules in plain JavaScript, so a field added here
+ * and not there is silently accepted. Keep the two together.
  */
 
 /** A text available in both languages. Items are never mixed in untranslated silently. */

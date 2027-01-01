@@ -10,8 +10,6 @@ title:
 trustedDeclaration: "theorem goal_double_neg_elim (P : Prop) : ¬¬P → P"
 starter: "fun h => ?_"
 policy:
-  phase: terms
-  forbiddenSyntax: []
   forbiddenConstants: []
   permittedAxioms: ["propext", "Classical.choice", "Quot.sound"]
   allowTactics: false

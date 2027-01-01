@@ -10,8 +10,6 @@ title:
 trustedDeclaration: "theorem goal_swap3 (R : Nat → Nat → Nat → Prop) : (∀ x y z, R x y z) → ∀ z y x, R x y z"
 starter: "fun h z y x => ?_"
 policy:
-  phase: terms
-  forbiddenSyntax: []
   forbiddenConstants: []
   permittedAxioms: []
   allowTactics: false

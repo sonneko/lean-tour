@@ -10,8 +10,6 @@ title:
 trustedDeclaration: "theorem goal_bool_and_true (b : Bool) : (b && true) = b"
 starter: "match b with\n  | true => ?_\n  | false => ?_"
 policy:
-  phase: terms
-  forbiddenSyntax: []
   forbiddenConstants: []
   permittedAxioms: []
   allowTactics: false

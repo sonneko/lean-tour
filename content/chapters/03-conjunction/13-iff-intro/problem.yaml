@@ -10,8 +10,6 @@ title:
 trustedDeclaration: "theorem goal_iff_intro (P Q : Prop) (f : P → Q) (g : Q → P) : P ↔ Q"
 starter: "?_"
 policy:
-  phase: terms
-  forbiddenSyntax: []
   forbiddenConstants: []
   permittedAxioms: []
   allowTactics: false

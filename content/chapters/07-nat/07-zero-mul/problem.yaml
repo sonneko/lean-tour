@@ -5,13 +5,11 @@ chapter: 7
 prerequisites: ["mul-zero-rfl"]
 leanEnvironment: "core-init-v1"
 title:
-  ja: "0 を左に掛ける（タクティクス）"
+  ja: "0 を左に掛ける（タクティク）"
   en: "Multiplying by zero on the left (tactics)"
 trustedDeclaration: "theorem goal_zero_mul (n : Nat) : 0 * n = 0"
 starter: "by\n  induction n with\n  | zero => ?_\n  | succ k ih => ?_"
 policy:
-  phase: tactics
-  forbiddenSyntax: []
   forbiddenConstants: []
   permittedAxioms: []
   allowTactics: true

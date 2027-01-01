@@ -10,8 +10,6 @@ title:
 trustedDeclaration: "theorem goal_forall_apply (α : Type) (P : α → Prop) (h : ∀ x, P x) (a : α) : P a"
 starter: "?_"
 policy:
-  phase: terms
-  forbiddenSyntax: []
   forbiddenConstants: []
   permittedAxioms: []
   allowTactics: false

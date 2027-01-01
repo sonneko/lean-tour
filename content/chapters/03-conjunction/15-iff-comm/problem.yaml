@@ -10,8 +10,6 @@ title:
 trustedDeclaration: "theorem goal_iff_comm (P Q : Prop) (h : P ↔ Q) : Q ↔ P"
 starter: "?_"
 policy:
-  phase: terms
-  forbiddenSyntax: []
   forbiddenConstants: []
   permittedAxioms: []
   allowTactics: false

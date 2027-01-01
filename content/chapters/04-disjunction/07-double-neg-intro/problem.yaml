@@ -10,8 +10,6 @@ title:
 trustedDeclaration: "theorem goal_double_neg_intro (P : Prop) : P → ¬¬P"
 starter: "fun hp hnp => ?_"
 policy:
-  phase: terms
-  forbiddenSyntax: []
   forbiddenConstants: []
   permittedAxioms: []
   allowTactics: false

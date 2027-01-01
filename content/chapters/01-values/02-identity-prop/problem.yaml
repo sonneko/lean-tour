@@ -10,8 +10,6 @@ title:
 trustedDeclaration: "theorem goal_id (P : Prop) : P → P"
 starter: "fun h => ?_"
 policy:
-  phase: terms
-  forbiddenSyntax: []
   forbiddenConstants: []
   permittedAxioms: []
   allowTactics: false

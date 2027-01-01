@@ -10,8 +10,6 @@ title:
 trustedDeclaration: "theorem goal_add_congr (k n m : Nat) (h : n = m) : n + k = m + k"
 starter: "?_"
 policy:
-  phase: terms
-  forbiddenSyntax: []
   forbiddenConstants: []
   permittedAxioms: []
   allowTactics: false

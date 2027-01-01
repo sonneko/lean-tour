@@ -10,8 +10,6 @@ title:
 trustedDeclaration: "theorem goal_eq_symm (α : Type) (a b : α) : a = b → b = a"
 starter: "fun h => ?_"
 policy:
-  phase: terms
-  forbiddenSyntax: []
   forbiddenConstants: []
   permittedAxioms: []
   allowTactics: false

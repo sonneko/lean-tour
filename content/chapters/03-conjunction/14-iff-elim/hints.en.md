@@ -1,4 +1,4 @@
-Think of the forward projection.
+`h : P ↔ Q` bundles one implication each way. The goal's type decides which way you need.
 
 ---
 

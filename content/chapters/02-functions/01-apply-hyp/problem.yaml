@@ -10,8 +10,6 @@ title:
 trustedDeclaration: "theorem goal_apply (P Q : Prop) (f : P → Q) (h : P) : Q"
 starter: "?_"
 policy:
-  phase: terms
-  forbiddenSyntax: []
   forbiddenConstants: []
   permittedAxioms: []
   allowTactics: false

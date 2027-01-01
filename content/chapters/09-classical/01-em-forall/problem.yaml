@@ -10,8 +10,6 @@ title:
 trustedDeclaration: "theorem goal_em_forall : ∀ P : Prop, P ∨ ¬P"
 starter: "?_"
 policy:
-  phase: terms
-  forbiddenSyntax: []
   forbiddenConstants: []
   permittedAxioms: ["propext", "Classical.choice", "Quot.sound"]
   allowTactics: false

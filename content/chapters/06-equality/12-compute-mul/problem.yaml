@@ -10,8 +10,6 @@ title:
 trustedDeclaration: "theorem goal_compute_mul : 3 * 4 = 12"
 starter: "?_"
 policy:
-  phase: terms
-  forbiddenSyntax: []
   forbiddenConstants: []
   permittedAxioms: []
   allowTactics: false

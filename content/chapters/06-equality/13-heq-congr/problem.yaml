@@ -10,8 +10,6 @@ title:
 trustedDeclaration: "theorem goal_heq_congr (P : Nat → Type) (f : ∀ n, P n) (a b : Nat) (h : a = b) : HEq (f a) (f b)"
 starter: "?_"
 policy:
-  phase: terms
-  forbiddenSyntax: []
   forbiddenConstants: []
   permittedAxioms: []
   allowTactics: false

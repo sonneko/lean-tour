@@ -10,8 +10,6 @@ title:
 trustedDeclaration: "theorem goal_mul_zero_rfl (n : Nat) : n * 0 = 0"
 starter: "by\n  ?_"
 policy:
-  phase: tactics
-  forbiddenSyntax: []
   forbiddenConstants: []
   permittedAxioms: []
   allowTactics: true

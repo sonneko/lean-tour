@@ -5,13 +5,11 @@ chapter: 5
 prerequisites: ["forall-id"]
 leanEnvironment: core-init-v1
 title:
-  ja: "量化子の順序入替"
+  ja: "量化子の順序の入れ替え"
   en: "Swapping quantifier order"
 trustedDeclaration: "theorem goal_forall_swap (α : Type) (R : α → α → Prop) : (∀ x y, R x y) → ∀ y x, R x y"
 starter: "fun h y x => ?_"
 policy:
-  phase: terms
-  forbiddenSyntax: []
   forbiddenConstants: []
   permittedAxioms: []
   allowTactics: false

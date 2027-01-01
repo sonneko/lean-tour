@@ -5,13 +5,11 @@ chapter: 8
 prerequisites: ["and-comm-term"]
 leanEnvironment: "core-init-v1"
 title:
-  ja: "連言の交換律（タクティクス）"
+  ja: "連言の交換律（タクティク）"
   en: "Commutativity of conjunction (tactics)"
 trustedDeclaration: "theorem goal_and_comm_by (P Q : Prop) : P ∧ Q → Q ∧ P"
 starter: "by\n  ?_"
 policy:
-  phase: tactics
-  forbiddenSyntax: []
   forbiddenConstants: []
   permittedAxioms: []
   allowTactics: true

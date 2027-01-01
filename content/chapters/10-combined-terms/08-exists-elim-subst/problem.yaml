@@ -10,8 +10,6 @@ title:
 trustedDeclaration: "theorem goal_exists_elim_subst (P : Nat → Prop) (a : Nat) : (∃ x, P x ∧ x = a) → P a"
 starter: "fun h => ?_"
 policy:
-  phase: terms
-  forbiddenSyntax: []
   forbiddenConstants: []
   permittedAxioms: []
   allowTactics: false

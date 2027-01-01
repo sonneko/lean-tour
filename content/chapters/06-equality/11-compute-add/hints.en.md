@@ -2,7 +2,7 @@ Compare the values both sides compute to.
 
 ---
 
-Both become 5.
+`5` is `succ (succ (succ (succ (succ 0))))`; the left side reduces to the same form.
 
 ---
 

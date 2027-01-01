@@ -10,8 +10,6 @@ title:
 trustedDeclaration: "theorem goal_sigma_eta (P : Nat → Type) (s : Sigma P) : Sigma.mk s.1 s.2 = s"
 starter: "match s with\n  | ⟨x, hx⟩ => ?_"
 policy:
-  phase: terms
-  forbiddenSyntax: []
   forbiddenConstants: []
   permittedAxioms: []
   allowTactics: false

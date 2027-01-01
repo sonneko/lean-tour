@@ -10,8 +10,6 @@ title:
 trustedDeclaration: "theorem goal_iff_elim (P Q : Prop) (h : P ↔ Q) (hp : P) : Q"
 starter: "?_"
 policy:
-  phase: terms
-  forbiddenSyntax: []
   forbiddenConstants: []
   permittedAxioms: []
   allowTactics: false

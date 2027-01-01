@@ -5,13 +5,11 @@ chapter: 2
 prerequisites: ["triple-compose"]
 leanEnvironment: core-init-v1
 title:
-  ja: "定数関数の順序"
-  en: "Constant function order"
+  ja: "定数関数の引数順"
+  en: "Constant function: argument order"
 trustedDeclaration: "theorem goal_const2 (P Q : Prop) : Q → P → Q"
 starter: "fun hq => ?_"
 policy:
-  phase: terms
-  forbiddenSyntax: []
   forbiddenConstants: []
   permittedAxioms: []
   allowTactics: false

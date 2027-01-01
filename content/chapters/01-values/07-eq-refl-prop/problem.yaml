@@ -10,9 +10,7 @@ title:
 trustedDeclaration: "theorem goal_pp (P : Prop) : P = P"
 starter: "?_"
 policy:
-  phase: terms
-  forbiddenSyntax: []
-  forbiddenConstants: ["rfl"]
+  forbiddenConstants: []
   permittedAxioms: []
   allowTactics: false
   maxHeartbeats: 200000

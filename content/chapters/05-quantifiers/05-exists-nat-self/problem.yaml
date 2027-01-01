@@ -5,13 +5,11 @@ chapter: 5
 prerequisites: ["exists-from-witness"]
 leanEnvironment: core-init-v1
 title:
-  ja: "自然数の自己等式"
+  ja: "0 を証拠に差し出す"
   en: "A natural equals itself"
 trustedDeclaration: "theorem goal_exists_nat_self : ∃ n : Nat, n = n"
 starter: "?_"
 policy:
-  phase: terms
-  forbiddenSyntax: []
   forbiddenConstants: []
   permittedAxioms: []
   allowTactics: false

@@ -10,8 +10,6 @@ title:
 trustedDeclaration: "theorem goal_impl_or (P Q : Prop) : (P → Q) ∨ (Q → P)"
 starter: "?_"
 policy:
-  phase: terms
-  forbiddenSyntax: []
   forbiddenConstants: []
   permittedAxioms: ["propext", "Classical.choice", "Quot.sound"]
   allowTactics: false

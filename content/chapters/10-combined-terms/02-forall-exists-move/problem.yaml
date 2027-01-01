@@ -10,8 +10,6 @@ title:
 trustedDeclaration: "theorem goal_forall_exists_move (α : Type) (R : α → α → Prop) : (∃ x, ∀ y, R x y) → ∀ y, ∃ x, R x y"
 starter: "fun h y => ?_"
 policy:
-  phase: terms
-  forbiddenSyntax: []
   forbiddenConstants: []
   permittedAxioms: []
   allowTactics: false

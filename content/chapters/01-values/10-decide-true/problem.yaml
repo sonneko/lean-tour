@@ -10,8 +10,6 @@ title:
 trustedDeclaration: "theorem goal_decide_true : decide (2 ≤ 3) = true"
 starter: "?_"
 policy:
-  phase: terms
-  forbiddenSyntax: []
   forbiddenConstants: []
   permittedAxioms: []
   allowTactics: false

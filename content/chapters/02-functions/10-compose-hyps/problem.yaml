@@ -10,8 +10,6 @@ title:
 trustedDeclaration: "theorem goal_compose_hyps (P Q R : Prop) (f : P → Q) (g : Q → R) : P → R"
 starter: "fun hp => ?_"
 policy:
-  phase: terms
-  forbiddenSyntax: []
   forbiddenConstants: []
   permittedAxioms: []
   allowTactics: false

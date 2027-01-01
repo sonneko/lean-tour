@@ -10,8 +10,6 @@ title:
 trustedDeclaration: "theorem goal_demorgan_not_or (A B : Prop) : ¬(A ∨ B) ↔ ¬A ∧ ¬B"
 starter: "?_"
 policy:
-  phase: terms
-  forbiddenSyntax: []
   forbiddenConstants: []
   permittedAxioms: []
   allowTactics: false

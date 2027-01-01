@@ -10,8 +10,6 @@ title:
 trustedDeclaration: "theorem goal_subst_forward (P : Nat → Prop) (n m : Nat) (h : n = m) (hn : P n) : P m"
 starter: "?_"
 policy:
-  phase: terms
-  forbiddenSyntax: []
   forbiddenConstants: []
   permittedAxioms: []
   allowTactics: false

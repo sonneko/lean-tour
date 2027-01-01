@@ -10,8 +10,6 @@ title:
 trustedDeclaration: "theorem goal_into_or_left (P Q : Prop) : P → P ∨ Q"
 starter: "fun hp => ?_"
 policy:
-  phase: terms
-  forbiddenSyntax: []
   forbiddenConstants: []
   permittedAxioms: []
   allowTactics: false

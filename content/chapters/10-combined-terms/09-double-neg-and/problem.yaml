@@ -10,8 +10,6 @@ title:
 trustedDeclaration: "theorem goal_double_neg_and (P Q : Prop) : ¬¬(P ∧ Q) → ¬¬P ∧ ¬¬Q"
 starter: "fun h => ?_"
 policy:
-  phase: terms
-  forbiddenSyntax: []
   forbiddenConstants: []
   permittedAxioms: []
   allowTactics: false

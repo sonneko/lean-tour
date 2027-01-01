@@ -5,13 +5,11 @@ chapter: 5
 prerequisites: ["forall-apply"]
 leanEnvironment: core-init-v1
 title:
-  ja: "全称の恒等"
+  ja: "∀ の中の恒等写像"
   en: "The identity under a universal"
 trustedDeclaration: "theorem goal_forall_id (α : Type) (P : α → Prop) : ∀ x, P x → P x"
 starter: "fun x hx => ?_"
 policy:
-  phase: terms
-  forbiddenSyntax: []
   forbiddenConstants: []
   permittedAxioms: []
   allowTactics: false

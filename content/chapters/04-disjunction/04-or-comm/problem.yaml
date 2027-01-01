@@ -10,8 +10,6 @@ title:
 trustedDeclaration: "theorem goal_or_comm (P Q : Prop) : P ∨ Q → Q ∨ P"
 starter: "fun h => ?_"
 policy:
-  phase: terms
-  forbiddenSyntax: []
   forbiddenConstants: []
   permittedAxioms: []
   allowTactics: false

@@ -10,9 +10,7 @@ title:
 trustedDeclaration: "theorem goal_three : 3 = 3"
 starter: "?_"
 policy:
-  phase: terms
-  forbiddenSyntax: []
-  forbiddenConstants: ["rfl"]
+  forbiddenConstants: []
   permittedAxioms: []
   allowTactics: false
   maxHeartbeats: 200000

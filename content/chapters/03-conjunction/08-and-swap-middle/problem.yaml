@@ -5,13 +5,11 @@ chapter: 3
 prerequisites: ["and-triple"]
 leanEnvironment: core-init-v1
 title:
-  ja: "真ん中の入れ替え"
+  ja: "内側の入れ替え"
   en: "Swapping the middle"
 trustedDeclaration: "theorem goal_swap_mid (P Q R : Prop) : P ∧ (Q ∧ R) → P ∧ (R ∧ Q)"
 starter: "fun h => ?_"
 policy:
-  phase: terms
-  forbiddenSyntax: []
   forbiddenConstants: []
   permittedAxioms: []
   allowTactics: false

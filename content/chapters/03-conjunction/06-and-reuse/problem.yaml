@@ -10,8 +10,6 @@ title:
 trustedDeclaration: "theorem goal_reuse (P Q : Prop) (h : P ∧ Q) : Q"
 starter: "?_"
 policy:
-  phase: terms
-  forbiddenSyntax: []
   forbiddenConstants: []
   permittedAxioms: []
   allowTactics: false

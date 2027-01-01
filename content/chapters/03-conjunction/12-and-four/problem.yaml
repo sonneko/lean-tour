@@ -10,8 +10,6 @@ title:
 trustedDeclaration: "theorem goal_and_four (P Q R S : Prop) (hp : P) (hq : Q) (hr : R) (hs : S) : P ∧ Q ∧ R ∧ S"
 starter: "?_"
 policy:
-  phase: terms
-  forbiddenSyntax: []
   forbiddenConstants: []
   permittedAxioms: []
   allowTactics: false

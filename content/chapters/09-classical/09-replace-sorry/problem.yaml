@@ -10,8 +10,6 @@ title:
 trustedDeclaration: "theorem goal_replace_sorry : True"
 starter: "sorry"
 policy:
-  phase: terms
-  forbiddenSyntax: []
   forbiddenConstants: []
   permittedAxioms: []
   allowTactics: false

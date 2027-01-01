@@ -5,13 +5,11 @@ chapter: 7
 prerequisites: ["zero-add"]
 leanEnvironment: "core-init-v1"
 title:
-  ja: "0 を左に足す（タクティクス）"
+  ja: "0 を左に足す（タクティク）"
   en: "Adding zero on the left (tactics)"
 trustedDeclaration: "theorem goal_zero_add_by (n : Nat) : 0 + n = n"
 starter: "by\n  induction n with\n  | zero => ?_\n  | succ k ih => ?_"
 policy:
-  phase: tactics
-  forbiddenSyntax: []
   forbiddenConstants: []
   permittedAxioms: []
   allowTactics: true

@@ -10,8 +10,6 @@ title:
 trustedDeclaration: "theorem goal_triple (P Q R S : Prop) (h3 : R → S) (h2 : Q → R) (h1 : P → Q) : P → S"
 starter: "fun hp => ?_"
 policy:
-  phase: terms
-  forbiddenSyntax: []
   forbiddenConstants: []
   permittedAxioms: []
   allowTactics: false

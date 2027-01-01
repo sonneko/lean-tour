@@ -10,8 +10,6 @@ title:
 trustedDeclaration: "theorem goal_sigma_nonempty (P : Nat → Type) (k : Nat) (hk : P k) : Nonempty (Sigma P)"
 starter: "?_"
 policy:
-  phase: terms
-  forbiddenSyntax: []
   forbiddenConstants: []
   permittedAxioms: []
   allowTactics: false

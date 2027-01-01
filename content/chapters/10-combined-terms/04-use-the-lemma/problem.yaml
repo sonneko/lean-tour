@@ -10,8 +10,6 @@ title:
 trustedDeclaration: "theorem goal_use_the_lemma (P Q R : Prop) (key : P → Q) (h : P ∧ R) : Q ∧ R"
 starter: "?_"
 policy:
-  phase: terms
-  forbiddenSyntax: []
   forbiddenConstants: []
   permittedAxioms: []
   allowTactics: false

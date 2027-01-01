@@ -10,8 +10,6 @@ title:
 trustedDeclaration: "theorem goal_distrib_or_and (P Q R : Prop) : (P ∨ Q) ∧ R → (P ∧ R) ∨ (Q ∧ R)"
 starter: "fun h => ?_"
 policy:
-  phase: terms
-  forbiddenSyntax: []
   forbiddenConstants: []
   permittedAxioms: []
   allowTactics: false

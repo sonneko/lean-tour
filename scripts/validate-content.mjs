@@ -75,15 +75,8 @@ for (const problem of course.problems) {
   }
   const policy = problem.policy ?? {};
   // Tactics live in chapters 7 (Nat/induction) and 8 (the same theorems as terms and tactics).
-  // Everywhere else the exercise is solved with proof terms, so `phase` and `allowTactics` must agree.
   if (policy.allowTactics && problem.chapter !== 7 && problem.chapter !== 8) {
     fail(where, "tactics are only allowed in chapters 7 and 8");
-  }
-  if (policy.allowTactics && policy.phase !== "tactics") {
-    fail(where, "allowTactics requires phase: tactics");
-  }
-  if (!policy.allowTactics && policy.phase === "tactics") {
-    fail(where, "phase: tactics requires allowTactics");
   }
   for (const axiom of policy.permittedAxioms ?? []) {
     if (axiom === "sorryAx") fail(where, "sorryAx can never be permitted");

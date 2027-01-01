@@ -10,8 +10,6 @@ title:
 trustedDeclaration: "theorem goal_or_forall_apply (α : Type) (P Q : α → Prop) : ((∀ x, P x) ∨ (∀ x, Q x)) → ∀ x, P x ∨ Q x"
 starter: "fun h x => ?_"
 policy:
-  phase: terms
-  forbiddenSyntax: []
   forbiddenConstants: []
   permittedAxioms: []
   allowTactics: false

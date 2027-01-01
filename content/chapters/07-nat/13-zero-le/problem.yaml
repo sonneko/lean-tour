@@ -5,13 +5,11 @@ chapter: 7
 prerequisites: ["le-succ-self"]
 leanEnvironment: "core-init-v1"
 title:
-  ja: "0 はすべて以下（omega）"
+  ja: "0 は最小（omega）"
   en: "Zero is below everything (omega)"
 trustedDeclaration: "theorem goal_zero_le (n : Nat) : 0 ≤ n"
 starter: "by\n  ?_"
 policy:
-  phase: tactics
-  forbiddenSyntax: []
   forbiddenConstants: []
   permittedAxioms: ["propext","Quot.sound"]
   allowTactics: true

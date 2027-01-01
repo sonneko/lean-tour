@@ -10,8 +10,6 @@ title:
 trustedDeclaration: "theorem goal_eq_trans_chain (α : Type) (a b c d : α) : a = b → b = c → c = d → a = d"
 starter: "fun h1 h2 h3 => ?_"
 policy:
-  phase: terms
-  forbiddenSyntax: []
   forbiddenConstants: []
   permittedAxioms: []
   allowTactics: false

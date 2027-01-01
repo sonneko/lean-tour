@@ -10,8 +10,6 @@ title:
 trustedDeclaration: "theorem goal_false_premise (P : Prop) : (0 : Nat) = 1 → P"
 starter: "fun h => ?_"
 policy:
-  phase: terms
-  forbiddenSyntax: []
   forbiddenConstants: []
   permittedAxioms: []
   allowTactics: false

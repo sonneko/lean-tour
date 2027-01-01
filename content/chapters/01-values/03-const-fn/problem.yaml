@@ -5,13 +5,11 @@ chapter: 1
 prerequisites: ["identity-prop"]
 leanEnvironment: core-init-v1
 title:
-  ja: "何もしない第2引数"
+  ja: "使わない第2引数"
   en: "Ignoring the second argument"
 trustedDeclaration: "theorem goal_const (P Q : Prop) : P → Q → P"
 starter: "fun hp => ?_"
 policy:
-  phase: terms
-  forbiddenSyntax: []
   forbiddenConstants: []
   permittedAxioms: []
   allowTactics: false

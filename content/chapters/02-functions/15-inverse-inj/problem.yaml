@@ -10,8 +10,6 @@ title:
 trustedDeclaration: "theorem goal_inverse_inj {α β : Type} (f : α → β) (g : β → α) (h : ∀ a, g (f a) = a) : ∀ a b, f a = f b → a = b"
 starter: "fun a b hab => ?_"
 policy:
-  phase: terms
-  forbiddenSyntax: []
   forbiddenConstants: []
   permittedAxioms: []
   allowTactics: false

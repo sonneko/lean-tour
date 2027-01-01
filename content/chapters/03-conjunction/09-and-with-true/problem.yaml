@@ -10,8 +10,6 @@ title:
 trustedDeclaration: "theorem goal_and_with_true (P : Prop) : P → P ∧ True"
 starter: "fun hp => ?_"
 policy:
-  phase: terms
-  forbiddenSyntax: []
   forbiddenConstants: []
   permittedAxioms: []
   allowTactics: false

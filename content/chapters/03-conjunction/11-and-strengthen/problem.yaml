@@ -10,8 +10,6 @@ title:
 trustedDeclaration: "theorem goal_and_strengthen (P Q R : Prop) (h : P ∧ Q) (hq : Q → R) : P ∧ R"
 starter: "?_"
 policy:
-  phase: terms
-  forbiddenSyntax: []
   forbiddenConstants: []
   permittedAxioms: []
   allowTactics: false

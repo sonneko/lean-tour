@@ -10,8 +10,6 @@ title:
 trustedDeclaration: "theorem goal_twice (P : Prop) (f : P → P) (h : P) : P"
 starter: "?_"
 policy:
-  phase: terms
-  forbiddenSyntax: []
   forbiddenConstants: []
   permittedAxioms: []
   allowTactics: false

@@ -10,8 +10,6 @@ title:
 trustedDeclaration: "theorem goal_contrapositive (P Q : Prop) : (P → Q) → ¬Q → ¬P"
 starter: "fun hpq hnq hp => ?_"
 policy:
-  phase: terms
-  forbiddenSyntax: []
   forbiddenConstants: []
   permittedAxioms: []
   allowTactics: false

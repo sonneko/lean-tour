@@ -10,8 +10,6 @@ title:
 trustedDeclaration: "theorem goal_propext_eq (P : Prop) : (P ↔ P) = True"
 starter: "?_"
 policy:
-  phase: terms
-  forbiddenSyntax: []
   forbiddenConstants: []
   permittedAxioms: ["propext"]
   allowTactics: false

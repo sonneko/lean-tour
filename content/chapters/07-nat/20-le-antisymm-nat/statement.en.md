@@ -1,3 +1,3 @@
-Two naturals that are each at most the other are equal. Linear arithmetic goals close with `omega`.
+Two naturals that are `≤` each other are equal. A linear arithmetic goal, closed by `omega`.
 
-The proof it produces depends on `propext` and `Quot.sound`.
+The axiom dependencies are the same as for the `omega` problem earlier in the chapter.

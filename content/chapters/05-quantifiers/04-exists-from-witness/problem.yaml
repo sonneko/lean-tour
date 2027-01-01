@@ -10,8 +10,6 @@ title:
 trustedDeclaration: "theorem goal_exists_from_witness (α : Type) (P : α → Prop) (w : α) (hw : P w) : ∃ x, P x"
 starter: "?_"
 policy:
-  phase: terms
-  forbiddenSyntax: []
   forbiddenConstants: []
   permittedAxioms: []
   allowTactics: false

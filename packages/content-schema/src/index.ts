@@ -25,13 +25,6 @@ export interface Chapter {
 }
 
 export interface ProblemPolicy {
-  /**
-   * `terms` for problems solved with a proof term; `tactics` for problems in chapters 7–8,
-   * which may use a `by` block (a plain term is still accepted there).
-   */
-  phase: "terms" | "tactics";
-  /** Syntax that must not appear, e.g. `sorry`. Enforced by the judge, reported per problem. */
-  forbiddenSyntax: string[];
   /** Constants the exercise is meant to be solved without (reported as a method violation). */
   forbiddenConstants: string[];
   /** Transitive axioms an answer may depend on. Empty for constructive chapters. */

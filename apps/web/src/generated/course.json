@@ -97,7 +97,7 @@
         "en": "Nat and induction"
       },
       "summary": {
-        "ja": "自然数は 0 と後者から作られます。帰納法は `induction` タクティクスで書き、計算と線形算術には `simp` と `omega` も使います。最初の1問だけ、対応する `Nat.rec` の項も示します。",
+        "ja": "自然数は 0 と後者から作られます。帰納法は `induction` タクティクで書き、計算と線形算術には `simp` と `omega` も使います。最初の1問だけ、対応する `Nat.rec` の項も示します。",
         "en": "Nat is built from 0 and successors. Induction is written with the `induction` tactic, with `simp` and `omega` for computation and linear arithmetic. Only the first problem also shows the matching `Nat.rec` term."
       },
       "prerequisites": [
@@ -108,11 +108,11 @@
       "number": 8,
       "id": "terms-and-tactics",
       "title": {
-        "ja": "Term とタクティクス",
+        "ja": "証明項とタクティク",
         "en": "Terms and tactics"
       },
       "summary": {
-        "ja": "同じ定理を項とタクティクスで書きます。`intro`/`cases`/`exact`/`rw` がラムダ・match・コンストラクタ・置換にどう対応するかを見ます。",
+        "ja": "同じ定理を、項とタクティクの両方で書きます。`intro` がラムダ、`cases` が `match`、`exact` が項の指定、`rw` が置換に当たることを見ます。",
         "en": "The same theorem written as a term and with tactics. See how `intro`, `cases`, `exact` and `rw` correspond to lambdas, `match`, constructors and substitution."
       },
       "prerequisites": [
@@ -142,7 +142,7 @@
         "en": "Combined exercises (terms)"
       },
       "summary": {
-        "ja": "第7・8章のタクティクスを離れて、証明項だけで組み立てます。古典論理の章で見た公理への依存も意識しながら進みます。",
+        "ja": "第7・8章のタクティクを離れて、証明項だけで組み立てます。古典論理の章で見た公理への依存も意識しながら進みます。",
         "en": "Leave the tactics of chapters 7–8 behind and assemble everything from proof terms, mindful of axiom dependence as in the classical-logic chapter."
       },
       "prerequisites": [
@@ -159,14 +159,12 @@
       "prerequisites": [],
       "leanEnvironment": "core-init-v1",
       "title": {
-        "ja": "真実の証明",
+        "ja": "True の証明",
         "en": "Proving True"
       },
       "trustedDeclaration": "theorem goal_true : True",
       "starter": "?_",
       "policy": {
-        "phase": "terms",
-        "forbiddenSyntax": [],
         "forbiddenConstants": [],
         "permittedAxioms": [],
         "allowTactics": false,
@@ -209,8 +207,6 @@
       "trustedDeclaration": "theorem goal_id (P : Prop) : P → P",
       "starter": "fun h => ?_",
       "policy": {
-        "phase": "terms",
-        "forbiddenSyntax": [],
         "forbiddenConstants": [],
         "permittedAxioms": [],
         "allowTactics": false,
@@ -247,14 +243,12 @@
       ],
       "leanEnvironment": "core-init-v1",
       "title": {
-        "ja": "何もしない第2引数",
+        "ja": "使わない第2引数",
         "en": "Ignoring the second argument"
       },
       "trustedDeclaration": "theorem goal_const (P Q : Prop) : P → Q → P",
       "starter": "fun hp => ?_",
       "policy": {
-        "phase": "terms",
-        "forbiddenSyntax": [],
         "forbiddenConstants": [],
         "permittedAxioms": [],
         "allowTactics": false,
@@ -298,8 +292,6 @@
       "trustedDeclaration": "theorem goal_not_false : ¬False",
       "starter": "fun h => ?_",
       "policy": {
-        "phase": "terms",
-        "forbiddenSyntax": [],
         "forbiddenConstants": [],
         "permittedAxioms": [],
         "allowTactics": false,
@@ -310,8 +302,8 @@
       ],
       "folder": "chapters/01-values/04-not-false",
       "statement": {
-        "ja": "`¬False` は「False から矛盾への関数」という意味です。`¬P` は実は `P → False` の略記です。\n\n`False → False` の証明は、入力をそのまま返す関数で作れます。",
-        "en": "`¬False` means a function from False to contradiction. `¬P` is notation for `P → False`.\n\nA proof of `False → False` is the function returning its input."
+        "ja": "`¬P` は `P → False` の略記です。否定は「P の証明を受け取って `False` を返す関数」のことで、`¬False` はその P に `False` を入れた `False → False` にあたります。\n\n`False → False` の証明は、入力をそのまま返す関数で作れます。",
+        "en": "`¬P` is notation for `P → False`: a negation is a function taking a proof of P to `False`. So `¬False` is `False → False`.\n\nA proof of `False → False` is the function returning its input."
       },
       "hints": {
         "ja": [
@@ -342,8 +334,6 @@
       "trustedDeclaration": "theorem goal_tt : True → True",
       "starter": "fun h => ?_",
       "policy": {
-        "phase": "terms",
-        "forbiddenSyntax": [],
         "forbiddenConstants": [],
         "permittedAxioms": [],
         "allowTactics": false,
@@ -354,18 +344,18 @@
       ],
       "folder": "chapters/01-values/05-true-to-true",
       "statement": {
-        "ja": "`True → True` の証明も、入力を返す関数です。仮定をひとつ受けて、それを返します。",
-        "en": "A proof of `True → True` is also the function returning its input. Take the hypothesis and give it back."
+        "ja": "`True → True` の証明も、入力を返す関数です。仮定をひとつ受けて、それを返します。\n\n`True` の証明は `True.intro` だけなので、受け取った証明をそのまま返せば型が合います。",
+        "en": "A proof of `True → True` is also the function returning its input. Take the hypothesis and give it back.\n\n`True` has a single proof, `True.intro`, so handing the received proof back is enough."
       },
       "hints": {
         "ja": [
           "関数を作り、受け取った引数を返します。",
-          "引数の型は `True`、返す型も `True` です。",
+          "引数の型は `True`、返す型も `True` です。中身を調べる必要はありません。",
           "`fun h => h` です。"
         ],
         "en": [
           "Build a function and return its argument.",
-          "The argument has type `True`; so does the result.",
+          "The argument has type `True`, and so does the result; there is nothing inside to inspect.",
           "`fun h => h`."
         ]
       }
@@ -386,11 +376,7 @@
       "trustedDeclaration": "theorem goal_three : 3 = 3",
       "starter": "?_",
       "policy": {
-        "phase": "terms",
-        "forbiddenSyntax": [],
-        "forbiddenConstants": [
-          "rfl"
-        ],
+        "forbiddenConstants": [],
         "permittedAxioms": [],
         "allowTactics": false,
         "maxHeartbeats": 200000
@@ -400,8 +386,8 @@
       ],
       "folder": "chapters/01-values/06-eq-refl-nat",
       "statement": {
-        "ja": "`3 = 3` の証明は「両辺が同じ値である」ことを示すことです。`Eq.refl 3` がその証明です。\n\nこの章では略記の `rfl` ではなく、`Eq.refl` と明示的に書きます。",
-        "en": "A proof of `3 = 3` says the two sides are the same value. `Eq.refl 3` is such a proof.\n\nIn this chapter write `Eq.refl` explicitly rather than the abbreviation `rfl`."
+        "ja": "`3 = 3` の証明は「両辺が同じ値である」ことを示すことです。`Eq.refl 3` がその証明です。\n\n`rfl` は `Eq.refl` の略記です。ここでは何が起きているか見えるように、`Eq.refl` と書いてみます。",
+        "en": "A proof of `3 = 3` says the two sides are the same value. `Eq.refl 3` is such a proof.\n\n`rfl` is the abbreviation of `Eq.refl`. Here we write `Eq.refl` out, so that what happens is visible."
       },
       "hints": {
         "ja": [
@@ -432,11 +418,7 @@
       "trustedDeclaration": "theorem goal_pp (P : Prop) : P = P",
       "starter": "?_",
       "policy": {
-        "phase": "terms",
-        "forbiddenSyntax": [],
-        "forbiddenConstants": [
-          "rfl"
-        ],
+        "forbiddenConstants": [],
         "permittedAxioms": [],
         "allowTactics": false,
         "maxHeartbeats": 200000
@@ -479,8 +461,6 @@
       "trustedDeclaration": "theorem goal_chain (P Q R : Prop) (hpq : P → Q) (hqr : Q → R) : P → R",
       "starter": "fun hp => ?_",
       "policy": {
-        "phase": "terms",
-        "forbiddenSyntax": [],
         "forbiddenConstants": [],
         "permittedAxioms": [],
         "allowTactics": false,
@@ -530,8 +510,6 @@
       "trustedDeclaration": "theorem goal_bool_and_true (b : Bool) : (b && true) = b",
       "starter": "match b with\n  | true => ?_\n  | false => ?_",
       "policy": {
-        "phase": "terms",
-        "forbiddenSyntax": [],
         "forbiddenConstants": [],
         "permittedAxioms": [],
         "allowTactics": false,
@@ -574,8 +552,6 @@
       "trustedDeclaration": "theorem goal_decide_true : decide (2 ≤ 3) = true",
       "starter": "?_",
       "policy": {
-        "phase": "terms",
-        "forbiddenSyntax": [],
         "forbiddenConstants": [],
         "permittedAxioms": [],
         "allowTactics": false,
@@ -618,8 +594,6 @@
       "trustedDeclaration": "theorem goal_apply (P Q : Prop) (f : P → Q) (h : P) : Q",
       "starter": "?_",
       "policy": {
-        "phase": "terms",
-        "forbiddenSyntax": [],
         "forbiddenConstants": [],
         "permittedAxioms": [],
         "allowTactics": false,
@@ -662,8 +636,6 @@
       "trustedDeclaration": "theorem goal_compose (P Q R : Prop) (hpq : P → Q) (hqr : Q → R) : P → R",
       "starter": "fun hp =>\n  ?_",
       "policy": {
-        "phase": "terms",
-        "forbiddenSyntax": [],
         "forbiddenConstants": [],
         "permittedAxioms": [],
         "allowTactics": false,
@@ -713,8 +685,6 @@
       "trustedDeclaration": "theorem goal_twice (P : Prop) (f : P → P) (h : P) : P",
       "starter": "?_",
       "policy": {
-        "phase": "terms",
-        "forbiddenSyntax": [],
         "forbiddenConstants": [],
         "permittedAxioms": [],
         "allowTactics": false,
@@ -757,8 +727,6 @@
       "trustedDeclaration": "theorem goal_swap (P Q R : Prop) (f : P → Q → R) : Q → P → R",
       "starter": "fun hq hp => ?_",
       "policy": {
-        "phase": "terms",
-        "forbiddenSyntax": [],
         "forbiddenConstants": [],
         "permittedAxioms": [],
         "allowTactics": false,
@@ -801,8 +769,6 @@
       "trustedDeclaration": "theorem goal_curry (P Q R : Prop) : (P → Q → R) → Q → P → R",
       "starter": "fun f hq hp => ?_",
       "policy": {
-        "phase": "terms",
-        "forbiddenSyntax": [],
         "forbiddenConstants": [],
         "permittedAxioms": [],
         "allowTactics": false,
@@ -845,8 +811,6 @@
       "trustedDeclaration": "theorem goal_apply2 (P Q R : Prop) (g : Q → R) (f : P → Q) (h : P) : R",
       "starter": "?_",
       "policy": {
-        "phase": "terms",
-        "forbiddenSyntax": [],
         "forbiddenConstants": [],
         "permittedAxioms": [],
         "allowTactics": false,
@@ -889,8 +853,6 @@
       "trustedDeclaration": "theorem goal_triple (P Q R S : Prop) (h3 : R → S) (h2 : Q → R) (h1 : P → Q) : P → S",
       "starter": "fun hp => ?_",
       "policy": {
-        "phase": "terms",
-        "forbiddenSyntax": [],
         "forbiddenConstants": [],
         "permittedAxioms": [],
         "allowTactics": false,
@@ -928,14 +890,12 @@
       ],
       "leanEnvironment": "core-init-v1",
       "title": {
-        "ja": "定数関数の順序",
-        "en": "Constant function order"
+        "ja": "定数関数の引数順",
+        "en": "Constant function: argument order"
       },
       "trustedDeclaration": "theorem goal_const2 (P Q : Prop) : Q → P → Q",
       "starter": "fun hq => ?_",
       "policy": {
-        "phase": "terms",
-        "forbiddenSyntax": [],
         "forbiddenConstants": [],
         "permittedAxioms": [],
         "allowTactics": false,
@@ -947,8 +907,8 @@
       ],
       "folder": "chapters/02-functions/08-const-order",
       "statement": {
-        "ja": "Q の証明を受け取ってから P の証明を受け取り、Q の証明を返す関数です。最初の引数を覚えておいて返します。",
-        "en": "Take a proof of Q, then a proof of P, and return the proof of Q. Remember the first argument."
+        "ja": "`Q → P → Q` を証明します。Q の証明を受け取ってから P の証明を受け取り、Q の証明を返す関数を書きます。最初の引数を覚えておいて返します。",
+        "en": "Prove `Q → P → Q`: take a proof of Q, then a proof of P, and return the proof of Q. Remember the first argument."
       },
       "hints": {
         "ja": [
@@ -979,8 +939,6 @@
       "trustedDeclaration": "theorem goal_curry_apply (P Q R : Prop) (f : P → Q → R) (p : P) : Q → R",
       "starter": "?_",
       "policy": {
-        "phase": "terms",
-        "forbiddenSyntax": [],
         "forbiddenConstants": [],
         "permittedAxioms": [],
         "allowTactics": false,
@@ -1023,8 +981,6 @@
       "trustedDeclaration": "theorem goal_compose_hyps (P Q R : Prop) (f : P → Q) (g : Q → R) : P → R",
       "starter": "fun hp => ?_",
       "policy": {
-        "phase": "terms",
-        "forbiddenSyntax": [],
         "forbiddenConstants": [],
         "permittedAxioms": [],
         "allowTactics": false,
@@ -1067,8 +1023,6 @@
       "trustedDeclaration": "theorem goal_cycle_compose (P Q : Prop) (f : P → Q) (g : Q → P) : P → P",
       "starter": "fun hp => ?_",
       "policy": {
-        "phase": "terms",
-        "forbiddenSyntax": [],
         "forbiddenConstants": [],
         "permittedAxioms": [],
         "allowTactics": false,
@@ -1111,8 +1065,6 @@
       "trustedDeclaration": "theorem goal_feed_function (P : Prop) (f : (P → P) → P) (g : P → P) : P",
       "starter": "?_",
       "policy": {
-        "phase": "terms",
-        "forbiddenSyntax": [],
         "forbiddenConstants": [],
         "permittedAxioms": [],
         "allowTactics": false,
@@ -1161,8 +1113,6 @@
       "trustedDeclaration": "theorem goal_inj_comp {α β γ : Type} (f : α → β) (g : β → γ) (hf : ∀ a b, f a = f b → a = b) (hg : ∀ x y, g x = g y → x = y) : ∀ a b, g (f a) = g (f b) → a = b",
       "starter": "fun a b h => ?_",
       "policy": {
-        "phase": "terms",
-        "forbiddenSyntax": [],
         "forbiddenConstants": [],
         "permittedAxioms": [],
         "allowTactics": false,
@@ -1205,8 +1155,6 @@
       "trustedDeclaration": "theorem goal_surj_comp {α β γ : Type} (f : α → β) (g : β → γ) (hf : ∀ y, ∃ x, f x = y) (hg : ∀ z, ∃ y, g y = z) : ∀ z, ∃ x, g (f x) = z",
       "starter": "fun z => ?_",
       "policy": {
-        "phase": "terms",
-        "forbiddenSyntax": [],
         "forbiddenConstants": [],
         "permittedAxioms": [],
         "allowTactics": false,
@@ -1249,8 +1197,6 @@
       "trustedDeclaration": "theorem goal_inverse_inj {α β : Type} (f : α → β) (g : β → α) (h : ∀ a, g (f a) = a) : ∀ a b, f a = f b → a = b",
       "starter": "fun a b hab => ?_",
       "policy": {
-        "phase": "terms",
-        "forbiddenSyntax": [],
         "forbiddenConstants": [],
         "permittedAxioms": [],
         "allowTactics": false,
@@ -1293,8 +1239,6 @@
       "trustedDeclaration": "theorem goal_and_intro (P Q : Prop) (hp : P) (hq : Q) : P ∧ Q",
       "starter": "?_",
       "policy": {
-        "phase": "terms",
-        "forbiddenSyntax": [],
         "forbiddenConstants": [],
         "permittedAxioms": [],
         "allowTactics": false,
@@ -1338,8 +1282,6 @@
       "trustedDeclaration": "theorem goal_and_comm (P Q : Prop) : P ∧ Q → Q ∧ P",
       "starter": "fun h => ?_",
       "policy": {
-        "phase": "terms",
-        "forbiddenSyntax": [],
         "forbiddenConstants": [],
         "permittedAxioms": [],
         "allowTactics": false,
@@ -1383,8 +1325,6 @@
       "trustedDeclaration": "theorem goal_and_assoc (P Q R : Prop) : P ∧ (Q ∧ R) → (P ∧ Q) ∧ R",
       "starter": "fun h => ?_",
       "policy": {
-        "phase": "terms",
-        "forbiddenSyntax": [],
         "forbiddenConstants": [],
         "permittedAxioms": [],
         "allowTactics": false,
@@ -1427,8 +1367,6 @@
       "trustedDeclaration": "theorem goal_and_idem (P : Prop) : P → P ∧ P",
       "starter": "fun h => ?_",
       "policy": {
-        "phase": "terms",
-        "forbiddenSyntax": [],
         "forbiddenConstants": [],
         "permittedAxioms": [],
         "allowTactics": false,
@@ -1439,8 +1377,8 @@
       ],
       "folder": "chapters/03-conjunction/04-and-idem",
       "statement": {
-        "ja": "P の証明ひとつから `P ∧ P` の証明を作ります。同じ証明を両方の成分に使えます。",
-        "en": "From one proof of P, build a proof of `P ∧ P`. The same proof serves both components."
+        "ja": "P の証明ひとつから `P ∧ P` の証明を作ります。\n\n`P ∧ P` の左も右も同じ命題 P なので、手元の証明を2回書くだけで足ります。",
+        "en": "From one proof of P, build a proof of `P ∧ P`.\n\nBoth components are the same proposition P, so the one proof at hand can be written twice."
       },
       "hints": {
         "ja": [
@@ -1471,8 +1409,6 @@
       "trustedDeclaration": "theorem goal_elim_r (P : Prop) : True ∧ P → P",
       "starter": "fun h => ?_",
       "policy": {
-        "phase": "terms",
-        "forbiddenSyntax": [],
         "forbiddenConstants": [],
         "permittedAxioms": [],
         "allowTactics": false,
@@ -1483,8 +1419,8 @@
       ],
       "folder": "chapters/03-conjunction/05-and-elim-right",
       "statement": {
-        "ja": "`True ∧ P` の右側から P の証明を取り出します。射影 `.2` を使います。",
-        "en": "Take the proof of P from the right side of `True ∧ P`, with the projection `.2`."
+        "ja": "`True ∧ P` の右側から P の証明を取り出します。射影 `.2` を使います。\n\n左の `True` 側は使わないので、取り出しません。求める型は P だけです。",
+        "en": "Take the proof of P from the right side of `True ∧ P`, with the projection `.2`.\n\nThe left component is `True` and is not needed: the goal is P alone."
       },
       "hints": {
         "ja": [
@@ -1515,8 +1451,6 @@
       "trustedDeclaration": "theorem goal_reuse (P Q : Prop) (h : P ∧ Q) : Q",
       "starter": "?_",
       "policy": {
-        "phase": "terms",
-        "forbiddenSyntax": [],
         "forbiddenConstants": [],
         "permittedAxioms": [],
         "allowTactics": false,
@@ -1527,8 +1461,8 @@
       ],
       "folder": "chapters/03-conjunction/06-and-reuse",
       "statement": {
-        "ja": "連言の仮定 `h` は、左の成分も右の成分も取り出せます。今回は右側の Q が必要です。",
-        "en": "From the hypothesis `h : P ∧ Q` both components can be taken; this time Q is needed."
+        "ja": "連言の仮定 `h : P ∧ Q` は、左の成分も右の成分も取り出せます。今回は右側の Q が必要です。\n\n射影を使えば、関数も `match` も書かずに1つの項で済みます。",
+        "en": "From the hypothesis `h : P ∧ Q` both components can be taken; this time Q is needed.\n\nWith a projection the whole proof is one term: no lambda, no `match`."
       },
       "hints": {
         "ja": [
@@ -1553,14 +1487,12 @@
       ],
       "leanEnvironment": "core-init-v1",
       "title": {
-        "ja": "3つのペアを作る",
+        "ja": "3連の連言",
         "en": "A triple conjunction"
       },
       "trustedDeclaration": "theorem goal_and3 (P Q R : Prop) (hp : P) (hq : Q) (hr : R) : P ∧ Q ∧ R",
       "starter": "?_",
       "policy": {
-        "phase": "terms",
-        "forbiddenSyntax": [],
         "forbiddenConstants": [],
         "permittedAxioms": [],
         "allowTactics": false,
@@ -1598,14 +1530,12 @@
       ],
       "leanEnvironment": "core-init-v1",
       "title": {
-        "ja": "真ん中の入れ替え",
+        "ja": "内側の入れ替え",
         "en": "Swapping the middle"
       },
       "trustedDeclaration": "theorem goal_swap_mid (P Q R : Prop) : P ∧ (Q ∧ R) → P ∧ (R ∧ Q)",
       "starter": "fun h => ?_",
       "policy": {
-        "phase": "terms",
-        "forbiddenSyntax": [],
         "forbiddenConstants": [],
         "permittedAxioms": [],
         "allowTactics": false,
@@ -1648,8 +1578,6 @@
       "trustedDeclaration": "theorem goal_and_with_true (P : Prop) : P → P ∧ True",
       "starter": "fun hp => ?_",
       "policy": {
-        "phase": "terms",
-        "forbiddenSyntax": [],
         "forbiddenConstants": [],
         "permittedAxioms": [],
         "allowTactics": false,
@@ -1692,8 +1620,6 @@
       "trustedDeclaration": "theorem goal_and_assoc_back (P Q R : Prop) : (P ∧ Q) ∧ R → P ∧ (Q ∧ R)",
       "starter": "fun h => ?_",
       "policy": {
-        "phase": "terms",
-        "forbiddenSyntax": [],
         "forbiddenConstants": [],
         "permittedAxioms": [],
         "allowTactics": false,
@@ -1736,8 +1662,6 @@
       "trustedDeclaration": "theorem goal_and_strengthen (P Q R : Prop) (h : P ∧ Q) (hq : Q → R) : P ∧ R",
       "starter": "?_",
       "policy": {
-        "phase": "terms",
-        "forbiddenSyntax": [],
         "forbiddenConstants": [],
         "permittedAxioms": [],
         "allowTactics": false,
@@ -1780,8 +1704,6 @@
       "trustedDeclaration": "theorem goal_and_four (P Q R S : Prop) (hp : P) (hq : Q) (hr : R) (hs : S) : P ∧ Q ∧ R ∧ S",
       "starter": "?_",
       "policy": {
-        "phase": "terms",
-        "forbiddenSyntax": [],
         "forbiddenConstants": [],
         "permittedAxioms": [],
         "allowTactics": false,
@@ -1825,8 +1747,6 @@
       "trustedDeclaration": "theorem goal_iff_intro (P Q : Prop) (f : P → Q) (g : Q → P) : P ↔ Q",
       "starter": "?_",
       "policy": {
-        "phase": "terms",
-        "forbiddenSyntax": [],
         "forbiddenConstants": [],
         "permittedAxioms": [],
         "allowTactics": false,
@@ -1869,8 +1789,6 @@
       "trustedDeclaration": "theorem goal_iff_elim (P Q : Prop) (h : P ↔ Q) (hp : P) : Q",
       "starter": "?_",
       "policy": {
-        "phase": "terms",
-        "forbiddenSyntax": [],
         "forbiddenConstants": [],
         "permittedAxioms": [],
         "allowTactics": false,
@@ -1886,12 +1804,12 @@
       },
       "hints": {
         "ja": [
-          "前方向に進む射影を考えます。",
+          "`h : P ↔ Q` は2つの含意をまとめたものです。どちら向きに進めるか、ゴールの型で決まります。",
           "`h.mp` は `P` を受け取ります。",
           "`h.mp hp` です。"
         ],
         "en": [
-          "Think of the forward projection.",
+          "`h : P ↔ Q` bundles one implication each way. The goal's type decides which way you need.",
           "`h.mp` takes a `P`.",
           "`h.mp hp`."
         ]
@@ -1913,8 +1831,6 @@
       "trustedDeclaration": "theorem goal_iff_comm (P Q : Prop) (h : P ↔ Q) : Q ↔ P",
       "starter": "?_",
       "policy": {
-        "phase": "terms",
-        "forbiddenSyntax": [],
         "forbiddenConstants": [],
         "permittedAxioms": [],
         "allowTactics": false,
@@ -1957,8 +1873,6 @@
       "trustedDeclaration": "theorem goal_or_inl (P Q : Prop) (hp : P) : P ∨ Q",
       "starter": "?_",
       "policy": {
-        "phase": "terms",
-        "forbiddenSyntax": [],
         "forbiddenConstants": [],
         "permittedAxioms": [],
         "allowTactics": false,
@@ -2007,8 +1921,6 @@
       "trustedDeclaration": "theorem goal_or_inr (P Q : Prop) (hq : Q) : P ∨ Q",
       "starter": "?_",
       "policy": {
-        "phase": "terms",
-        "forbiddenSyntax": [],
         "forbiddenConstants": [],
         "permittedAxioms": [],
         "allowTactics": false,
@@ -2019,8 +1931,8 @@
       ],
       "folder": "chapters/04-disjunction/02-or-inr",
       "statement": {
-        "ja": "`Or.inr` は右側の証明を `P ∨ Q` の証明に変えます。左を選ぶ `Or.inl` と対になっています。",
-        "en": "`Or.inr` turns a proof of the right side into a proof of `P ∨ Q`. It pairs with `Or.inl`, which chooses the left."
+        "ja": "`Or.inr` は右側の証明を `P ∨ Q` の証明に変えます。左を選ぶ `Or.inl` と対になっています。\n\n`P ∨ Q` は「どちらか」なので、右だけで十分です。左の P は証明しなくてかまいません。",
+        "en": "`Or.inr` turns a proof of the right side into a proof of `P ∨ Q`. It pairs with `Or.inl`, which chooses the left.\n\nA disjunction needs one side only: nothing has to be proved about P here."
       },
       "hints": {
         "ja": [
@@ -2051,8 +1963,6 @@
       "trustedDeclaration": "theorem goal_into_or_left (P Q : Prop) : P → P ∨ Q",
       "starter": "fun hp => ?_",
       "policy": {
-        "phase": "terms",
-        "forbiddenSyntax": [],
         "forbiddenConstants": [],
         "permittedAxioms": [],
         "allowTactics": false,
@@ -2095,8 +2005,6 @@
       "trustedDeclaration": "theorem goal_or_comm (P Q : Prop) : P ∨ Q → Q ∨ P",
       "starter": "fun h => ?_",
       "policy": {
-        "phase": "terms",
-        "forbiddenSyntax": [],
         "forbiddenConstants": [],
         "permittedAxioms": [],
         "allowTactics": false,
@@ -2140,8 +2048,6 @@
       "trustedDeclaration": "theorem goal_false_elim (P : Prop) (h : False) : P",
       "starter": "?_",
       "policy": {
-        "phase": "terms",
-        "forbiddenSyntax": [],
         "forbiddenConstants": [],
         "permittedAxioms": [],
         "allowTactics": false,
@@ -2184,8 +2090,6 @@
       "trustedDeclaration": "theorem goal_not_and_not (P : Prop) : ¬(P ∧ ¬P)",
       "starter": "fun h => ?_",
       "policy": {
-        "phase": "terms",
-        "forbiddenSyntax": [],
         "forbiddenConstants": [],
         "permittedAxioms": [],
         "allowTactics": false,
@@ -2228,8 +2132,6 @@
       "trustedDeclaration": "theorem goal_double_neg_intro (P : Prop) : P → ¬¬P",
       "starter": "fun hp hnp => ?_",
       "policy": {
-        "phase": "terms",
-        "forbiddenSyntax": [],
         "forbiddenConstants": [],
         "permittedAxioms": [],
         "allowTactics": false,
@@ -2272,8 +2174,6 @@
       "trustedDeclaration": "theorem goal_or_elim_both (P Q R : Prop) (h : P ∨ Q) (f : P → R) (g : Q → R) : R",
       "starter": "?_",
       "policy": {
-        "phase": "terms",
-        "forbiddenSyntax": [],
         "forbiddenConstants": [],
         "permittedAxioms": [],
         "allowTactics": false,
@@ -2317,8 +2217,6 @@
       "trustedDeclaration": "theorem goal_not_of_or (P Q : Prop) : ¬(P ∨ Q) → ¬P",
       "starter": "fun h hp => ?_",
       "policy": {
-        "phase": "terms",
-        "forbiddenSyntax": [],
         "forbiddenConstants": [],
         "permittedAxioms": [],
         "allowTactics": false,
@@ -2361,8 +2259,6 @@
       "trustedDeclaration": "theorem goal_contrapositive (P Q : Prop) : (P → Q) → ¬Q → ¬P",
       "starter": "fun hpq hnq hp => ?_",
       "policy": {
-        "phase": "terms",
-        "forbiddenSyntax": [],
         "forbiddenConstants": [],
         "permittedAxioms": [],
         "allowTactics": false,
@@ -2373,8 +2269,8 @@
       ],
       "folder": "chapters/04-disjunction/10-contrapositive",
       "statement": {
-        "ja": "`(P → Q) → ¬Q → ¬P` は構成的にも証明できます。これが対偶です。\n\n逆向きの `¬¬Q → ...` のような主張は、この章の範囲ではありません。",
-        "en": "`(P → Q) → ¬Q → ¬P` is provable constructively. This is contraposition.\n\nThe converse direction is not available in this chapter's logic."
+        "ja": "`(P → Q) → ¬Q → ¬P` は構成的にも証明できます。これが対偶です。\n\n逆向きの `(¬Q → ¬P) → (P → Q)` は構成的には証明できません。排中律が要るので、第9章の古典論理で扱います。",
+        "en": "`(P → Q) → ¬Q → ¬P` is provable constructively. This is contraposition.\n\nThe converse, `(¬Q → ¬P) → (P → Q)`, is not constructively provable: it needs the excluded middle, which chapter 9 covers."
       },
       "hints": {
         "ja": [
@@ -2405,8 +2301,6 @@
       "trustedDeclaration": "theorem goal_or_assoc (P Q R : Prop) : (P ∨ Q) ∨ R → P ∨ (Q ∨ R)",
       "starter": "fun h => ?_",
       "policy": {
-        "phase": "terms",
-        "forbiddenSyntax": [],
         "forbiddenConstants": [],
         "permittedAxioms": [],
         "allowTactics": false,
@@ -2449,8 +2343,6 @@
       "trustedDeclaration": "theorem goal_distrib_or_and (P Q R : Prop) : (P ∨ Q) ∧ R → (P ∧ R) ∨ (Q ∧ R)",
       "starter": "fun h => ?_",
       "policy": {
-        "phase": "terms",
-        "forbiddenSyntax": [],
         "forbiddenConstants": [],
         "permittedAxioms": [],
         "allowTactics": false,
@@ -2493,8 +2385,6 @@
       "trustedDeclaration": "theorem goal_knights_pair (A B : Prop) (hA : A ↔ ¬B) (hB : B ↔ A) : ¬A ∧ ¬B",
       "starter": "?_",
       "policy": {
-        "phase": "terms",
-        "forbiddenSyntax": [],
         "forbiddenConstants": [],
         "permittedAxioms": [],
         "allowTactics": false,
@@ -2537,8 +2427,6 @@
       "trustedDeclaration": "theorem goal_knights_says_and (A B : Prop) (hA : A ↔ B ∧ ¬A) : ¬A ∧ ¬B",
       "starter": "?_",
       "policy": {
-        "phase": "terms",
-        "forbiddenSyntax": [],
         "forbiddenConstants": [],
         "permittedAxioms": [],
         "allowTactics": false,
@@ -2581,8 +2469,6 @@
       "trustedDeclaration": "theorem goal_knights_cycle (A B C : Prop) (hA : A ↔ ¬B) (hB : B ↔ ¬C) (hC : C ↔ ¬A) : False",
       "starter": "?_",
       "policy": {
-        "phase": "terms",
-        "forbiddenSyntax": [],
         "forbiddenConstants": [],
         "permittedAxioms": [],
         "allowTactics": false,
@@ -2625,8 +2511,6 @@
       "trustedDeclaration": "theorem goal_forall_apply (α : Type) (P : α → Prop) (h : ∀ x, P x) (a : α) : P a",
       "starter": "?_",
       "policy": {
-        "phase": "terms",
-        "forbiddenSyntax": [],
         "forbiddenConstants": [],
         "permittedAxioms": [],
         "allowTactics": false,
@@ -2669,14 +2553,12 @@
       ],
       "leanEnvironment": "core-init-v1",
       "title": {
-        "ja": "全称の恒等",
+        "ja": "∀ の中の恒等写像",
         "en": "The identity under a universal"
       },
       "trustedDeclaration": "theorem goal_forall_id (α : Type) (P : α → Prop) : ∀ x, P x → P x",
       "starter": "fun x hx => ?_",
       "policy": {
-        "phase": "terms",
-        "forbiddenSyntax": [],
         "forbiddenConstants": [],
         "permittedAxioms": [],
         "allowTactics": false,
@@ -2713,14 +2595,12 @@
       ],
       "leanEnvironment": "core-init-v1",
       "title": {
-        "ja": "量化子の順序入替",
+        "ja": "量化子の順序の入れ替え",
         "en": "Swapping quantifier order"
       },
       "trustedDeclaration": "theorem goal_forall_swap (α : Type) (R : α → α → Prop) : (∀ x y, R x y) → ∀ y x, R x y",
       "starter": "fun h y x => ?_",
       "policy": {
-        "phase": "terms",
-        "forbiddenSyntax": [],
         "forbiddenConstants": [],
         "permittedAxioms": [],
         "allowTactics": false,
@@ -2763,8 +2643,6 @@
       "trustedDeclaration": "theorem goal_exists_from_witness (α : Type) (P : α → Prop) (w : α) (hw : P w) : ∃ x, P x",
       "starter": "?_",
       "policy": {
-        "phase": "terms",
-        "forbiddenSyntax": [],
         "forbiddenConstants": [],
         "permittedAxioms": [],
         "allowTactics": false,
@@ -2808,14 +2686,12 @@
       ],
       "leanEnvironment": "core-init-v1",
       "title": {
-        "ja": "自然数の自己等式",
+        "ja": "0 を証拠に差し出す",
         "en": "A natural equals itself"
       },
       "trustedDeclaration": "theorem goal_exists_nat_self : ∃ n : Nat, n = n",
       "starter": "?_",
       "policy": {
-        "phase": "terms",
-        "forbiddenSyntax": [],
         "forbiddenConstants": [],
         "permittedAxioms": [],
         "allowTactics": false,
@@ -2858,8 +2734,6 @@
       "trustedDeclaration": "theorem goal_exists_elim (α : Type) (P : α → Prop) (Q : Prop) (f : ∀ x, P x → Q) : (∃ x, P x) → Q",
       "starter": "fun h => ?_",
       "policy": {
-        "phase": "terms",
-        "forbiddenSyntax": [],
         "forbiddenConstants": [],
         "permittedAxioms": [],
         "allowTactics": false,
@@ -2902,8 +2776,6 @@
       "trustedDeclaration": "theorem goal_forall_to_exists (α : Type) (P : α → Prop) (a : α) (h : ∀ x, P x) : ∃ x, P x",
       "starter": "?_",
       "policy": {
-        "phase": "terms",
-        "forbiddenSyntax": [],
         "forbiddenConstants": [],
         "permittedAxioms": [],
         "allowTactics": false,
@@ -2946,8 +2818,6 @@
       "trustedDeclaration": "theorem goal_exists_map (α : Type) (P Q : α → Prop) (f : ∀ x, P x → Q x) : (∃ x, P x) → ∃ x, Q x",
       "starter": "fun h => ?_",
       "policy": {
-        "phase": "terms",
-        "forbiddenSyntax": [],
         "forbiddenConstants": [],
         "permittedAxioms": [],
         "allowTactics": false,
@@ -2990,8 +2860,6 @@
       "trustedDeclaration": "theorem goal_exists_self (α : Type) (a : α) : ∃ x : α, x = x",
       "starter": "?_",
       "policy": {
-        "phase": "terms",
-        "forbiddenSyntax": [],
         "forbiddenConstants": [],
         "permittedAxioms": [],
         "allowTactics": false,
@@ -3034,8 +2902,6 @@
       "trustedDeclaration": "theorem goal_forall_and_split (α : Type) (P Q : α → Prop) : (∀ x, P x ∧ Q x) → (∀ x, P x) ∧ (∀ x, Q x)",
       "starter": "fun h => ?_",
       "policy": {
-        "phase": "terms",
-        "forbiddenSyntax": [],
         "forbiddenConstants": [],
         "permittedAxioms": [],
         "allowTactics": false,
@@ -3078,8 +2944,6 @@
       "trustedDeclaration": "theorem goal_exists_and_build (α : Type) (P Q : α → Prop) (f : ∀ x, P x → Q x) : (∃ x, P x) → ∃ x, P x ∧ Q x",
       "starter": "fun h => ?_",
       "policy": {
-        "phase": "terms",
-        "forbiddenSyntax": [],
         "forbiddenConstants": [],
         "permittedAxioms": [],
         "allowTactics": false,
@@ -3116,14 +2980,12 @@
       ],
       "leanEnvironment": "core-init-v1",
       "title": {
-        "ja": "定数な全称",
-        "en": "A constant universal"
+        "ja": "定数の全称",
+        "en": "A universal with a fixed value"
       },
       "trustedDeclaration": "theorem goal_forall_const (α : Type) (P : Prop) (h : P) : ∀ _x : α, P",
       "starter": "fun _x => ?_",
       "policy": {
-        "phase": "terms",
-        "forbiddenSyntax": [],
         "forbiddenConstants": [],
         "permittedAxioms": [],
         "allowTactics": false,
@@ -3166,8 +3028,6 @@
       "trustedDeclaration": "theorem goal_sigma_nonempty (P : Nat → Type) (k : Nat) (hk : P k) : Nonempty (Sigma P)",
       "starter": "?_",
       "policy": {
-        "phase": "terms",
-        "forbiddenSyntax": [],
         "forbiddenConstants": [],
         "permittedAxioms": [],
         "allowTactics": false,
@@ -3210,8 +3070,6 @@
       "trustedDeclaration": "theorem goal_sigma_eta (P : Nat → Type) (s : Sigma P) : Sigma.mk s.1 s.2 = s",
       "starter": "match s with\n  | ⟨x, hx⟩ => ?_",
       "policy": {
-        "phase": "terms",
-        "forbiddenSyntax": [],
         "forbiddenConstants": [],
         "permittedAxioms": [],
         "allowTactics": false,
@@ -3254,8 +3112,6 @@
       "trustedDeclaration": "theorem goal_eq_symm (α : Type) (a b : α) : a = b → b = a",
       "starter": "fun h => ?_",
       "policy": {
-        "phase": "terms",
-        "forbiddenSyntax": [],
         "forbiddenConstants": [],
         "permittedAxioms": [],
         "allowTactics": false,
@@ -3272,8 +3128,8 @@
       ],
       "folder": "chapters/06-equality/01-eq-symm",
       "statement": {
-        "ja": "`a = b` から `b = a` を作ります。等号は対称です。方向を反転させるのが `Eq.symm`（あるいは `.symm`）です。\n\nこの章から略記の `rfl` も使えます。制限はありません。",
-        "en": "Build `b = a` from `a = b`. Equality is symmetric; `Eq.symm` (or `.symm`) reverses it.\n\nFrom this chapter the abbreviation `rfl` is allowed too; there are no restrictions."
+        "ja": "`a = b` から `b = a` を作ります。等号は対称です。方向を反転させるのが `Eq.symm`（あるいは `.symm`）です。\n\n`Eq.symm h` と書いても同じです。`h.symm` はそのメソッド記法です。",
+        "en": "Build `b = a` from `a = b`. Equality is symmetric; `Eq.symm` (or `.symm`) reverses it.\n\n`Eq.symm h` is the same function; `h.symm` is method notation for it."
       },
       "hints": {
         "ja": [
@@ -3304,8 +3160,6 @@
       "trustedDeclaration": "theorem goal_eq_trans (α : Type) (a b c : α) : a = b → b = c → a = c",
       "starter": "fun h1 h2 => ?_",
       "policy": {
-        "phase": "terms",
-        "forbiddenSyntax": [],
         "forbiddenConstants": [],
         "permittedAxioms": [],
         "allowTactics": false,
@@ -3348,8 +3202,6 @@
       "trustedDeclaration": "theorem goal_eq_trans_chain (α : Type) (a b c d : α) : a = b → b = c → c = d → a = d",
       "starter": "fun h1 h2 h3 => ?_",
       "policy": {
-        "phase": "terms",
-        "forbiddenSyntax": [],
         "forbiddenConstants": [],
         "permittedAxioms": [],
         "allowTactics": false,
@@ -3392,8 +3244,6 @@
       "trustedDeclaration": "theorem goal_congr_succ (n m : Nat) : n = m → Nat.succ n = Nat.succ m",
       "starter": "fun h => ?_",
       "policy": {
-        "phase": "terms",
-        "forbiddenSyntax": [],
         "forbiddenConstants": [],
         "permittedAxioms": [],
         "allowTactics": false,
@@ -3430,14 +3280,12 @@
       ],
       "leanEnvironment": "core-init-v1",
       "title": {
-        "ja": "命題の等しさを作る",
+        "ja": "命題を等号で移す",
         "en": "An equality of propositions"
       },
       "trustedDeclaration": "theorem goal_congr_pred (P : Nat → Prop) (n m : Nat) : n = m → P n = P m",
       "starter": "fun h => ?_",
       "policy": {
-        "phase": "terms",
-        "forbiddenSyntax": [],
         "forbiddenConstants": [],
         "permittedAxioms": [],
         "allowTactics": false,
@@ -3480,8 +3328,6 @@
       "trustedDeclaration": "theorem goal_subst_forward (P : Nat → Prop) (n m : Nat) (h : n = m) (hn : P n) : P m",
       "starter": "?_",
       "policy": {
-        "phase": "terms",
-        "forbiddenSyntax": [],
         "forbiddenConstants": [],
         "permittedAxioms": [],
         "allowTactics": false,
@@ -3530,8 +3376,6 @@
       "trustedDeclaration": "theorem goal_subst_backward (P : Nat → Prop) (n m : Nat) (h : n = m) (hm : P m) : P n",
       "starter": "?_",
       "policy": {
-        "phase": "terms",
-        "forbiddenSyntax": [],
         "forbiddenConstants": [],
         "permittedAxioms": [],
         "allowTactics": false,
@@ -3574,8 +3418,6 @@
       "trustedDeclaration": "theorem goal_succ_inj (n m : Nat) : Nat.succ n = Nat.succ m → n = m",
       "starter": "fun h => ?_",
       "policy": {
-        "phase": "terms",
-        "forbiddenSyntax": [],
         "forbiddenConstants": [],
         "permittedAxioms": [],
         "allowTactics": false,
@@ -3618,8 +3460,6 @@
       "trustedDeclaration": "theorem goal_succ_is_add_one (n : Nat) : Nat.succ n = n + 1",
       "starter": "?_",
       "policy": {
-        "phase": "terms",
-        "forbiddenSyntax": [],
         "forbiddenConstants": [],
         "permittedAxioms": [],
         "allowTactics": false,
@@ -3662,8 +3502,6 @@
       "trustedDeclaration": "theorem goal_add_congr (k n m : Nat) (h : n = m) : n + k = m + k",
       "starter": "?_",
       "policy": {
-        "phase": "terms",
-        "forbiddenSyntax": [],
         "forbiddenConstants": [],
         "permittedAxioms": [],
         "allowTactics": false,
@@ -3706,8 +3544,6 @@
       "trustedDeclaration": "theorem goal_compute_add : 2 + 3 = 5",
       "starter": "?_",
       "policy": {
-        "phase": "terms",
-        "forbiddenSyntax": [],
         "forbiddenConstants": [],
         "permittedAxioms": [],
         "allowTactics": false,
@@ -3718,18 +3554,18 @@
       ],
       "folder": "chapters/06-equality/11-compute-add",
       "statement": {
-        "ja": "`2 + 3 = 5` を証明します。両辺はカーネルにとって同じ値まで計算できます。\n\n証明は `rfl` です。",
-        "en": "Prove `2 + 3 = 5`. Both sides compute to the same value for the kernel.\n\nThe proof is `rfl`."
+        "ja": "`2 + 3 = 5` を証明します。両辺はカーネルにとって同じ値まで計算できます。\n\n足し算は第2引数について再帰するので、`2 + 3` は `succ (2 + 2)`、`succ (succ (2 + 1))` と1段ずつ進み、最後は `5` になります。",
+        "en": "Prove `2 + 3 = 5`. Both sides compute to the same value for the kernel.\n\nAddition recurses on its second argument, so `2 + 3` steps through `succ (2 + 2)`, `succ (succ (2 + 1))` and ends at `5`."
       },
       "hints": {
         "ja": [
           "両辺を計算した結果を比べます。",
-          "どちらも 5 になります。",
+          "右辺の `5` は `succ (succ (succ (succ (succ 0))))` です。左辺も同じ形まで進みます。",
           "`rfl` です。"
         ],
         "en": [
           "Compare the values both sides compute to.",
-          "Both become 5.",
+          "`5` is `succ (succ (succ (succ (succ 0))))`; the left side reduces to the same form.",
           "`rfl`."
         ]
       }
@@ -3750,8 +3586,6 @@
       "trustedDeclaration": "theorem goal_compute_mul : 3 * 4 = 12",
       "starter": "?_",
       "policy": {
-        "phase": "terms",
-        "forbiddenSyntax": [],
         "forbiddenConstants": [],
         "permittedAxioms": [],
         "allowTactics": false,
@@ -3762,18 +3596,18 @@
       ],
       "folder": "chapters/06-equality/12-compute-mul",
       "statement": {
-        "ja": "`3 * 4 = 12` を証明します。掛け算もカーネルが計算できます。\n\n証明は `rfl` です。",
-        "en": "Prove `3 * 4 = 12`. The kernel computes multiplication too.\n\nThe proof is `rfl`."
+        "ja": "`3 * 4 = 12` を証明します。掛け算もカーネルが計算できます。\n\n掛け算は `3 * (n + 1) = 3 * n + 3` と展開されるので、`3 * 4` は `3 * 3 + 3`、…と進み、最後は `12` になります。",
+        "en": "Prove `3 * 4 = 12`. The kernel computes multiplication too.\n\nMultiplication unfolds as `3 * (n + 1) = 3 * n + 3`, so `3 * 4` goes through `3 * 3 + 3` and ends at `12`."
       },
       "hints": {
         "ja": [
           "両辺を計算した結果を比べます。",
-          "どちらも 12 になります。",
+          "左辺は `3 + 3 + 3 + 3` まで開きます。足し算と同じく、計算は定義に沿って進みます。",
           "`rfl` です。"
         ],
         "en": [
           "Compare the values both sides compute to.",
-          "Both become 12.",
+          "The left side opens up to `3 + 3 + 3 + 3`. As with addition, the reduction follows the definitions.",
           "`rfl`."
         ]
       }
@@ -3794,8 +3628,6 @@
       "trustedDeclaration": "theorem goal_heq_congr (P : Nat → Type) (f : ∀ n, P n) (a b : Nat) (h : a = b) : HEq (f a) (f b)",
       "starter": "?_",
       "policy": {
-        "phase": "terms",
-        "forbiddenSyntax": [],
         "forbiddenConstants": [],
         "permittedAxioms": [],
         "allowTactics": false,
@@ -3806,8 +3638,8 @@
       ],
       "folder": "chapters/06-equality/13-heq-congr",
       "statement": {
-        "ja": "`a = b` のとき、`f a` と `f b` は同じとは限らず、型 `P a` と `P b` 自体が異なります。そこで、型が違っても比べられる異種等号 `HEq` を使います。\n\n`h` で型を運ぶと、運ぶ前は `HEq.rfl` の形に揃います。",
-        "en": "When `a = b`, the values `f a` and `f b` need not even have the same type: `P a` and `P b` may differ. Use heterogeneous equality `HEq`, which compares values across types.\n\nTransporting along `h` lines the goal up with `HEq.rfl`."
+        "ja": "`a = b` のとき、`f a` と `f b` は同じとは限らず、型 `P a` と `P b` 自体が異なります。そこで、型が違っても比べられる異種等号 `HEq` を使います。\n\n`h ▸ HEq.rfl` と書きます。`h` で `P b` を `P a` に揃えると、両辺は同じ型の同じ値になり、`HEq.rfl` で閉じます。",
+        "en": "When `a = b`, the values `f a` and `f b` need not even have the same type: `P a` and `P b` may differ. Use heterogeneous equality `HEq`, which compares values across types.\n\nThe answer is `h ▸ HEq.rfl`: transporting along `h` makes both sides the same value at the same type, which `HEq.rfl` proves."
       },
       "hints": {
         "ja": [
@@ -3832,14 +3664,12 @@
       ],
       "leanEnvironment": "core-init-v1",
       "title": {
-        "ja": "証明の無味別性",
+        "ja": "証明はすべて等しい",
         "en": "Proof irrelevance"
       },
       "trustedDeclaration": "theorem goal_proof_irrel (P : Prop) (hp hq : P) : hp = hq",
       "starter": "?_",
       "policy": {
-        "phase": "terms",
-        "forbiddenSyntax": [],
         "forbiddenConstants": [],
         "permittedAxioms": [],
         "allowTactics": false,
@@ -3850,8 +3680,8 @@
       ],
       "folder": "chapters/06-equality/14-proof-irrel",
       "statement": {
-        "ja": "同じ命題 `P` の証明 `hp` と `hq` は等しいです。Lean では命題の証明は定義的に無味別（proof irrelevant）だからです。\n\n証明は `rfl` です。",
-        "en": "Two proofs `hp` and `hq` of the same proposition `P` are equal, because proofs of propositions are definitionally irrelevant in Lean.\n\nThe proof is `rfl`."
+        "ja": "同じ命題 `P` の証明 `hp` と `hq` は、書き方が違っても等しい証明です。Lean は命題の証明を中身で区別しない（proof irrelevance）ので、`hp = hq` は計算だけで閉じます。\n\n証明は `rfl` です。",
+        "en": "Two proofs `hp` and `hq` of the same proposition `P` are equal however they were written: Lean does not distinguish proofs of a proposition by their content (proof irrelevance), so `hp = hq` closes by computation.\n\nThe proof is `rfl`."
       },
       "hints": {
         "ja": [
@@ -3882,8 +3712,6 @@
       "trustedDeclaration": "theorem goal_zero_add (n : Nat) : 0 + n = n",
       "starter": "Nat.rec (motive := fun n => 0 + n = n) ?_ ?_ n",
       "policy": {
-        "phase": "terms",
-        "forbiddenSyntax": [],
         "forbiddenConstants": [],
         "permittedAxioms": [],
         "allowTactics": false,
@@ -3900,8 +3728,8 @@
       ],
       "folder": "chapters/07-nat/01-zero-add",
       "statement": {
-        "ja": "これは第7章で一度だけ書く項版です。次の問題で同じ定理を `induction` タクティクスで書き直します。\n\n`0 + n = n` はすべての自然数について成り立ちます。`n` が変数なので `rfl` では済みません。\n\n`Nat.rec` を使います。0 の場合と、後者の場合を書きます。動機（motive）は `fun n => 0 + n = n` です。",
-        "en": "This is the one term version in this chapter. The next problem rewrites the same theorem with the `induction` tactic.\n\n`0 + n = n` holds for every natural. With `n` a variable, `rfl` will not do.\n\nUse `Nat.rec`: give the zero case and the successor case. The motive is `fun n => 0 + n = n`."
+        "ja": "この章で `Nat.rec` を項のまま書くのは、この1問だけです。次の問題で同じ定理を `induction` タクティクで書き直し、2つを見比べます。\n\n`0 + n = n` はすべての自然数について成り立ちます。`n` が変数なので `rfl` では済みません。\n\n`Nat.rec` を使います。0 の場合と、後者の場合を書きます。動機（motive）は `fun n => 0 + n = n` です。",
+        "en": "This is the only problem in the chapter that writes `Nat.rec` out as a term. The next one rewrites the same theorem with `induction`, and the two are meant to be compared.\n\n`0 + n = n` holds for every natural. With `n` a variable, `rfl` will not do.\n\nUse `Nat.rec`: give the zero case and the successor case. The motive is `fun n => 0 + n = n`."
       },
       "hints": {
         "ja": [
@@ -3926,14 +3754,12 @@
       ],
       "leanEnvironment": "core-init-v1",
       "title": {
-        "ja": "0 を左に足す（タクティクス）",
+        "ja": "0 を左に足す（タクティク）",
         "en": "Adding zero on the left (tactics)"
       },
       "trustedDeclaration": "theorem goal_zero_add_by (n : Nat) : 0 + n = n",
       "starter": "by\n  induction n with\n  | zero => ?_\n  | succ k ih => ?_",
       "policy": {
-        "phase": "tactics",
-        "forbiddenSyntax": [],
         "forbiddenConstants": [],
         "permittedAxioms": [],
         "allowTactics": true,
@@ -3951,7 +3777,7 @@
       ],
       "folder": "chapters/07-nat/02-zero-add-by",
       "statement": {
-        "ja": "前の問題と同じ `0 + n = n` です。今度は `by` ブロックで書きます。`induction n` は `Nat.rec` のタクティクス版で、0の場合と後者の場合がゴールとして順に現れます。\n\n後者の場合の帰納仮定は `ih : 0 + k = k` です。これを `Nat.succ` で包むと `0 + succ k = succ k` になります。項版も受理されますが、まずはゴールを見ながら書いてみてください。",
+        "ja": "前の問題と同じ `0 + n = n` です。今度は `by` ブロックで書きます。`induction n` は `Nat.rec` のタクティク版で、0の場合と後者の場合がゴールとして順に現れます。\n\n後者の場合の帰納仮定は `ih : 0 + k = k` です。これを `Nat.succ` で包むと `0 + succ k = succ k` になります。項版も受理されますが、まずはゴールを見ながら書いてみてください。",
         "en": "The same `0 + n = n` as the previous problem, now in a `by` block. `induction n` is the tactic form of `Nat.rec`: the zero case and the successor case appear as goals in turn.\n\nIn the successor case the induction hypothesis is `ih : 0 + k = k`. Wrapping it in `Nat.succ` gives `0 + succ k = succ k`. The term version is accepted too, but first write it by watching the goals."
       },
       "hints": {
@@ -3983,8 +3809,6 @@
       "trustedDeclaration": "theorem goal_add_zero (n : Nat) : n + 0 = n",
       "starter": "by\n  ?_",
       "policy": {
-        "phase": "tactics",
-        "forbiddenSyntax": [],
         "forbiddenConstants": [],
         "permittedAxioms": [
           "propext"
@@ -4030,8 +3854,6 @@
       "trustedDeclaration": "theorem goal_pred_succ (n : Nat) : Nat.pred (Nat.succ n) = n",
       "starter": "by\n  ?_",
       "policy": {
-        "phase": "tactics",
-        "forbiddenSyntax": [],
         "forbiddenConstants": [],
         "permittedAxioms": [],
         "allowTactics": true,
@@ -4069,14 +3891,12 @@
       ],
       "leanEnvironment": "core-init-v1",
       "title": {
-        "ja": "succ を右に足す計算",
+        "ja": "右に後者を足す計算",
         "en": "Adding a successor, by computation"
       },
       "trustedDeclaration": "theorem goal_add_succ_rfl (n m : Nat) : n + Nat.succ m = Nat.succ (n + m)",
       "starter": "by\n  ?_",
       "policy": {
-        "phase": "tactics",
-        "forbiddenSyntax": [],
         "forbiddenConstants": [],
         "permittedAxioms": [],
         "allowTactics": true,
@@ -4088,19 +3908,19 @@
       ],
       "folder": "chapters/07-nat/05-add-succ-rfl",
       "statement": {
-        "ja": "`n + Nat.succ m = Nat.succ (n + m)` を証明します。加算の定義は第2引数が後者のときに一段進むので、これは定義そのものです。\n\n`by rfl` で閉じます（項の `rfl` でも受理されます）。",
-        "en": "Prove `n + Nat.succ m = Nat.succ (n + m)`. Addition steps when the second argument is a successor, so this is the definition itself.\n\nClose it with `by rfl` (the term `rfl` works too)."
+        "ja": "`n + Nat.succ m = Nat.succ (n + m)` を証明します。加算の定義は第2引数が後者のときに一段進むので、これは定義そのものです。\n\n`by rfl` で閉じます。",
+        "en": "Prove `n + Nat.succ m = Nat.succ (n + m)`. Addition steps when the second argument is a successor, so this is the definition itself.\n\nClose it with `by rfl`."
       },
       "hints": {
         "ja": [
           "左辺を一段計算します。",
           "`Nat.add` は右の引数が `Nat.succ m` の形なら `Nat.succ (n + m)` になります。",
-          "`by rfl` です（項の `rfl` でも受理されます）。"
+          "`by rfl` です。"
         ],
         "en": [
           "Compute the left side one step.",
           "`Nat.add` with right argument `Nat.succ m` becomes `Nat.succ (n + m)`.",
-          "`by rfl` (the term `rfl` works too)."
+          "`by rfl`."
         ]
       }
     },
@@ -4120,8 +3940,6 @@
       "trustedDeclaration": "theorem goal_mul_zero_rfl (n : Nat) : n * 0 = 0",
       "starter": "by\n  ?_",
       "policy": {
-        "phase": "tactics",
-        "forbiddenSyntax": [],
         "forbiddenConstants": [],
         "permittedAxioms": [],
         "allowTactics": true,
@@ -4133,19 +3951,19 @@
       ],
       "folder": "chapters/07-nat/06-mul-zero-rfl",
       "statement": {
-        "ja": "`n * 0 = 0` を証明します。掛け算も第2引数で再帰するので、この場合は定義がそのまま答えです。\n\n`by rfl` で閉じます（項の `rfl` でも受理されます）。",
-        "en": "Prove `n * 0 = 0`. Multiplication also recurses on the second argument, so here the definition is the answer.\n\nClose it with `by rfl` (the term `rfl` works too)."
+        "ja": "`n * 0 = 0` を証明します。掛け算も第2引数で再帰するので、この場合は定義がそのまま答えです。\n\n`by rfl` で閉じます。",
+        "en": "Prove `n * 0 = 0`. Multiplication also recurses on the second argument, so here the definition is the answer.\n\nClose it with `by rfl`."
       },
       "hints": {
         "ja": [
           "左辺を一段計算します。",
           "右が 0 なら結果は 0 です。",
-          "`by rfl` です（項の `rfl` でも受理されます）。"
+          "`by rfl` です。"
         ],
         "en": [
           "Compute the left side one step.",
           "With 0 on the right, the result is 0.",
-          "`by rfl` (the term `rfl` works too)."
+          "`by rfl`."
         ]
       }
     },
@@ -4159,14 +3977,12 @@
       ],
       "leanEnvironment": "core-init-v1",
       "title": {
-        "ja": "0 を左に掛ける（タクティクス）",
+        "ja": "0 を左に掛ける（タクティク）",
         "en": "Multiplying by zero on the left (tactics)"
       },
       "trustedDeclaration": "theorem goal_zero_mul (n : Nat) : 0 * n = 0",
       "starter": "by\n  induction n with\n  | zero => ?_\n  | succ k ih => ?_",
       "policy": {
-        "phase": "tactics",
-        "forbiddenSyntax": [],
         "forbiddenConstants": [],
         "permittedAxioms": [],
         "allowTactics": true,
@@ -4204,14 +4020,12 @@
       ],
       "leanEnvironment": "core-init-v1",
       "title": {
-        "ja": "1 を左に掛ける（タクティクス）",
+        "ja": "1 を左に掛ける（タクティク）",
         "en": "Multiplying by one on the left (tactics)"
       },
       "trustedDeclaration": "theorem goal_one_mul (n : Nat) : 1 * n = n",
       "starter": "by\n  induction n with\n  | zero => ?_\n  | succ k ih => ?_",
       "policy": {
-        "phase": "tactics",
-        "forbiddenSyntax": [],
         "forbiddenConstants": [],
         "permittedAxioms": [],
         "allowTactics": true,
@@ -4249,14 +4063,12 @@
       ],
       "leanEnvironment": "core-init-v1",
       "title": {
-        "ja": "2つ進めて +2",
+        "ja": "2つ進めると +2",
         "en": "Two successors are +2"
       },
       "trustedDeclaration": "theorem goal_double_succ_rfl (n : Nat) : Nat.succ (Nat.succ n) = n + 2",
       "starter": "by\n  ?_",
       "policy": {
-        "phase": "tactics",
-        "forbiddenSyntax": [],
         "forbiddenConstants": [],
         "permittedAxioms": [],
         "allowTactics": true,
@@ -4268,19 +4080,19 @@
       ],
       "folder": "chapters/07-nat/09-double-succ-rfl",
       "statement": {
-        "ja": "`Nat.succ (Nat.succ n) = n + 2` を証明します。右辺は計算すると左辺になります。\n\n`by rfl` で閉じます（項の `rfl` でも受理されます）。",
-        "en": "Prove `Nat.succ (Nat.succ n) = n + 2`. The right side computes to the left.\n\nClose it with `by rfl` (the term `rfl` works too)."
+        "ja": "`Nat.succ (Nat.succ n) = n + 2` を証明します。右辺は計算すると左辺になります。\n\n`by rfl` で閉じます。",
+        "en": "Prove `Nat.succ (Nat.succ n) = n + 2`. The right side computes to the left.\n\nClose it with `by rfl`."
       },
       "hints": {
         "ja": [
           "右辺を計算します。",
           "`n + 2` は `n + succ (succ 0)` で、2段進みます。",
-          "`by rfl` です（項の `rfl` でも受理されます）。"
+          "`by rfl` です。"
         ],
         "en": [
           "Compute the right side.",
           "`n + 2` is `n + succ (succ 0)` and steps twice.",
-          "`by rfl` (the term `rfl` works too)."
+          "`by rfl`."
         ]
       }
     },
@@ -4294,14 +4106,12 @@
       ],
       "leanEnvironment": "core-init-v1",
       "title": {
-        "ja": "succ を右に掛ける計算",
+        "ja": "右に後者を掛ける計算",
         "en": "Multiplying by a successor, by computation"
       },
       "trustedDeclaration": "theorem goal_mul_succ_rfl (n m : Nat) : n * Nat.succ m = n * m + n",
       "starter": "by\n  ?_",
       "policy": {
-        "phase": "tactics",
-        "forbiddenSyntax": [],
         "forbiddenConstants": [],
         "permittedAxioms": [],
         "allowTactics": true,
@@ -4313,19 +4123,19 @@
       ],
       "folder": "chapters/07-nat/10-mul-succ-rfl",
       "statement": {
-        "ja": "`n * Nat.succ m = n * m + n` を証明します。掛け算の定義は第2引数が後者のときに一段進みます。\n\nこれは定義そのものなので `by rfl` で閉じます（項の `rfl` でも受理されます）。",
-        "en": "Prove `n * Nat.succ m = n * m + n`. Multiplication steps when the second argument is a successor.\n\nThis is the definition itself, so close it with `by rfl` (the term `rfl` works too)."
+        "ja": "`n * Nat.succ m = n * m + n` を証明します。掛け算の定義は第2引数が後者のときに一段進みます。\n\nこれは定義そのものなので `by rfl` で閉じます。",
+        "en": "Prove `n * Nat.succ m = n * m + n`. Multiplication steps when the second argument is a successor.\n\nThis is the definition itself, so close it with `by rfl`."
       },
       "hints": {
         "ja": [
           "左辺を一段計算します。",
           "定義は `n * succ m = n * m + n` です。",
-          "`by rfl` です（項の `rfl` でも受理されます）。"
+          "`by rfl` です。"
         ],
         "en": [
           "Compute the left side one step.",
           "The definition is `n * succ m = n * m + n`.",
-          "`by rfl` (the term `rfl` works too)."
+          "`by rfl`."
         ]
       }
     },
@@ -4345,8 +4155,6 @@
       "trustedDeclaration": "theorem goal_decide_eq : 2 + 2 = 4",
       "starter": "by\n  ?_",
       "policy": {
-        "phase": "tactics",
-        "forbiddenSyntax": [],
         "forbiddenConstants": [],
         "permittedAxioms": [],
         "allowTactics": true,
@@ -4384,14 +4192,12 @@
       ],
       "leanEnvironment": "core-init-v1",
       "title": {
-        "ja": "自分は後者以下（omega）",
+        "ja": "n は n + 1 以下（omega）",
         "en": "Self is at most its successor (omega)"
       },
       "trustedDeclaration": "theorem goal_le_succ_self (n : Nat) : n ≤ Nat.succ n",
       "starter": "by\n  ?_",
       "policy": {
-        "phase": "tactics",
-        "forbiddenSyntax": [],
         "forbiddenConstants": [],
         "permittedAxioms": [
           "propext",
@@ -4407,8 +4213,8 @@
       ],
       "folder": "chapters/07-nat/12-le-succ-self",
       "statement": {
-        "ja": "`n ≤ Nat.succ n` を `omega` で証明します。`omega` は自然数の線形算術のゴールを解きます。\n\nなお、生成する証明は `propext` と `Quot.sound` に依存します。項の `Nat.le_succ n` でも受理されます。",
-        "en": "Prove `n ≤ Nat.succ n` with `omega`, which solves goals of linear arithmetic over Nat.\n\nNote that the proof it produces depends on `propext` and `Quot.sound`. The term `Nat.le_succ n` is accepted too."
+        "ja": "`n ≤ Nat.succ n` を `omega` で証明します。`omega` は自然数の線形算術のゴールを解きます。\n\n`omega` が作る証明は `propext` と `Quot.sound` という2つの公理に依存します。この章の `omega` の問題では、その2つを許可しています（判定結果にも依存した公理として出ます）。公理を増やしたくないときは、項の `Nat.le_succ n` で書く道もあります。",
+        "en": "`n ≤ Nat.succ n`, proved with `omega`. `omega` solves goals of linear arithmetic over the naturals.\n\nThe proof `omega` builds depends on two axioms, `propext` and `Quot.sound`. The `omega` problems in this chapter permit exactly those two (they also show up in the verdict as dependencies). If you would rather add no axiom, the term `Nat.le_succ n` is also available."
       },
       "hints": {
         "ja": [
@@ -4433,14 +4239,12 @@
       ],
       "leanEnvironment": "core-init-v1",
       "title": {
-        "ja": "0 はすべて以下（omega）",
+        "ja": "0 は最小（omega）",
         "en": "Zero is below everything (omega)"
       },
       "trustedDeclaration": "theorem goal_zero_le (n : Nat) : 0 ≤ n",
       "starter": "by\n  ?_",
       "policy": {
-        "phase": "tactics",
-        "forbiddenSyntax": [],
         "forbiddenConstants": [],
         "permittedAxioms": [
           "propext",
@@ -4455,8 +4259,8 @@
       ],
       "folder": "chapters/07-nat/13-zero-le",
       "statement": {
-        "ja": "`0 ≤ n` を `omega` で証明します。\n\n生成する証明は `propext` と `Quot.sound` に依存します。項の `Nat.zero_le n` でも受理されます。",
-        "en": "Prove `0 ≤ n` with `omega`.\n\nThe proof it produces depends on `propext` and `Quot.sound`. The term `Nat.zero_le n` is accepted too."
+        "ja": "`0 ≤ n` を `omega` で証明します。0 がどんな自然数にも負けない、という最小性です。\n\n依存する公理は前の問題と同じで、`Nat.zero_le n` という項でも閉じます。",
+        "en": "`0 ≤ n`, proved with `omega`: zero is the least natural number.\n\nThe axioms are the same as in the previous problem, and the term `Nat.zero_le n` closes it too."
       },
       "hints": {
         "ja": [
@@ -4487,8 +4291,6 @@
       "trustedDeclaration": "theorem goal_add_assoc (n m k : Nat) : n + m + k = n + (m + k)",
       "starter": "by\n  induction k with\n  | zero => ?_\n  | succ k ih => ?_",
       "policy": {
-        "phase": "tactics",
-        "forbiddenSyntax": [],
         "forbiddenConstants": [],
         "permittedAxioms": [],
         "allowTactics": true,
@@ -4538,8 +4340,6 @@
       "trustedDeclaration": "theorem goal_add_comm (n m : Nat) : n + m = m + n",
       "starter": "by\n  induction m with\n  | zero => ?_\n  | succ k ih => ?_",
       "policy": {
-        "phase": "tactics",
-        "forbiddenSyntax": [],
         "forbiddenConstants": [],
         "permittedAxioms": [],
         "allowTactics": true,
@@ -4582,8 +4382,6 @@
       "trustedDeclaration": "theorem goal_mul_comm (n m : Nat) : n * m = m * n",
       "starter": "by\n  induction m with\n  | zero => ?_\n  | succ k ih => ?_",
       "policy": {
-        "phase": "tactics",
-        "forbiddenSyntax": [],
         "forbiddenConstants": [],
         "permittedAxioms": [],
         "allowTactics": true,
@@ -4626,8 +4424,6 @@
       "trustedDeclaration": "theorem goal_distrib_mul_add (n m k : Nat) : n * (m + k) = n * m + n * k",
       "starter": "by\n  induction k with\n  | zero => ?_\n  | succ k ih => ?_",
       "policy": {
-        "phase": "tactics",
-        "forbiddenSyntax": [],
         "forbiddenConstants": [],
         "permittedAxioms": [],
         "allowTactics": true,
@@ -4670,8 +4466,6 @@
       "trustedDeclaration": "theorem goal_pow_succ_def (n m : Nat) : n ^ (m + 1) = n ^ m * n",
       "starter": "by\n  ?_",
       "policy": {
-        "phase": "tactics",
-        "forbiddenSyntax": [],
         "forbiddenConstants": [],
         "permittedAxioms": [],
         "allowTactics": true,
@@ -4682,8 +4476,8 @@
       ],
       "folder": "chapters/07-nat/18-pow-succ-def",
       "statement": {
-        "ja": "冪 `n ^ (m + 1)` は定義により `n ^ m * n` です。両辺は定義的に等しいので `by rfl` で閉じます。\n\n指数についての再帰の向きを確認します。",
-        "en": "By definition, `n ^ (m + 1)` is `n ^ m * n`. The two sides are definitionally equal, so `by rfl` closes it.\n\nNote the direction of recursion on the exponent."
+        "ja": "冪 `n ^ m` は指数について再帰します: `n ^ 0 = 1`、`n ^ (m + 1) = n ^ m * n`。\n\nこの問題はちょうど2つ目の等式を聞いています。両辺は定義的に等しいので、`by rfl` で閉じます。",
+        "en": "`n ^ m` recurses on the exponent: `n ^ 0 = 1` and `n ^ (m + 1) = n ^ m * n`.\n\nThis problem asks for exactly the second equation. The two sides are definitionally equal, so `by rfl` closes it."
       },
       "hints": {
         "ja": [
@@ -4714,8 +4508,6 @@
       "trustedDeclaration": "theorem goal_add_cancel_right (n m k : Nat) (h : n + m = k + m) : n = k",
       "starter": "by\n  ?_",
       "policy": {
-        "phase": "tactics",
-        "forbiddenSyntax": [],
         "forbiddenConstants": [],
         "permittedAxioms": [
           "propext",
@@ -4729,8 +4521,8 @@
       ],
       "folder": "chapters/07-nat/19-add-cancel-right",
       "statement": {
-        "ja": "`n + m = k + m` から `n = k` を得ます。線形算術のゴールは `omega` で閉じます。\n\n生成する証明は `propext` と `Quot.sound` に依存します。",
-        "en": "From `n + m = k + m`, conclude `n = k`. Linear arithmetic goals close with `omega`.\n\nThe proof it produces depends on `propext` and `Quot.sound`."
+        "ja": "`n + m = k + m` から `n = k` を得ます。線形算術のゴールは `omega` で閉じます。\n\n公理への依存は第13問の `omega` と同じです。",
+        "en": "From `n + m = k + m`, get `n = k`. A linear arithmetic goal, closed by `omega`.\n\nThe axiom dependencies are the same as for the `omega` problem earlier in the chapter."
       },
       "hints": {
         "ja": [
@@ -4761,8 +4553,6 @@
       "trustedDeclaration": "theorem goal_le_antisymm_nat (n m : Nat) (h1 : n ≤ m) (h2 : m ≤ n) : n = m",
       "starter": "by\n  ?_",
       "policy": {
-        "phase": "tactics",
-        "forbiddenSyntax": [],
         "forbiddenConstants": [],
         "permittedAxioms": [
           "propext",
@@ -4776,8 +4566,8 @@
       ],
       "folder": "chapters/07-nat/20-le-antisymm-nat",
       "statement": {
-        "ja": "互いに `≤` で小さい2つの自然数は等しいです。線形算術のゴールは `omega` で閉じます。\n\n生成する証明は `propext` と `Quot.sound` に依存します。",
-        "en": "Two naturals that are each at most the other are equal. Linear arithmetic goals close with `omega`.\n\nThe proof it produces depends on `propext` and `Quot.sound`."
+        "ja": "互いに `≤` で小さい2つの自然数は等しいです。線形算術のゴールは `omega` で閉じます。\n\n公理への依存は第13問の `omega` と同じです。",
+        "en": "Two naturals that are `≤` each other are equal. A linear arithmetic goal, closed by `omega`.\n\nThe axiom dependencies are the same as for the `omega` problem earlier in the chapter."
       },
       "hints": {
         "ja": [
@@ -4808,8 +4598,6 @@
       "trustedDeclaration": "theorem goal_and_comm (P Q : Prop) : P ∧ Q → Q ∧ P",
       "starter": "fun h => ?_",
       "policy": {
-        "phase": "terms",
-        "forbiddenSyntax": [],
         "forbiddenConstants": [],
         "permittedAxioms": [],
         "allowTactics": false,
@@ -4821,8 +4609,8 @@
       ],
       "folder": "chapters/08-terms-and-tactics/01-and-comm-term",
       "statement": {
-        "ja": "ペア問題の項版です。次の問題で同じ定理を `by` ブロックで書き直します。\n\n`P ∧ Q` から `Q ∧ P` を作ります。ペアの中身を取り出して、順序を入れ替えてペアを作り直します。\n\n`h.1` は1つ目、`h.2` は2つ目の成分です。",
-        "en": "This is the term half of a paired exercise. The next problem rewrites the same theorem in a `by` block.\n\nFrom `P ∧ Q` build `Q ∧ P`: take the pair apart, swap, and pair again.\n\n`h.1` is the first component, `h.2` the second."
+        "ja": "次の問題と同じ定理を、ここでは項で書きます。2問を並べると、項とタクティクがどこで対応するか見えます。\n\n`P ∧ Q` から `Q ∧ P` を作ります。ペアの中身を取り出して、順序を入れ替えてペアを作り直します。\n\n`h.1` は1つ目、`h.2` は2つ目の成分です。",
+        "en": "The next problem states the same theorem; here it is written as a term. Put side by side, the two show where a term and a tactic correspond.\n\nFrom `P ∧ Q` build `Q ∧ P`: take the pair apart, swap, and pair again.\n\n`h.1` is the first component, `h.2` the second."
       },
       "hints": {
         "ja": [
@@ -4847,14 +4635,12 @@
       ],
       "leanEnvironment": "core-init-v1",
       "title": {
-        "ja": "連言の交換律（タクティクス）",
+        "ja": "連言の交換律（タクティク）",
         "en": "Commutativity of conjunction (tactics)"
       },
       "trustedDeclaration": "theorem goal_and_comm_by (P Q : Prop) : P ∧ Q → Q ∧ P",
       "starter": "by\n  ?_",
       "policy": {
-        "phase": "tactics",
-        "forbiddenSyntax": [],
         "forbiddenConstants": [],
         "permittedAxioms": [],
         "allowTactics": true,
@@ -4866,8 +4652,8 @@
       ],
       "folder": "chapters/08-terms-and-tactics/02-and-comm-by",
       "statement": {
-        "ja": "前の問題と同じ定理です。今度は `intro` で仮定を取り出し、`cases` でペアを分解し、`exact ⟨hq, hp⟩` でゴールを作ります。\n\n`intro` は項のラムダ、`cases` は match、`exact` のペアはコンストラクタに対応します。",
-        "en": "The same theorem as the previous problem. Now `intro` takes the hypothesis, `cases` takes the pair apart, and `exact ⟨hq, hp⟩` builds the goal.\n\n`intro` corresponds to a lambda, `cases` to `match`, and the pair in `exact` to the constructor."
+        "ja": "前の問題と同じ定理です。今度は `intro` で仮定を取り出し、`cases` でペアを分解し、`exact ⟨hq, hp⟩` でゴールを作ります。\n\n`intro` は項のラムダ、`cases` は項の `match`、`exact` のペアはコンストラクタに対応します。",
+        "en": "The same theorem as the previous problem. Now `intro` takes the hypothesis, `cases` takes the pair apart, and `exact ⟨hq, hp⟩` builds the goal.\n\n`intro` corresponds to a lambda in the term version, `cases` to `match`, and the pair in `exact` to a constructor."
       },
       "hints": {
         "ja": [
@@ -4892,14 +4678,12 @@
       ],
       "leanEnvironment": "core-init-v1",
       "title": {
-        "ja": "順序の入替（項）",
+        "ja": "量化子の順序の入れ替え（項）",
         "en": "Swapping order (term)"
       },
       "trustedDeclaration": "theorem goal_forall_swap (α : Type) (R : α → α → Prop) : (∀ x y, R x y) → ∀ y x, R x y",
       "starter": "fun h y x => ?_",
       "policy": {
-        "phase": "terms",
-        "forbiddenSyntax": [],
         "forbiddenConstants": [],
         "permittedAxioms": [],
         "allowTactics": false,
@@ -4910,8 +4694,8 @@
       ],
       "folder": "chapters/08-terms-and-tactics/03-forall-swap-term",
       "statement": {
-        "ja": "ペア問題の項版です。次の問題で同じ定理を `by` ブロックで書き直します。\n\n`∀ x y, R x y` から `∀ y x, R x y` を作ります。受け取る順番だけが違います。\n\n関数として受け直して、順序を入れ替えて渡し直します。",
-        "en": "This is the term half of a paired exercise. The next problem rewrites the same theorem in a `by` block.\n\nBuild `∀ y x, R x y` from `∀ x y, R x y`. Only the order of taking arguments differs.\n\nRetake the arguments in the new order and pass them on swapped."
+        "ja": "次の問題と同じ定理を、ここでは項で書きます。2問を並べると、項とタクティクがどこで対応するか見えます。\n\n`∀ x y, R x y` から `∀ y x, R x y` を作ります。受け取る順番だけが違います。\n\n関数として受け直して、順序を入れ替えて渡し直します。",
+        "en": "The next problem states the same theorem; here it is written as a term. Put side by side, the two show where a term and a tactic correspond.\n\nBuild `∀ y x, R x y` from `∀ x y, R x y`. Only the order of taking arguments differs.\n\nRetake the arguments in the new order and pass them on swapped."
       },
       "hints": {
         "ja": [
@@ -4936,14 +4720,12 @@
       ],
       "leanEnvironment": "core-init-v1",
       "title": {
-        "ja": "順序の入替（タクティクス）",
+        "ja": "量化子の順序の入れ替え（タクティク）",
         "en": "Swapping order (tactics)"
       },
       "trustedDeclaration": "theorem goal_forall_swap_by (α : Type) (R : α → α → Prop) : (∀ x y, R x y) → ∀ y x, R x y",
       "starter": "by\n  ?_",
       "policy": {
-        "phase": "tactics",
-        "forbiddenSyntax": [],
         "forbiddenConstants": [],
         "permittedAxioms": [],
         "allowTactics": true,
@@ -4987,8 +4769,6 @@
       "trustedDeclaration": "theorem goal_exists_elim (α : Type) (P : α → Prop) (Q : Prop) (f : ∀ x, P x → Q) : (∃ x, P x) → Q",
       "starter": "fun h => ?_",
       "policy": {
-        "phase": "terms",
-        "forbiddenSyntax": [],
         "forbiddenConstants": [],
         "permittedAxioms": [],
         "allowTactics": false,
@@ -4999,8 +4779,8 @@
       ],
       "folder": "chapters/08-terms-and-tactics/05-exists-elim-term",
       "statement": {
-        "ja": "ペア問題の項版です。次の問題で同じ定理を `by` ブロックで書き直します。\n\n`h : ∃ x, P x` と、「P x の証明から Q を作る」関数 `f` があれば Q が得られます。\n\n`match` で証拠を取り出すと、`x` とその証明が使えます。",
-        "en": "This is the term half of a paired exercise. The next problem rewrites the same theorem in a `by` block.\n\nGiven `h : ∃ x, P x` and a function `f` building Q from a proof of P x, get Q.\n\nWith `match`, unpack the witness and use `x` and its proof."
+        "ja": "次の問題と同じ定理を、ここでは項で書きます。2問を並べると、項とタクティクがどこで対応するか見えます。\n\n`h : ∃ x, P x` と、「P x の証明から Q を作る」関数 `f` があれば Q が得られます。\n\n`match` で証拠を取り出すと、`x` とその証明が使えます。",
+        "en": "The next problem states the same theorem; here it is written as a term. Put side by side, the two show where a term and a tactic correspond.\n\nGiven `h : ∃ x, P x` and a function `f` building Q from a proof of P x, get Q.\n\nWith `match`, unpack the witness and use `x` and its proof."
       },
       "hints": {
         "ja": [
@@ -5025,14 +4805,12 @@
       ],
       "leanEnvironment": "core-init-v1",
       "title": {
-        "ja": "存在証拠を取り出す（タクティクス）",
+        "ja": "存在証拠を取り出す（タクティク）",
         "en": "Unpacking an existential (tactics)"
       },
       "trustedDeclaration": "theorem goal_exists_elim_by (α : Type) (P : α → Prop) (Q : Prop) (f : ∀ x, P x → Q) : (∃ x, P x) → Q",
       "starter": "by\n  ?_",
       "policy": {
-        "phase": "tactics",
-        "forbiddenSyntax": [],
         "forbiddenConstants": [],
         "permittedAxioms": [],
         "allowTactics": true,
@@ -5044,7 +4822,7 @@
       ],
       "folder": "chapters/08-terms-and-tactics/06-exists-elim-by",
       "statement": {
-        "ja": "前の問題と同じ定理です。`intro h` の後に `cases h` で存在証拠を分解します。\n\n項版の match が、タクティクス版の cases に対応します。",
+        "ja": "前の問題と同じ定理です。`intro h` の後に `cases h` で存在証拠を分解します。\n\n項版の `match` が、タクティク版の `cases` に対応します。",
         "en": "The same theorem as the previous problem. After `intro h`, decompose the existential evidence with `cases h`.\n\nThe `match` of the term version corresponds to `cases` here."
       },
       "hints": {
@@ -5076,8 +4854,6 @@
       "trustedDeclaration": "theorem goal_or_elim_both (P Q R : Prop) (h : P ∨ Q) (f : P → R) (g : Q → R) : R",
       "starter": "?_",
       "policy": {
-        "phase": "terms",
-        "forbiddenSyntax": [],
         "forbiddenConstants": [],
         "permittedAxioms": [],
         "allowTactics": false,
@@ -5089,8 +4865,8 @@
       ],
       "folder": "chapters/08-terms-and-tactics/07-or-elim-both-term",
       "statement": {
-        "ja": "ペア問題の項版です。次の問題で同じ定理を `by` ブロックで書き直します。\n\n`h : P ∨ Q` と、両側から R を作る関数 `f`、`g` があります。R の証明が得られます。\n\n場合分けは `Or.elim` が担当します。",
-        "en": "This is the term half of a paired exercise. The next problem rewrites the same theorem in a `by` block.\n\nGiven `h : P ∨ Q` and functions `f`, `g` building R from each side, produce a proof of R.\n\n`Or.elim` does the case split."
+        "ja": "次の問題と同じ定理を、ここでは項で書きます。2問を並べると、項とタクティクがどこで対応するか見えます。\n\n`h : P ∨ Q` と、両側から R を作る関数 `f`、`g` があります。R の証明が得られます。\n\n場合分けは `Or.elim` が担当します。",
+        "en": "The next problem states the same theorem; here it is written as a term. Put side by side, the two show where a term and a tactic correspond.\n\nGiven `h : P ∨ Q` and functions `f`, `g` building R from each side, produce a proof of R.\n\n`Or.elim` does the case split."
       },
       "hints": {
         "ja": [
@@ -5115,14 +4891,12 @@
       ],
       "leanEnvironment": "core-init-v1",
       "title": {
-        "ja": "論理和の両側から（タクティクス）",
+        "ja": "論理和の両側から（タクティク）",
         "en": "Both sides of a disjunction (tactics)"
       },
       "trustedDeclaration": "theorem goal_or_elim_both_by (P Q R : Prop) (h : P ∨ Q) (f : P → R) (g : Q → R) : R",
       "starter": "by\n  ?_",
       "policy": {
-        "phase": "tactics",
-        "forbiddenSyntax": [],
         "forbiddenConstants": [],
         "permittedAxioms": [],
         "allowTactics": true,
@@ -5166,8 +4940,6 @@
       "trustedDeclaration": "theorem goal_subst_forward (P : Nat → Prop) (n m : Nat) (h : n = m) (hn : P n) : P m",
       "starter": "?_",
       "policy": {
-        "phase": "terms",
-        "forbiddenSyntax": [],
         "forbiddenConstants": [],
         "permittedAxioms": [],
         "allowTactics": false,
@@ -5178,8 +4950,8 @@
       ],
       "folder": "chapters/08-terms-and-tactics/09-subst-forward-term",
       "statement": {
-        "ja": "ペア問題の項版です。次の問題で同じ定理を `by` ブロックで書き直します。\n\n`h : n = m` と `hn : P n` から `P m` を作ります。`n` と `m` は等しいので、証明を移しても型が合います。\n\n`h ▸ hn` は、等式 `h` を使って証明 `hn` の型を `P n` から `P m` へ運ぶ書き方です。",
-        "en": "This is the term half of a paired exercise. The next problem rewrites the same theorem in a `by` block.\n\nFrom `h : n = m` and `hn : P n`, build `P m`. Since `n` and `m` are equal, the proof can be transported.\n\n`h ▸ hn` transports the proof `hn` along the equality `h`, from `P n` to `P m`."
+        "ja": "次の問題と同じ定理を、ここでは項で書きます。2問を並べると、項とタクティクがどこで対応するか見えます。\n\n`h : n = m` と `hn : P n` から `P m` を作ります。`n` と `m` は等しいので、証明を移しても型が合います。\n\n`h ▸ hn` は、等式 `h` を使って証明 `hn` の型を `P n` から `P m` へ運ぶ書き方です。",
+        "en": "The next problem states the same theorem; here it is written as a term. Put side by side, the two show where a term and a tactic correspond.\n\nFrom `h : n = m` and `hn : P n`, build `P m`. Since `n` and `m` are equal, the proof can be transported.\n\n`h ▸ hn` transports the proof `hn` along the equality `h`, from `P n` to `P m`."
       },
       "hints": {
         "ja": [
@@ -5204,14 +4976,12 @@
       ],
       "leanEnvironment": "core-init-v1",
       "title": {
-        "ja": "等号で証明を運ぶ（タクティクス）",
+        "ja": "等号で証明を運ぶ（タクティク）",
         "en": "Transporting a proof (tactics)"
       },
       "trustedDeclaration": "theorem goal_subst_forward_by (P : Nat → Prop) (n m : Nat) (h : n = m) (hn : P n) : P m",
       "starter": "by\n  ?_",
       "policy": {
-        "phase": "tactics",
-        "forbiddenSyntax": [],
         "forbiddenConstants": [],
         "permittedAxioms": [],
         "allowTactics": true,
@@ -5223,7 +4993,7 @@
       ],
       "folder": "chapters/08-terms-and-tactics/10-subst-forward-by",
       "statement": {
-        "ja": "前の問題と同じ定理です。`rw [← h]` はゴールの `m` を `n` に戻します。\n\nその後は `exact hn` です。項版の `h ▸ hn` が、タクティクス版の書き換えに対応します。",
+        "ja": "前の問題と同じ定理です。`rw [← h]` はゴールの `m` を `n` に戻します。\n\nその後は `exact hn` です。項版の `h ▸ hn` が、タクティク版の書き換えに対応します。",
         "en": "The same theorem as the previous problem. `rw [← h]` rewrites the `m` in the goal back to `n`.\n\nThen `exact hn` finishes. The term `h ▸ hn` corresponds to rewriting here."
       },
       "hints": {
@@ -5255,8 +5025,6 @@
       "trustedDeclaration": "theorem goal_em_forall : ∀ P : Prop, P ∨ ¬P",
       "starter": "?_",
       "policy": {
-        "phase": "terms",
-        "forbiddenSyntax": [],
         "forbiddenConstants": [],
         "permittedAxioms": [
           "propext",
@@ -5277,8 +5045,8 @@
       ],
       "folder": "chapters/09-classical/01-em-forall",
       "statement": {
-        "ja": "`∀ P : Prop, P ∨ ¬P` は「すべての命題は、成り立つか、成り立たないかのどちらか」という主張です。第8章までの構成的な論理では証明できませんでした。\n\nこの命題は古典論理の公理として Lean に組み込まれています。証明は `Classical.em` です。この問題では3つの古典公理が許可されています。",
-        "en": "`∀ P : Prop, P ∨ ¬P` says every proposition either holds or does not. Constructive logic (through chapter 8) could not prove it.\n\nIn Lean it is available as the axiom `Classical.em`. This exercise permits the three classical axioms."
+        "ja": "`∀ P : Prop, P ∨ ¬P` は「すべての命題は、成り立つか、成り立たないかのどちらか」という主張です。第1章から第8章までの構成的な論理では証明できません。\n\nこの命題は古典論理の公理として Lean に組み込まれています。証明は `Classical.em` です。この問題では3つの古典公理が許可されています。",
+        "en": "`∀ P : Prop, P ∨ ¬P` says every proposition either holds or does not. Constructive logic, as used through chapter 8, cannot prove it.\n\nIn Lean it is available as the axiom `Classical.em`. This exercise permits the three classical axioms."
       },
       "hints": {
         "ja": [
@@ -5309,8 +5077,6 @@
       "trustedDeclaration": "theorem goal_double_neg_elim (P : Prop) : ¬¬P → P",
       "starter": "fun h => ?_",
       "policy": {
-        "phase": "terms",
-        "forbiddenSyntax": [],
         "forbiddenConstants": [],
         "permittedAxioms": [
           "propext",
@@ -5363,8 +5129,6 @@
       "trustedDeclaration": "theorem goal_triple_neg (P : Prop) : ¬¬¬P → ¬P",
       "starter": "fun h hp => ?_",
       "policy": {
-        "phase": "terms",
-        "forbiddenSyntax": [],
         "forbiddenConstants": [],
         "permittedAxioms": [],
         "allowTactics": false,
@@ -5407,8 +5171,6 @@
       "trustedDeclaration": "theorem goal_double_neg_em (P : Prop) : ¬¬(P ∨ ¬P)",
       "starter": "fun h => ?_",
       "policy": {
-        "phase": "terms",
-        "forbiddenSyntax": [],
         "forbiddenConstants": [],
         "permittedAxioms": [],
         "allowTactics": false,
@@ -5451,8 +5213,6 @@
       "trustedDeclaration": "theorem goal_peirce (P Q : Prop) : ((P → Q) → P) → P",
       "starter": "fun h => ?_",
       "policy": {
-        "phase": "terms",
-        "forbiddenSyntax": [],
         "forbiddenConstants": [],
         "permittedAxioms": [
           "propext",
@@ -5499,8 +5259,6 @@
       "trustedDeclaration": "theorem goal_impl_or (P Q : Prop) : (P → Q) ∨ (Q → P)",
       "starter": "?_",
       "policy": {
-        "phase": "terms",
-        "forbiddenSyntax": [],
         "forbiddenConstants": [],
         "permittedAxioms": [
           "propext",
@@ -5547,8 +5305,6 @@
       "trustedDeclaration": "theorem goal_propext_eq (P : Prop) : (P ↔ P) = True",
       "starter": "?_",
       "policy": {
-        "phase": "terms",
-        "forbiddenSyntax": [],
         "forbiddenConstants": [],
         "permittedAxioms": [
           "propext"
@@ -5593,8 +5349,6 @@
       "trustedDeclaration": "theorem goal_false_premise (P : Prop) : (0 : Nat) = 1 → P",
       "starter": "fun h => ?_",
       "policy": {
-        "phase": "terms",
-        "forbiddenSyntax": [],
         "forbiddenConstants": [],
         "permittedAxioms": [],
         "allowTactics": false,
@@ -5605,8 +5359,8 @@
       ],
       "folder": "chapters/09-classical/08-false-premise",
       "statement": {
-        "ja": "`(0 : Nat) = 1 → P` を証明します。前提は偽ですが、偽からは任意の命題が導けます。\n\n`0 = 1` の否定は `Nat.noConfusion` で得られます。",
-        "en": "Prove `(0 : Nat) = 1 → P`. The premise is false, and from falsehood anything follows.\n\nThe negation of `0 = 1` comes from `Nat.noConfusion`."
+        "ja": "`(0 : Nat) = 1 → P` を証明します。前提は偽ですが、偽からは任意の命題が導けます。\n\n`Nat.noConfusion h` は、成り立ちえない等式 `0 = 1` から任意の型の値を取り出します。ここでは求める型 `P` の値になります。",
+        "en": "Prove `(0 : Nat) = 1 → P`. The premise is false, and from falsehood anything follows.\n\n`Nat.noConfusion h` takes the impossible equation `0 = 1` and produces a value of any type; here, of type `P`."
       },
       "hints": {
         "ja": [
@@ -5637,8 +5391,6 @@
       "trustedDeclaration": "theorem goal_replace_sorry : True",
       "starter": "sorry",
       "policy": {
-        "phase": "terms",
-        "forbiddenSyntax": [],
         "forbiddenConstants": [],
         "permittedAxioms": [],
         "allowTactics": false,
@@ -5681,8 +5433,6 @@
       "trustedDeclaration": "theorem goal_exists_or_not (P : Nat → Prop) : (∃ x, P x) ∨ ¬(∃ x, P x)",
       "starter": "?_",
       "policy": {
-        "phase": "terms",
-        "forbiddenSyntax": [],
         "forbiddenConstants": [],
         "permittedAxioms": [
           "propext",
@@ -5729,8 +5479,6 @@
       "trustedDeclaration": "theorem goal_impl_or_iff (P Q : Prop) : (P → Q) ↔ (¬P ∨ Q)",
       "starter": "?_",
       "policy": {
-        "phase": "terms",
-        "forbiddenSyntax": [],
         "forbiddenConstants": [],
         "permittedAxioms": [
           "propext",
@@ -5777,8 +5525,6 @@
       "trustedDeclaration": "theorem goal_swap3 (R : Nat → Nat → Nat → Prop) : (∀ x y z, R x y z) → ∀ z y x, R x y z",
       "starter": "fun h z y x => ?_",
       "policy": {
-        "phase": "terms",
-        "forbiddenSyntax": [],
         "forbiddenConstants": [],
         "permittedAxioms": [],
         "allowTactics": false,
@@ -5821,8 +5567,6 @@
       "trustedDeclaration": "theorem goal_forall_exists_move (α : Type) (R : α → α → Prop) : (∃ x, ∀ y, R x y) → ∀ y, ∃ x, R x y",
       "starter": "fun h y => ?_",
       "policy": {
-        "phase": "terms",
-        "forbiddenSyntax": [],
         "forbiddenConstants": [],
         "permittedAxioms": [],
         "allowTactics": false,
@@ -5865,8 +5609,6 @@
       "trustedDeclaration": "theorem goal_exists_and_split (α : Type) (P Q : α → Prop) : (∃ x, P x ∧ Q x) → (∃ x, P x) ∧ (∃ x, Q x)",
       "starter": "fun h => ?_",
       "policy": {
-        "phase": "terms",
-        "forbiddenSyntax": [],
         "forbiddenConstants": [],
         "permittedAxioms": [],
         "allowTactics": false,
@@ -5909,8 +5651,6 @@
       "trustedDeclaration": "theorem goal_use_the_lemma (P Q R : Prop) (key : P → Q) (h : P ∧ R) : Q ∧ R",
       "starter": "?_",
       "policy": {
-        "phase": "terms",
-        "forbiddenSyntax": [],
         "forbiddenConstants": [],
         "permittedAxioms": [],
         "allowTactics": false,
@@ -5954,8 +5694,6 @@
       "trustedDeclaration": "theorem goal_apply_pair (P Q R : Prop) : (P → Q → R) → P ∧ Q → R",
       "starter": "fun f h => ?_",
       "policy": {
-        "phase": "terms",
-        "forbiddenSyntax": [],
         "forbiddenConstants": [],
         "permittedAxioms": [],
         "allowTactics": false,
@@ -5998,8 +5736,6 @@
       "trustedDeclaration": "theorem goal_uncurry_pair (P Q R : Prop) : (P ∧ Q → R) → P → Q → R",
       "starter": "fun f hp hq => ?_",
       "policy": {
-        "phase": "terms",
-        "forbiddenSyntax": [],
         "forbiddenConstants": [],
         "permittedAxioms": [],
         "allowTactics": false,
@@ -6042,8 +5778,6 @@
       "trustedDeclaration": "theorem goal_or_forall_apply (α : Type) (P Q : α → Prop) : ((∀ x, P x) ∨ (∀ x, Q x)) → ∀ x, P x ∨ Q x",
       "starter": "fun h x => ?_",
       "policy": {
-        "phase": "terms",
-        "forbiddenSyntax": [],
         "forbiddenConstants": [],
         "permittedAxioms": [],
         "allowTactics": false,
@@ -6086,8 +5820,6 @@
       "trustedDeclaration": "theorem goal_exists_elim_subst (P : Nat → Prop) (a : Nat) : (∃ x, P x ∧ x = a) → P a",
       "starter": "fun h => ?_",
       "policy": {
-        "phase": "terms",
-        "forbiddenSyntax": [],
         "forbiddenConstants": [],
         "permittedAxioms": [],
         "allowTactics": false,
@@ -6130,8 +5862,6 @@
       "trustedDeclaration": "theorem goal_double_neg_and (P Q : Prop) : ¬¬(P ∧ Q) → ¬¬P ∧ ¬¬Q",
       "starter": "fun h => ?_",
       "policy": {
-        "phase": "terms",
-        "forbiddenSyntax": [],
         "forbiddenConstants": [],
         "permittedAxioms": [],
         "allowTactics": false,
@@ -6174,8 +5904,6 @@
       "trustedDeclaration": "theorem goal_contrapositive_chain (P Q R : Prop) (hpq : P → Q) (hqr : Q → R) : ¬R → ¬P",
       "starter": "fun hnR hp => ?_",
       "policy": {
-        "phase": "terms",
-        "forbiddenSyntax": [],
         "forbiddenConstants": [],
         "permittedAxioms": [],
         "allowTactics": false,
@@ -6218,8 +5946,6 @@
       "trustedDeclaration": "theorem goal_demorgan_not_or (A B : Prop) : ¬(A ∨ B) ↔ ¬A ∧ ¬B",
       "starter": "?_",
       "policy": {
-        "phase": "terms",
-        "forbiddenSyntax": [],
         "forbiddenConstants": [],
         "permittedAxioms": [],
         "allowTactics": false,
@@ -6262,8 +5988,6 @@
       "trustedDeclaration": "theorem goal_distrib_and_or (A B C : Prop) (h : A ∧ (B ∨ C)) : (A ∧ B) ∨ (A ∧ C)",
       "starter": "?_",
       "policy": {
-        "phase": "terms",
-        "forbiddenSyntax": [],
         "forbiddenConstants": [],
         "permittedAxioms": [],
         "allowTactics": false,

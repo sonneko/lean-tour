@@ -1,3 +1,3 @@
-By definition, `n ^ (m + 1)` is `n ^ m * n`. The two sides are definitionally equal, so `by rfl` closes it.
+`n ^ m` recurses on the exponent: `n ^ 0 = 1` and `n ^ (m + 1) = n ^ m * n`.
 
-Note the direction of recursion on the exponent.
+This problem asks for exactly the second equation. The two sides are definitionally equal, so `by rfl` closes it.

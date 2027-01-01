@@ -6,4 +6,4 @@ Compute the left side one step.
 
 ---
 
-`by rfl` (the term `rfl` works too).
+`by rfl`.

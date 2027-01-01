@@ -10,8 +10,6 @@ title:
 trustedDeclaration: "theorem goal_or_inr (P Q : Prop) (hq : Q) : P ∨ Q"
 starter: "?_"
 policy:
-  phase: terms
-  forbiddenSyntax: []
   forbiddenConstants: []
   permittedAxioms: []
   allowTactics: false

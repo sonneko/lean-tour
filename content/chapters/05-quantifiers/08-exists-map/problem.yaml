@@ -10,8 +10,6 @@ title:
 trustedDeclaration: "theorem goal_exists_map (α : Type) (P Q : α → Prop) (f : ∀ x, P x → Q x) : (∃ x, P x) → ∃ x, Q x"
 starter: "fun h => ?_"
 policy:
-  phase: terms
-  forbiddenSyntax: []
   forbiddenConstants: []
   permittedAxioms: []
   allowTactics: false

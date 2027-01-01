@@ -10,8 +10,6 @@ title:
 trustedDeclaration: "theorem goal_false_elim (P : Prop) (h : False) : P"
 starter: "?_"
 policy:
-  phase: terms
-  forbiddenSyntax: []
   forbiddenConstants: []
   permittedAxioms: []
   allowTactics: false

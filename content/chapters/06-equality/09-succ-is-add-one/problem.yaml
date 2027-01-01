@@ -10,8 +10,6 @@ title:
 trustedDeclaration: "theorem goal_succ_is_add_one (n : Nat) : Nat.succ n = n + 1"
 starter: "?_"
 policy:
-  phase: terms
-  forbiddenSyntax: []
   forbiddenConstants: []
   permittedAxioms: []
   allowTactics: false

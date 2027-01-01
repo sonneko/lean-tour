@@ -5,13 +5,11 @@ chapter: 5
 prerequisites: ["exists-and-build"]
 leanEnvironment: core-init-v1
 title:
-  ja: "定数な全称"
-  en: "A constant universal"
+  ja: "定数の全称"
+  en: "A universal with a fixed value"
 trustedDeclaration: "theorem goal_forall_const (α : Type) (P : Prop) (h : P) : ∀ _x : α, P"
 starter: "fun _x => ?_"
 policy:
-  phase: terms
-  forbiddenSyntax: []
   forbiddenConstants: []
   permittedAxioms: []
   allowTactics: false

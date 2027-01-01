@@ -1,4 +1,4 @@
-This is the one term version in this chapter. The next problem rewrites the same theorem with the `induction` tactic.
+This is the only problem in the chapter that writes `Nat.rec` out as a term. The next one rewrites the same theorem with `induction`, and the two are meant to be compared.
 
 `0 + n = n` holds for every natural. With `n` a variable, `rfl` will not do.
 

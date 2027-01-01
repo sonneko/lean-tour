@@ -10,8 +10,6 @@ title:
 trustedDeclaration: "theorem goal_exists_self (α : Type) (a : α) : ∃ x : α, x = x"
 starter: "?_"
 policy:
-  phase: terms
-  forbiddenSyntax: []
   forbiddenConstants: []
   permittedAxioms: []
   allowTactics: false

@@ -10,8 +10,6 @@ title:
 trustedDeclaration: "theorem goal_compute_add : 2 + 3 = 5"
 starter: "?_"
 policy:
-  phase: terms
-  forbiddenSyntax: []
   forbiddenConstants: []
   permittedAxioms: []
   allowTactics: false

@@ -5,13 +5,11 @@ chapter: 1
 prerequisites: []
 leanEnvironment: core-init-v1
 title:
-  ja: "真実の証明"
+  ja: "True の証明"
   en: "Proving True"
 trustedDeclaration: "theorem goal_true : True"
 starter: "?_"
 policy:
-  phase: terms
-  forbiddenSyntax: []
   forbiddenConstants: []
   permittedAxioms: []
   allowTactics: false

@@ -10,8 +10,6 @@ title:
 trustedDeclaration: "theorem goal_knights_cycle (A B C : Prop) (hA : A ↔ ¬B) (hB : B ↔ ¬C) (hC : C ↔ ¬A) : False"
 starter: "?_"
 policy:
-  phase: terms
-  forbiddenSyntax: []
   forbiddenConstants: []
   permittedAxioms: []
   allowTactics: false

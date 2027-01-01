@@ -10,8 +10,6 @@ title:
 trustedDeclaration: "theorem goal_curry_apply (P Q R : Prop) (f : P → Q → R) (p : P) : Q → R"
 starter: "?_"
 policy:
-  phase: terms
-  forbiddenSyntax: []
   forbiddenConstants: []
   permittedAxioms: []
   allowTactics: false

@@ -10,8 +10,6 @@ title:
 trustedDeclaration: "theorem goal_not_of_or (P Q : Prop) : ¬(P ∨ Q) → ¬P"
 starter: "fun h hp => ?_"
 policy:
-  phase: terms
-  forbiddenSyntax: []
   forbiddenConstants: []
   permittedAxioms: []
   allowTactics: false

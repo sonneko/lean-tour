@@ -10,8 +10,6 @@ title:
 trustedDeclaration: "theorem goal_exists_or_not (P : Nat → Prop) : (∃ x, P x) ∨ ¬(∃ x, P x)"
 starter: "?_"
 policy:
-  phase: terms
-  forbiddenSyntax: []
   forbiddenConstants: []
   permittedAxioms: ["propext", "Classical.choice", "Quot.sound"]
   allowTactics: false

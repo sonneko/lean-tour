@@ -1,3 +1,3 @@
-Prove `0 ≤ n` with `omega`.
+`0 ≤ n`, proved with `omega`: zero is the least natural number.
 
-The proof it produces depends on `propext` and `Quot.sound`. The term `Nat.zero_le n` is accepted too.
+The axioms are the same as in the previous problem, and the term `Nat.zero_le n` closes it too.

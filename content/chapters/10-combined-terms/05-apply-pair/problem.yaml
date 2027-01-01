@@ -10,8 +10,6 @@ title:
 trustedDeclaration: "theorem goal_apply_pair (P Q R : Prop) : (P → Q → R) → P ∧ Q → R"
 starter: "fun f h => ?_"
 policy:
-  phase: terms
-  forbiddenSyntax: []
   forbiddenConstants: []
   permittedAxioms: []
   allowTactics: false

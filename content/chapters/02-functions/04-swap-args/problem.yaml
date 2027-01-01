@@ -10,8 +10,6 @@ title:
 trustedDeclaration: "theorem goal_swap (P Q R : Prop) (f : P → Q → R) : Q → P → R"
 starter: "fun hq hp => ?_"
 policy:
-  phase: terms
-  forbiddenSyntax: []
   forbiddenConstants: []
   permittedAxioms: []
   allowTactics: false

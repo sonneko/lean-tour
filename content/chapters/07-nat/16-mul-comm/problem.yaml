@@ -10,8 +10,6 @@ title:
 trustedDeclaration: "theorem goal_mul_comm (n m : Nat) : n * m = m * n"
 starter: "by\n  induction m with\n  | zero => ?_\n  | succ k ih => ?_"
 policy:
-  phase: tactics
-  forbiddenSyntax: []
   forbiddenConstants: []
   permittedAxioms: []
   allowTactics: true

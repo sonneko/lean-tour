@@ -60,16 +60,16 @@ chapters:
       ja: "自然数と帰納法"
       en: "Nat and induction"
     summary:
-      ja: "自然数は 0 と後者から作られます。帰納法は `induction` タクティクスで書き、計算と線形算術には `simp` と `omega` も使います。最初の1問だけ、対応する `Nat.rec` の項も示します。"
+      ja: "自然数は 0 と後者から作られます。帰納法は `induction` タクティクで書き、計算と線形算術には `simp` と `omega` も使います。最初の1問だけ、対応する `Nat.rec` の項も示します。"
       en: "Nat is built from 0 and successors. Induction is written with the `induction` tactic, with `simp` and `omega` for computation and linear arithmetic. Only the first problem also shows the matching `Nat.rec` term."
     prerequisites: [6]
   - number: 8
     id: "terms-and-tactics"
     title:
-      ja: "Term とタクティクス"
+      ja: "証明項とタクティク"
       en: "Terms and tactics"
     summary:
-      ja: "同じ定理を項とタクティクスで書きます。`intro`/`cases`/`exact`/`rw` がラムダ・match・コンストラクタ・置換にどう対応するかを見ます。"
+      ja: "同じ定理を、項とタクティクの両方で書きます。`intro` がラムダ、`cases` が `match`、`exact` が項の指定、`rw` が置換に当たることを見ます。"
       en: "The same theorem written as a term and with tactics. See how `intro`, `cases`, `exact` and `rw` correspond to lambdas, `match`, constructors and substitution."
     prerequisites: [7]
   - number: 9
@@ -87,6 +87,6 @@ chapters:
       ja: "総合演習（項）"
       en: "Combined exercises (terms)"
     summary:
-      ja: "第7・8章のタクティクスを離れて、証明項だけで組み立てます。古典論理の章で見た公理への依存も意識しながら進みます。"
+      ja: "第7・8章のタクティクを離れて、証明項だけで組み立てます。古典論理の章で見た公理への依存も意識しながら進みます。"
       en: "Leave the tactics of chapters 7–8 behind and assemble everything from proof terms, mindful of axiom dependence as in the classical-logic chapter."
     prerequisites: [9]

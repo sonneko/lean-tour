@@ -10,8 +10,6 @@ title:
 trustedDeclaration: "theorem goal_surj_comp {α β γ : Type} (f : α → β) (g : β → γ) (hf : ∀ y, ∃ x, f x = y) (hg : ∀ z, ∃ y, g y = z) : ∀ z, ∃ x, g (f x) = z"
 starter: "fun z => ?_"
 policy:
-  phase: terms
-  forbiddenSyntax: []
   forbiddenConstants: []
   permittedAxioms: []
   allowTactics: false

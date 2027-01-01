@@ -10,8 +10,6 @@ title:
 trustedDeclaration: "theorem goal_knights_says_and (A B : Prop) (hA : A ↔ B ∧ ¬A) : ¬A ∧ ¬B"
 starter: "?_"
 policy:
-  phase: terms
-  forbiddenSyntax: []
   forbiddenConstants: []
   permittedAxioms: []
   allowTactics: false

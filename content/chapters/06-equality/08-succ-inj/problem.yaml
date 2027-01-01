@@ -10,8 +10,6 @@ title:
 trustedDeclaration: "theorem goal_succ_inj (n m : Nat) : Nat.succ n = Nat.succ m → n = m"
 starter: "fun h => ?_"
 policy:
-  phase: terms
-  forbiddenSyntax: []
   forbiddenConstants: []
   permittedAxioms: []
   allowTactics: false

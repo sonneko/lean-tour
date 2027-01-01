@@ -5,13 +5,11 @@ chapter: 6
 prerequisites: ["heq-congr"]
 leanEnvironment: "core-init-v1"
 title:
-  ja: "証明の無味別性"
+  ja: "証明はすべて等しい"
   en: "Proof irrelevance"
 trustedDeclaration: "theorem goal_proof_irrel (P : Prop) (hp hq : P) : hp = hq"
 starter: "?_"
 policy:
-  phase: terms
-  forbiddenSyntax: []
   forbiddenConstants: []
   permittedAxioms: []
   allowTactics: false

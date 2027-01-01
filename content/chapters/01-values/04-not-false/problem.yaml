@@ -10,8 +10,6 @@ title:
 trustedDeclaration: "theorem goal_not_false : ¬False"
 starter: "fun h => ?_"
 policy:
-  phase: terms
-  forbiddenSyntax: []
   forbiddenConstants: []
   permittedAxioms: []
   allowTactics: false

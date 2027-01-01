@@ -10,8 +10,6 @@ title:
 trustedDeclaration: "theorem goal_compose (P Q R : Prop) (hpq : P → Q) (hqr : Q → R) : P → R"
 starter: "fun hp =>\n  ?_"
 policy:
-  phase: terms
-  forbiddenSyntax: []
   forbiddenConstants: []
   permittedAxioms: []
   allowTactics: false
